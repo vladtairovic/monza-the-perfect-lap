@@ -60,7 +60,7 @@ export function Atmosphere() {
   useEffect(() => () => { maqEnv?.dispose(); }, [maqEnv]);
   // visible backdrop of Monza: infinite space + holographic grid (the Preetham sky above still
   // builds the environment map, so the circuit keeps its realistic daylight reflections)
-  const space = useMemo(() => { spaceUniforms.uSunDir.value.copy(SUN_DIR); return createSpaceSky(20000); }, []);
+  const space = useMemo(() => { spaceUniforms.uSunDir.value.copy(SUN_DIR); return createSpaceSky(gl, 20000); }, [gl]);
   const grid = useMemo(() => createHoloGrid(80000, 170), []);
   // lighter, more neutral haze than before (less washed-out terrain, far trees stay visible)
   const fogMonza = useMemo(() => new THREE.FogExp2(MAQ ? MAQUETTE_LIGHT.fogColor : '#a9b1b8', MAQ ? MAQUETTE_LIGHT.fogDensity : 0.00026), []);

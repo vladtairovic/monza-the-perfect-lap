@@ -16,6 +16,9 @@ import type { SceneContext, SceneImpl } from '@/scenes/types';
  * all tweens are created from scratch, so restart / back-navigation always reproduce the same state.
  * Beats: the timeline pauses at each beat label; Space resumes (or auto mode resumes after a hold).
  */
+/** stage.v keys read with a default other than 0 (sv('wing', 0.5), sv('flowSpeed', 1), v('bay', 1), speedVisual ?? 1) */
+const NONZERO_DEFAULT_KEYS = new Set(['wing', 'flowSpeed', 'bay', 'speedVisual']);
+
 class Director {
   tl: gsap.core.Timeline | null = null;
   impl: SceneImpl | null = null;
@@ -50,6 +53,17 @@ class Director {
 
     const tl = gsap.timeline({ paused: true });
     this.tl = tl;
+    // GSAP cannot tween a property that does not exist yet: it warns "Invalid property" and jumps straight to
+    // the end value. stage.v starts empty in every scene and its keys read as 0 when absent (sv/iv default 0),
+    // so a missing key starts at 0 here and `tl.to(st.v, { k: 1, duration })` really fades instead of popping.
+    // Keys read with another default are left untouched.
+    const to = tl.to.bind(tl);
+    tl.to = ((targets: gsap.TweenTarget, vars: gsap.TweenVars, position?: gsap.Position) => {
+      if (targets === stage.v) {
+        for (const k of Object.keys(vars)) if (!(k in stage.v) && !NONZERO_DEFAULT_KEYS.has(k) && typeof vars[k] === 'number') stage.v[k] = 0;
+      }
+      return to(targets, vars, position);
+    }) as typeof tl.to;
     const beatLabels: string[] = [];
     const ctx: SceneContext = {
       meta, tl, stage, cam: cameraRig, assets,

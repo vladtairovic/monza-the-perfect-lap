@@ -165,7 +165,7 @@ export function StudioWorld() {
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[30, 96]} />
         {q.reflectiveFloor ? (
-          <GatedReflectorMaterial resolution={1024} blur={[300, 90]} mixBlur={0.6} mixStrength={1.3} mirror={0.45} depthScale={0} distortion={0.03} distortionMap={marble.heightMap} map={marble.map} normalMap={marble.normalMap} normalScale={normalScale} roughnessMap={marble.roughnessMap} roughness={1} metalness={0} color="#ffffff" envMapIntensity={0.6} alphaMap={alpha} transparent />
+          <GatedReflectorMaterial resolution={512} blur={[300, 90]} mixBlur={0.6} mixStrength={1.3} mirror={0.45} depthScale={0} distortion={0.03} distortionMap={marble.heightMap} map={marble.map} normalMap={marble.normalMap} normalScale={normalScale} roughnessMap={marble.roughnessMap} roughness={1} metalness={0} color="#ffffff" envMapIntensity={0.6} alphaMap={alpha} transparent />
         ) : (
           <meshPhysicalMaterial map={marble.map} normalMap={marble.normalMap} normalScale={normalScale} roughnessMap={marble.roughnessMap} roughness={1} metalness={0} alphaMap={alpha} transparent clearcoat={1} clearcoatRoughness={0.06} />
         )}

@@ -187,7 +187,7 @@ export function EngineLab() {
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, -0.3]} receiveShadow>
         <circleGeometry args={[16, 96]} />
         {q.reflectiveFloor ? (
-          <GatedReflectorMaterial resolution={1024} blur={[420, 140]} mixBlur={0.8} mixStrength={0.55} mirror={0.28} depthScale={0} color="#07080a" metalness={0.6} roughness={0.6} transparent alphaMap={floorAlpha()} />
+          <GatedReflectorMaterial resolution={512} blur={[420, 140]} mixBlur={0.8} mixStrength={0.55} mirror={0.28} depthScale={0} color="#07080a" metalness={0.6} roughness={0.6} transparent alphaMap={floorAlpha()} />
         ) : (
           <meshPhysicalMaterial color="#07080a" metalness={0.5} roughness={0.55} clearcoat={0.4} clearcoatRoughness={0.25} transparent alphaMap={floorAlpha()} />
         )}

@@ -235,3 +235,19 @@ O `GLTFLoader` registra o `MeshoptDecoder`. `tools/textures/upscale_ground.py` l
 - O piso refletivo do estúdio (resolução 1024).
 
 **Verificação:** tsc limpo, vitest 86/86, pytest 94/94, build OK. Build de produção servido por `vite preview` (nova entrada `monza-preview` em `.claude/launch.json`) carrega sem erros e renderiza Monza com o modelo comprimido. Cenas 01, 03, 06, 13 e 15 conferidas no dev server, console limpo.
+
+### Rodada de 2026-12-03 (6ª): céu sem estrelas e segunda otimização
+Tempo de GPU por quadro em 1280×720, qualidade High, antes → depois.
+
+- **Céu de Monza** (`src/worlds/spaceBackdrop.ts`): as estrelas foram removidas, a pedido. As nebulosas vermelhas custavam 20 avaliações de ruído por pixel; agora são renderizadas uma única vez num cube map half-float de 512² por face, e na tela o céu faz uma leitura de textura mais o brilho do sol analítico. Custo do céu: 1,0–1,3 → 0,05 ms. Posição e cor das nebulosas conferidas contra a captura anterior (cena 15). Isto substitui a descrição de estrelas da rodada de 2026-11 acima.
+- **Reflexos dos pisos** do estúdio e do laboratório do motor: textura de reflexo de 1024² → 512². O reflexo é fortemente desfocado, e as capturas das cenas 01 e 06 não mostram diferença visível. Reflexo do estúdio: 3,15 → 0,89 ms; do motor: 0,94 → 0,43 ms.
+- **Resolução adaptativa** (`AdaptiveResolution` em `src/App.tsx`): com média abaixo de 45 fps em janelas de 2 s, a densidade de pixels do 3D cai 0,25 (mínimo 0,75×). Acima de 58 fps por duas janelas seguidas, volta ao máximo do perfil. Os textos são HTML e não perdem nitidez. Quadros acima de 0,25 s e aba em segundo plano são ignorados.
+- **Fades dos textos** (`src/core/director.ts`): o GSAP não anima uma propriedade inexistente; ele avisava "Invalid property" e saltava direto para o valor final. Como `stage.v` começa vazio em toda cena, as caixas apareciam de uma vez em vez do fade de 0,6 s escrito nas cenas. O diretor agora inicia em 0 as chaves ausentes antes de montar a timeline (exceto `wing`, `flowSpeed`, `bay` e `speedVisual`, lidas com outro padrão). Os fades passam a acontecer de fato, e os ~250 avisos por volta completa sumiram. Restam 3 avisos de um `tl.set` instantâneo da cena 17, com comportamento correto.
+- **Totais por cena:**
+  - 01: 7,1 → 4,9 ms
+  - 03: 3,6 → 1,9 ms
+  - 09: 4,3 → 2,8 ms
+  - 15: 4,2 → 2,5 ms
+  - 06: 4,3 → 3,1 ms
+  - 13: 6,5 → 5,9 ms. Ali o custo é do carro em close (verniz do carbono) e do piso do laboratório, sombreamento legítimo mantido para não mudar o visual.
+- tsc limpo, vitest 86/86, pytest 94/94, build OK.

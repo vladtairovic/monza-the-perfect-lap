@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import '@/core/shadowFix';
 import { usePresentation } from '@/core/store';
@@ -33,6 +33,36 @@ function RendererSettings() {
     gl.shadowMap.enabled = q.shadows;
     gl.shadowMap.type = THREE.PCFShadowMap;
   }, [gl, quality]);
+  return null;
+}
+
+/**
+ * Adaptive resolution: if the 3D cannot hold the frame rate, its pixel density drops one step (never below
+ * 0.75×) and climbs back to the quality profile's maximum once there is headroom again. Only the WebGL
+ * canvas changes: titles, boxes and formulas are HTML and stay sharp. Long frames (tab in the background,
+ * loading, scene builds) are ignored so a hitch never lowers the resolution by itself.
+ */
+function AdaptiveResolution() {
+  const setDpr = useThree((s) => s.setDpr);
+  const quality = usePresentation((s) => s.quality);
+  const win = useMemo(() => ({ t: 0, n: 0, good: 0 }), []);
+  const dpr = useRef(0);
+  useEffect(() => {
+    const [, hi] = QUALITY[quality].dpr;
+    dpr.current = Math.min(hi, window.devicePixelRatio || 1);
+    win.t = 0; win.n = 0; win.good = 0;
+  }, [quality, win]);
+  useFrame((_, dt) => {
+    if (dt > 0.25 || document.visibilityState !== 'visible') return;
+    win.t += dt; win.n++;
+    if (win.t < 2) return;
+    const fps = win.n / win.t; win.t = 0; win.n = 0;
+    const [lo, hi] = QUALITY[quality].dpr;
+    const max = Math.min(hi, window.devicePixelRatio || 1), min = Math.min(lo, 0.75);
+    if (fps < 45 && dpr.current > min + 1e-3) { dpr.current = Math.max(min, dpr.current - 0.25); win.good = 0; setDpr(dpr.current); }
+    else if (fps > 58 && dpr.current < max - 1e-3) { if (++win.good >= 2) { dpr.current = Math.min(max, dpr.current + 0.25); win.good = 0; setDpr(dpr.current); } }
+    else win.good = 0;
+  });
   return null;
 }
 
@@ -86,6 +116,7 @@ export default function App() {
         }}
       >
         <RendererSettings />
+        <AdaptiveResolution />
         {assetsOk && (
           <>
             <Atmosphere />
