@@ -15,19 +15,58 @@ compara configurações *dentro das hipóteses declaradas* (§10). A integral tr
 do carro real, e não existe mapeamento quantitativo entre os níveis de asa do modelo e os valores de setup do
 jogo sem calibração experimental (§12).
 
-> **Modelo exibido nas cenas 02, 05–11 e 14–15.** Fonte principal: `Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf`
-> (texto em `docs/fontes/`) e o guia `Monza_Guia_Visual_16x9_Tema_Claro_Corrigido.pdf` (47 páginas; mesmos dados e resultados
-> dos PDFs anteriores, todos os 57 valores conferidos com 40 dígitos em 2026-12-03): um modelo didático de dois trechos (retas L_r = 4140 m a V_r = 0,94·V_max;
-> curvas L_c = 1653 m a V_c limitada pela aderência). Reproduzido operação por operação em
-> `science/monza/pdf_model.py` → `public/data/calculations/pdf-model.json` (`status: "model"`, testes
-> `science/tests/test_pdf_model.py`, espelho TS `src/engines/mathematics/pdfModel.ts`). Resultado: tempo **médio estimado**
-> pela integral tripla sobre D = [0; 5793] × [0,95; 1,05] × [0,98; 1,02] (s, μ, p), com v_r = V_r·p^{1/3} e v_c = V_c·√μ:
-> I_μ ≈ 0,100031284230, I_p ≈ 0,040001185370, A_r = 0,10·T_r·I_p ≈ 0,198755805 s, A_c = 0,04·T_c·I_μ ≈ 0,128240051 s,
-> T̄ = 250(A_r + A_c) ≈ 81,74896394454 s (1:21,749), |81,750 − T̄| ≈ 0,00104 s. Topico 4 com coeficientes numéricos
-> (F_μ = 10 594,80 + 2,916v², F_c ≈ 6,898930666v², 3,982930666v² ≈ 10 594,80); tópico 5 só com V_max, V_r, a e b (sem v_f,
-> sem distância de frenagem); tópico 6 numerado 6.1–6.6, sem Vol(D). A quadratura numérica (`tplquad`) e a regra da
-> potência são conferências independentes, fora dos PDFs. Não é resultado experimental. O modelo detalhado das seções
-> abaixo continua sendo usado pela otimização (cena 12, `optimization.json`).
+## Modelo didático dos documentos (cenas 02, 04–12 e 15–16)
+
+Fontes vigentes desde 2026-12-04: **Monza_Integrais_Triplas_Maxima_Simplificacao.pdf**
+(7 páginas) e **Monza_Guia_Visual_dos_Calculos_16x9.pdf** (46 páginas). Os dois documentos
+mantêm os parâmetros e o resultado anteriores, mas simplificam a resolução das integrações.
+A fonte dos números é `science/monza/pdf_model.py` → `public/data/calculations/pdf-model.json`
+(`status: "model"`), tipada em `src/engines/mathematics/pdfModel.ts`. Os testes Python e
+TypeScript conferem os resultados publicados e a equivalência com quadratura independente.
+
+| Etapa | Documento principal | Guia visual | Resultado ou método |
+|---|---|---|---|
+| Geometria | p. 1 | pp. 1–3 | L = 5793 m, Lr = 4140 m, Lc = 1653 m, R = 115,96 m |
+| Potência e tração | p. 2 | pp. 4–10 | P = 650 000 W, Pw = 585 000 W, Ft ≈ 8357,14 N a 70 m/s |
+| Forças | p. 3 | pp. 11–16 | FD = 4116 N, FL = 10 584 N, Fμ = 24 883,20 N |
+| Curvas | p. 4 | pp. 17–20 | Vc ≈ 51,575685 m/s pelo equilíbrio Fc = Fμ |
+| Dinâmica longitudinal | p. 5 | pp. 21–25 | Vmax, Vr, aceleração e frenagem; sem distância de frenagem |
+| Montagem e integração em s | p. 6, §§6.1–6.3 | pp. 26–38 | Tr ≈ 49,687478817 s; Tc ≈ 32,049986086 s |
+| Separação e integrais auxiliares | p. 7, §6.4 | pp. 39–44 | Fubini; Iμ por partes; Ip pela regra da potência |
+| Resultado | p. 7, §6.5 | pp. 45–46 | T̄ ≈ 81,74896394454 s = 1:21,749 |
+
+### Sequência da integral simplificada
+
+1. Integrar a distância em cada trecho agrupado: `Tr = Lr/Vr` e `Tc = Lc/Vc`.
+2. Usar linearidade e Fubini no domínio retangular positivo
+   D = [0; 5793] × [0,95; 1,05] × [0,98; 1,02] (s, μ, p):
+   `T̄ = K(Δμ·Tr·Ip + Δp·Tc·Iμ)`, com `K = 1/(Δμ·Δp) = 250`.
+3. Integrar a aderência por partes:
+   `Iμ = [√μ] + ½Iμ` ⇒ `Iμ = 2(√1,05 − √0,95) ≈ 0,100031284230`.
+4. Antiderivar a potência pela regra da potência:
+   `Ip = [p^(2/3)/(2/3)] = 3/2(1,02^(2/3) − 0,98^(2/3)) ≈ 0,040001185370`.
+   **O novo documento não usa integração por partes para Ip.**
+5. Distribuir a normalização e somar:
+   `T̄ = 25·Tr·Ip + 10·Tc·Iμ ≈ 49,68895126739 + 32,06001267715 ≈ 81,74896394454 s`.
+
+Os campos `triple.weight_r = K·Δμ` e `triple.weight_c = K·Δp` geram os pesos 25 e 10;
+não são constantes fixas no código: mudanças no domínio atualizam ambos. `term_r` e `term_c`
+são as contribuições já normalizadas, em segundos. Não há arredondamento intermediário.
+O tempo exibido é **médio estimado**, ajustado ao alvo de calibração 1:21,750;
+|81,750 − T̄| ≈ 0,00104 s não representa erro contra uma medição experimental.
+Os comprimentos parciais, raio e demais parâmetros são hipóteses didáticas.
+
+### Compatibilidade e verificações independentes
+
+`Ar`, `Ac`, `Tbar_A`, `step_mu_r`, `step_mu_c`, `coef_p` e `coef_c` continuam no JSON
+por compatibilidade com consumidores da visualização iterada. São formas equivalentes
+anteriores à simplificação, não etapas adicionais do documento atual. `Tbar_A = K(Ar + Ac)`.
+`Tbar_num` (quadratura `tplquad`) e `Tbar_J = Tr·(Ip/Δp) + Tc·(Iμ/Δμ)` são verificações
+independentes; a regra da potência para **Ip** faz parte do novo PDF e não deve ser
+rotulada como externa ao documento. A resolução atual termina na seção **6.5**, sem 6.6.
+
+O modelo detalhado das seções abaixo continua separado e é usado pela otimização
+(cena 13, `optimization.json`); ele não substitui o modelo didático do PDF.
 
 ---
 

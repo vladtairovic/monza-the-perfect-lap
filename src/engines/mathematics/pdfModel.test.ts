@@ -5,7 +5,7 @@ import { fmtBR, texBR, lapBR, type PdfModel } from './pdfModel';
 
 const m = JSON.parse(readFileSync(resolve(__dirname, '../../../public/data/calculations/pdf-model.json'), 'utf8')) as PdfModel;
 
-describe('pdf-model.json (Monza_Integrais_Triplas_Com_Integracao_Por_Partes + guia visual)', () => {
+describe('pdf-model.json (Monza_Integrais_Triplas_Maxima_Simplificacao + guia visual)', () => {
   it('recomputes the average lap time from its own parameters', () => {
     const p = m.params;
     const Pw = p.eta * (p.Pm + p.Pe);
@@ -22,12 +22,19 @@ describe('pdf-model.json (Monza_Integrais_Triplas_Com_Integracao_Por_Partes + gu
     const Jmu = (2 * (Math.sqrt(p.mu_hi) - Math.sqrt(p.mu_lo))) / (p.mu_hi - p.mu_lo);
     expect(Tr * Jp + Tc * Jmu).toBeCloseTo(81.748964, 6);
     expect(m.triple.Tbar).toBeCloseTo(Tr * Jp + Tc * Jmu, 9);
-    // 6.6: parcels before normalisation, target and difference
+    // Legacy equivalent parcels before normalisation, target and difference
     const Ip = 1.5 * (p.p_hi ** (2 / 3) - p.p_lo ** (2 / 3)), Imu = 2 * (Math.sqrt(p.mu_hi) - Math.sqrt(p.mu_lo));
     expect(m.triple.Ar).toBeCloseTo(0.10 * Tr * Ip, 12);
     expect(m.triple.Ac).toBeCloseTo(0.04 * Tc * Imu, 12);
     expect(250 * (m.triple.Ar + m.triple.Ac)).toBeCloseTo(m.triple.Tbar, 9);
     expect(m.triple.diff).toBeCloseTo(0.00103605546, 10);
+    expect(m.triple.weight_r).toBeCloseTo(1 / (p.p_hi - p.p_lo), 12);
+    expect(m.triple.weight_c).toBeCloseTo(1 / (p.mu_hi - p.mu_lo), 12);
+    expect(m.triple.weight_r * Tr * Ip + m.triple.weight_c * Tc * Imu).toBeCloseTo(m.triple.Tbar, 9);
+    expect(m.triple.term_r).toBeCloseTo(49.68895126739, 10);
+    expect(m.triple.term_c).toBeCloseTo(32.06001267715, 10);
+    expect(m.source).toContain('Monza_Integrais_Triplas_Maxima_Simplificacao.pdf');
+    expect(m.source).toContain('Monza_Guia_Visual_dos_Calculos_16x9.pdf');
     expect(m.display).toEqual({ Tbar: '1:21,749', target: '1:21,750' });
   });
   it('formats numbers like the PDF', () => {

@@ -15,7 +15,7 @@ import { playLapTime } from './timeMap';
 import './scenes.css';
 
 /**
- * Calculation scenes 05 and 07–09, from "Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf" and its visual guide (topics 1, 3–5).
+ * Calculation scenes 05 and 07–09, from "Monza_Integrais_Triplas_Maxima_Simplificacao.pdf" and its visual guide (topics 1, 3–5).
  * Every number comes from getAssets().pdf (science/monza/pdf_model.py → pdf-model.json).
  * Timing rule (all scenes): ≤ 20 s including transitions; every formula, hologram and label is fully on
  * screen by 10 s; the remaining time is demonstration (camera, integration, highlights) and reading.

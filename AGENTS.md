@@ -6,7 +6,7 @@ Read this file first. Keep it current when contracts change.
 ## 1. Product in one paragraph
 
 A local, offline, full-screen web application (Vite + React + TypeScript + Three.js / React Three Fiber)
-that presents a Calculus II project as a continuous 16-scene cinematic. The science (lap-time model,
+that presents a Calculus II project as a continuous 17-scene cinematic. The science (lap-time model,
 triple integral, optimisation, telemetry) lives in an independent Python layer (`science/`) that writes
 JSON consumed by the front-end (`public/data/`). The visuals never invent data: every number on screen
 comes from a JSON file whose `status` says whether it is a `hypothesis`, `model` output, `calibrated`
@@ -114,7 +114,7 @@ at `public/media/videos/`.
 - `lap-optimal.json`: same schema as `lap-nominal.json`, for a*.
 - Measured `experiments.json` adds `setups.*.stats`, `results`, `warnings`; lap files add `id, status, source, setup, purpose, valid, sectorsMs, extra, provenance`; `alignment` is `null` until `align.py` runs (matrix may be a reflection — apply to points only).
 - Optional `public/data/experiments/calibration.json` overrides model coefficients (`status: "calibrated"`).
-- `calculations/pdf-model.json` (`science/monza/pdf_model.py`, sources `Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf` + `Monza_Guia_Visual_16x9_Tema_Claro_Corrigido.pdf`) is the single
+- `calculations/pdf-model.json` (`science/monza/pdf_model.py`, sources `Monza_Integrais_Triplas_Maxima_Simplificacao.pdf` + `Monza_Guia_Visual_dos_Calculos_16x9.pdf`) is the single
   source of every number shown in scenes 02, 05–12 and 15–16 (numbering after the 2026-12-03 merge of scenes 04/05 and the split of the integration into scenes 11–12): `geometry`, `power`, `forces`, `corner`, `longitudinal`, `single`, `triple`
   (incl. `Ar`, `Ac`, `Tbar_A`, `target`, `diff`, `Tbar_s`, `Tbar_ms`) and `display` (`Tbar`, `target`); `forces.kD`/`kL` (0,84; 2,16) and
   `corner.Vc2` follow the documents' numeric-coefficient form. Removed on 2026-12-03 (not in the documents): `longitudinal.ds/vf/db`,
@@ -122,3 +122,13 @@ at `public/media/videos/`.
 2. The behaviour was executed and observed (browser screenshot, console clean, or script output).
 3. Docs updated for any contract, hypothesis or limitation.
 4. Nothing claimed as done without verification.
+
+### Calculation presentation update — 2026-12-04
+- Current source PDFs are versioned under `docs/fontes/` (7-page calculation document and 46-page visual guide).
+- Section 6.4 separates the terms by linearity/Fubini: `Tbar = weight_r * Tr * Ip + weight_c * Tc * Imu`;
+  `triple.weight_r = K*dmu` (25), `weight_c = K*dp` (10). `Imu` uses integration by parts;
+  `Ip` uses the power rule. Final result is section 6.5. Values and hypothesis/model status are unchanged.
+- Older `Ar`, `Ac`, `Tbar_A`, `Jp`, `Jmu` fields remain equivalent representations for compatibility;
+  they are not the primary derivation shown on screen. Numeric quadrature remains an additional check.
+- Scene 16 shows the estimate versus `experiments.authorLap` and relative error only. No setup comparison.
+  Missing author lap stays pending; one recorded lap cannot establish statistical validation.

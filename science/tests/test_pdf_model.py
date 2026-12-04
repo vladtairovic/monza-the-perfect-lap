@@ -1,6 +1,7 @@
-"""Valores de "Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf" e do guia visual
-"Monza_Guia_Visual_16x9_Tema_Claro_Corrigido.pdf", reproduzidos operação por operação (tópicos 1 a 6)."""
-from science.monza.pdf_model import compute
+"""Valores de "Monza_Integrais_Triplas_Maxima_Simplificacao.pdf" e do guia visual
+"Monza_Guia_Visual_dos_Calculos_16x9.pdf", reproduzidos operação por operação (tópicos 1 a 6)."""
+import pytest
+from science.monza.pdf_model import P, compute
 
 
 def test_topicos_1_a_3():
@@ -32,7 +33,7 @@ def test_topico_5_quatro_resultados():
     assert not {'vf', 'db', 'ds'} & lg.keys()  # fora do escopo dos documentos
 
 
-def test_topico_6_integral_tripla_por_partes():
+def test_topico_6_separacao_por_fubini_e_resultado():
     r = compute(); s, t = r['single'], r['triple']
     assert abs(t['dmu'] - 0.10) < 1e-12 and abs(t['dp'] - 0.04) < 1e-12 and abs(t['K'] - 250) < 1e-9
     assert abs(s['Tr'] - 49.687478817) < 5e-10 and abs(s['Tc'] - 32.049986086) < 5e-10
@@ -42,6 +43,25 @@ def test_topico_6_integral_tripla_por_partes():
     assert abs(t['Tbar'] - 81.74896394454) < 5e-11 and abs(t['Tbar_A'] - t['Tbar']) < 1e-10
     assert abs(t['Tbar_s'] - 21.74896394454) < 5e-11 and round(t['Tbar_ms']) == 749
     assert abs(t['diff'] - 0.00103605546) < 1e-11
-    # conferência independente (fora dos PDFs): quadratura numérica e regra da potência
+    assert t['weight_r'] == pytest.approx(25) and t['weight_c'] == pytest.approx(10)
+    assert t['term_r'] == pytest.approx(49.68895126739, abs=5e-11)
+    assert t['term_c'] == pytest.approx(32.06001267715, abs=5e-11)
+    # Conferência independente: quadratura numérica e médias normalizadas J.
     assert abs(t['Tbar'] - t['Tbar_num']) < 1e-9 and abs(t['Tbar'] - t['Tbar_J']) < 1e-9
     assert 'vol' not in t and 'T0' not in s
+
+
+@pytest.mark.parametrize('bounds', [(0.9, 1.15, 0.92, 1.06), (0.98, 1.02, 0.8, 1.1)])
+def test_fubini_weights_follow_domain_and_match_quadrature(bounds):
+    """Changing either interval must not retain the PDF's fixed 0.10, 25 or 10."""
+    lo_mu, hi_mu, lo_p, hi_p = bounds
+    r = compute(dict(P, mu_lo=lo_mu, mu_hi=hi_mu, p_lo=lo_p, p_hi=hi_p))
+    t, s = r['triple'], r['single']
+    assert t['weight_r'] == pytest.approx(1 / (hi_p - lo_p))
+    assert t['weight_c'] == pytest.approx(1 / (hi_mu - lo_mu))
+    assert t['term_r'] == pytest.approx(t['weight_r'] * s['Tr'] * t['Ip'])
+    assert t['term_c'] == pytest.approx(t['weight_c'] * s['Tc'] * t['Imu'])
+    assert t['Tbar'] == pytest.approx(t['Tbar_num'], abs=1e-9)
+    assert t['Tbar'] == pytest.approx(t['Tbar_J'], abs=1e-9)
+    assert t['Tbar'] == pytest.approx(t['Tbar_A'], abs=1e-9)
+    assert t['coef_p'] == pytest.approx((hi_mu - lo_mu) * s['Tr'] * 1.5)

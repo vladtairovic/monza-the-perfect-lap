@@ -29,8 +29,8 @@ export const CREDITS = {
 };
 
 export const REFERENCES = [
-  'Monza_Integrais_Triplas_Com_Integracao_Por_Partes — Integrais triplas aplicadas à Fórmula 1 (Cálculo II): tópicos 1–6 com integração por partes, fonte dos cálculos das cenas 02, 05–12 e 16.',
-  'Monza_Guia_Visual_16x9_Tema_Claro_Corrigido — guia de cálculos em 47 páginas (fórmula literal, substituição e resolução operação por operação).',
+  'Monza_Integrais_Triplas_Maxima_Simplificacao — Integrais triplas aplicadas à Fórmula 1 (Cálculo II): tópicos 1–6 com integração por partes, fonte dos cálculos das cenas 02, 05–12 e 16.',
+  'Monza_Guia_Visual_dos_Calculos_16x9 — guia de cálculos em 46 páginas (fórmula literal, substituição e resolução operação por operação).',
   'FORMULA 1. Italy — Autodromo Nazionale Monza (extensão nominal 5,793 km). Disponível em: https://www.formula1.com/en/racing/2026/italy.',
   'STEWART, J. Cálculo, Volume 2. 8. ed. São Paulo: Cengage Learning, 2017. (integrais múltiplas, teorema de Fubini)',
   'MILLIKEN, W. F.; MILLIKEN, D. L. Race Car Vehicle Dynamics. Warrendale: SAE International, 1995.',

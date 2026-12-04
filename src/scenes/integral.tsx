@@ -19,12 +19,12 @@ import type { SceneImpl } from './types';
 import './scenes.css';
 
 /**
- * 10–11 — THE THIRD DIMENSION / SOLVING BY PARTS (PDF "Monza_Integrais_Triplas_Com_Integracao_Por_Partes",
- * tópicos 6.1–6.12) in the INTEGRAL SPACE (src/worlds/integral/). Every number comes from getAssets().pdf.
+ * 10–12 — THE THIRD DIMENSION / SOLVING BY PARTS / THE LAST INTEGRAL (PDF "Monza_Integrais_Triplas_Maxima_Simplificacao",
+ * tópicos 6.1–6.5) in the INTEGRAL SPACE (src/worlds/integral/). Every number comes from getAssets().pdf.
  * p11: the domain D is assembled with its three axes, the integrand 1/v is painted on it, dV is isolated and the
  *      first integration (in s) collapses the box into the (μ, p) sheet T_r p^{-1/3} + T_c μ^{-1/2}.
- * p12: same space, other composition and camera: the sheet collapses along μ (by parts), the strip along p
- *      (by parts) into the scalar T̄ — a gold column split into 250A_r and 250A_c.
+ * p12: Fubini separates both terms; integration by parts resolves the grip factor.
+ * p13: the power rule resolves the power factor; the gold column shows 25 Tr Ip + 10 Tc Imu.
  * Timing: ≤ 20 s; every panel, formula, label and hologram is on screen by 10 s; 10–19.4 s = demonstration.
  */
 const pdf = (): PdfModel => getAssets().pdf;
@@ -204,7 +204,7 @@ export const p11: SceneImpl = {
 // integration, by parts, laid out over both columns. The third integration and the result are scene 12.
 /** two derivation columns per scene since the split: roomier equations than the earlier single-scene layout */
 const EQ_FS2 = 'clamp(11px, min(1.15vw, 2.05vh), 22px)';
-/** scenes 11–12: one large box on the right, below the pinned title line */
+/** scenes 11–12: one large centered box with two ordered derivation columns */
 const BOXW = 'min(1160px, 74vw)';
 export const p12: SceneImpl = {
   build({ tl, stage: st, beat, shot }) {
@@ -246,21 +246,21 @@ export const p12: SceneImpl = {
     );
   },
   Overlay() {
-    const m = pdf(); const T = m.triple, S = m.single;
-    const ma = t(T.mu[0], 2), mb = t(T.mu[1], 2), pa = t(T.p[0], 2), pb = t(T.p[1], 2);
+    const T = pdf().triple;
+    const ma = t(T.mu[0], 2), mb = t(T.mu[1], 2);
     const dmu = t(T.dmu, 2), dp = t(T.dp, 2), K = t(T.K, 0);
     const sqB = t(Math.sqrt(T.mu[1]), 12), sqA = t(Math.sqrt(T.mu[0]), 12);
-    const pB = t(Math.pow(T.p[1], 2 / 3), 12), pA = t(Math.pow(T.p[0], 2 / 3), 12);
-    const quadOk = Math.abs(T.Tbar_num - T.Tbar) < 1e-9;
-    void S; void sqB; void sqA; void pB; void pA; void quadOk; void dp;
     return (
       <>
         <SceneHeader pinned />
         <Col k="pL" style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: BOXW, maxHeight: '80vh', overflow: 'auto', pointerEvents: 'auto', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(16px, 1.6vw, 30px)', alignContent: 'start' }}>
           <div className="stack-tight">
-            <Title>6.4 · Segunda integração: aderência <Var>μ</Var> — retas</Title>
-          <StageText k="m1"><Q fs={EQ_FS2} tex={R`\begin{aligned}\int_{${ma}}^{${mb}}T_rp^{-1/3}\,d\mu&=T_rp^{-1/3}\big[\mu\big]_{${ma}}^{${mb}}=T_rp^{-1/3}(${mb}-${ma})\\&=${dmu}\,T_rp^{-1/3}\end{aligned}`} /></StageText>
-            <Title>6.4 · Curvas — integração por partes</Title>
+            <Title>6.4 · Separação por linearidade e Fubini</Title>
+          <StageText k="m1">
+            <div className="note-small" style={NOTE}>Cada termo depende de um único fator. Integrar o outro fator fornece a largura de seu intervalo.</div>
+            <Q fs={EQ_FS2} tex={R`\begin{aligned}\bar T&=K\big(T_r\Delta\mu\,I_p+T_c\Delta p\,I_\mu\big)\\&=${K}\big(${dmu}\,T_rI_p+${dp}\,T_cI_\mu\big)\\&=${t(T.weight_r, 0)}\,T_rI_p+${t(T.weight_c, 0)}\,T_cI_\mu\end{aligned}`} />
+          </StageText>
+            <Title>Aderência · fórmula e escolhas</Title>
           <StageText k="m2"><Q fs={EQ_FS2} tex={R`d(uw)=u\,dw+w\,du\;\Rightarrow\;\int u\,dw=uw-\int w\,du`} /></StageText>
           <StageText k="m3"><Q fs={EQ_FS2} tex={R`u=\mu^{-1/2},\quad dw=d\mu,\quad w=\mu,\quad du=-\tfrac12\mu^{-3/2}d\mu`} /></StageText>
           <StageText k="m4"><Q fs={EQ_FS2} tex={R`\begin{aligned}I_\mu&=\int_{${ma}}^{${mb}}\mu^{-1/2}d\mu=\big[\mu\,\mu^{-1/2}\big]_{${ma}}^{${mb}}-\int_{${ma}}^{${mb}}\mu\big(-\tfrac12\mu^{-3/2}\big)d\mu\\&=\big[\mu^{1/2}\big]_{${ma}}^{${mb}}+\tfrac12\int_{${ma}}^{${mb}}\mu^{-1/2}\,d\mu\end{aligned}`} /></StageText>
@@ -269,9 +269,11 @@ export const p12: SceneImpl = {
             <Title>6.4 · Valor da integral auxiliar <Var>I<sub>μ</sub></Var></Title>
           <StageText k="m5"><Q fs={EQ_FS2} tex={R`I_\mu=\big[\sqrt\mu\big]_{${ma}}^{${mb}}+\tfrac12I_\mu\;\Rightarrow\;I_\mu-\tfrac12I_\mu=\big[\sqrt\mu\big]_{${ma}}^{${mb}}`} /></StageText>
           <StageText k="m6"><Q fs={EQ_FS2} tex={R`\begin{aligned}\tfrac12I_\mu&=\sqrt{${mb}}-\sqrt{${ma}}\\I_\mu&=2\big(\sqrt{${mb}}-\sqrt{${ma}}\big)\\I_\mu&\approx2(${sqB}-${sqA})\\&\approx${t(T.Imu, 12)}\end{aligned}`} /></StageText>
-          <StageText k="m7"><div className="note-small" style={NOTE}>Multiplicamos por T<sub>c</sub> e reunimos as duas contribuições.</div></StageText>
-          <Result k="m8"><div className="note-small" style={{ ...NOTE, color: 'var(--c-gold)' }}>Resultado após a segunda integração</div>
-            <Q fs={EQ_FS2} tex={R`\bar T=${K}\int_{${pa}}^{${pb}}\big(${dmu}\,T_rp^{-1/3}+T_cI_\mu\big)\,dp`} /></Result>
+          <StageText k="m7"><div className="note-small" style={NOTE}>I<sub>μ</sub> e I<sub>p</sub> são integrais auxiliares adimensionais. A próxima cena resolve I<sub>p</sub> pela regra da potência.</div></StageText>
+          <Result k="m8"><div className="note-small" style={{ ...NOTE, color: 'var(--c-gold)' }}>Aderência resolvida · falta calcular a potência</div>
+            <Q fs={EQ_FS2} tex={R`I_\mu\approx${t(T.Imu, 12)}`} />
+            <div className="note-small" style={NOTE}>Documento, p. 7, §6.4 · guia visual, pp. 39–42.</div>
+          </Result>
           </div>
         </Col>
       </>
@@ -280,8 +282,8 @@ export const p12: SceneImpl = {
 };
 
 // =================================================================================================
-// 12 — THE LAST INTEGRAL (6.5–6.6): from the p strip left by scene 11, the third integration (by parts) folds
-// it into the scalar T̄ — the gold column split into 250A_r and 250A_c — and the final result.
+// 12 — THE LAST INTEGRAL (6.4–6.5): power-rule antiderivative and final separated sum.
+// The sequential 3D collapse remains an equivalent illustration of Fubini.
 const SHOT13A = () => shots.orbit({ center: IW(X_BAR - 0.6, 0.4, 0), radius: [11.6, 10.4], height: [3.2, 2.4], from: -0.15, to: 0.18, fov: 34 });
 const SHOT13B = () => shots.orbit({ center: IW(X_BAR - 0.4, 0.5, 0), radius: [10.4, 9.6], height: [2.4, 1.6], from: 0.18, to: 0.42, fov: 34 });
 export const p13: SceneImpl = {
@@ -324,46 +326,44 @@ export const p13: SceneImpl = {
       <>
         <Tag3D k="lblStrip" at={IW(X_STRIP, Y_MID - 0.12, BOX.zLo)} align="left">∫ dμ → faixa (p)<span className="sub">{f(T.dmu, 2)} T<sub>r</sub> p<sup>−1/3</sup> + T<sub>c</sub> I<sub>μ</sub></span></Tag3D>
         <Tag3D k="lblGold" tone="gold" at={IW(X_BAR + BAR.w / 2, BAR.h + 0.1, 0)}>∫ dp → T̄<span className="sub">{lapBR(T.Tbar)}</span></Tag3D>
-        <Tag3D k="lblGold" tone="gold" at={IW(X_BAR + BAR.w / 2 + 0.05, g.hr + g.hc / 2, 0)}>250A<sub>c</sub><span className="sub">curvas</span></Tag3D>
-        <Tag3D k="lblGold" tone="gold" at={IW(X_BAR + BAR.w / 2 + 0.05, g.hr / 2, 0)}>250A<sub>r</sub><span className="sub">retas</span></Tag3D>
+        <Tag3D k="lblGold" tone="gold" at={IW(X_BAR + BAR.w / 2 + 0.05, g.hr + g.hc / 2, 0)}>{f(T.weight_c, 0)} T<sub>c</sub> I<sub>μ</sub><span className="sub">curvas</span></Tag3D>
+        <Tag3D k="lblGold" tone="gold" at={IW(X_BAR + BAR.w / 2 + 0.05, g.hr / 2, 0)}>{f(T.weight_r, 0)} T<sub>r</sub> I<sub>p</sub><span className="sub">retas</span></Tag3D>
       </>
     );
   },
   Overlay() {
     const m = pdf(); const T = m.triple, S = m.single;
-    const ma = t(T.mu[0], 2), mb = t(T.mu[1], 2), pa = t(T.p[0], 2), pb = t(T.p[1], 2);
+    const pa = t(T.p[0], 2), pb = t(T.p[1], 2);
     const dmu = t(T.dmu, 2), dp = t(T.dp, 2), K = t(T.K, 0);
-    const sqB = t(Math.sqrt(T.mu[1]), 12), sqA = t(Math.sqrt(T.mu[0]), 12);
     const pB = t(Math.pow(T.p[1], 2 / 3), 12), pA = t(Math.pow(T.p[0], 2 / 3), 12);
     const quadOk = Math.abs(T.Tbar_num - T.Tbar) < 1e-9;
-    void S; void sqB; void sqA; void pB; void pA; void quadOk; void dp;
     return (
       <>
         <SceneHeader pinned />
         <Col k="pL" style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: BOXW, maxHeight: '80vh', overflow: 'auto', pointerEvents: 'auto', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(16px, 1.6vw, 30px)', alignContent: 'start' }}>
           <div className="stack-tight">
-            <Title>6.5 · Terceira integração: potência <Var>p</Var> — retas, por partes</Title>
-          <StageText k="q1"><Q fs={EQ_FS2} tex={R`u=p^{-1/3},\quad dw=dp,\quad w=p,\quad du=-\tfrac13p^{-4/3}dp`} /></StageText>
-          <StageText k="q2"><Q fs={EQ_FS2} tex={R`\begin{aligned}I_p&=\int_{${pa}}^{${pb}}p^{-1/3}dp=\big[p\,p^{-1/3}\big]_{${pa}}^{${pb}}-\int_{${pa}}^{${pb}}p\big(-\tfrac13p^{-4/3}\big)dp\\&=\big[p^{2/3}\big]_{${pa}}^{${pb}}+\tfrac13\int_{${pa}}^{${pb}}p^{-1/3}\,dp\end{aligned}`} /></StageText>
-          <StageText k="q3"><Q fs={EQ_FS2} tex={R`\begin{aligned}I_p&=\big[p^{2/3}\big]_{${pa}}^{${pb}}+\tfrac13I_p\;\Rightarrow\;I_p-\tfrac13I_p=\big[p^{2/3}\big]_{${pa}}^{${pb}}\\ \tfrac23I_p&=${pb}^{2/3}-${pa}^{2/3}\;\Rightarrow\;I_p=\tfrac32\big(${pb}^{2/3}-${pa}^{2/3}\big)\end{aligned}`} /></StageText>
+            <Title>6.4 · Potência — regra da potência</Title>
+          <StageText k="q1"><div className="note-small" style={NOTE}>Fórmula: somar 1 ao expoente e dividir pelo novo expoente.</div><Q fs={EQ_FS2} tex={R`\int p^n\,dp=\frac{p^{n+1}}{n+1}+C,\quad n\ne-1`} /></StageText>
+          <StageText k="q2"><Q fs={EQ_FS2} tex={R`-\tfrac13+1=\tfrac23,\qquad I_p=\int_{${pa}}^{${pb}}p^{-1/3}\,dp=\left[\frac{p^{2/3}}{2/3}\right]_{${pa}}^{${pb}}`} /></StageText>
+          <StageText k="q3"><div className="note-small" style={NOTE}>Aplicar o limite superior menos o inferior.</div><Q fs={EQ_FS2} tex={R`I_p=\tfrac32\big(${pb}^{2/3}-${pa}^{2/3}\big)`} /></StageText>
           <StageText k="q4"><Q fs={EQ_FS2} tex={R`I_p\approx\tfrac32(${pB}-${pA})\approx${t(T.Ip, 12)}`} /></StageText>
-          <StageText k="q5"><Q fs={EQ_FS2} tex={R`\int_{${pa}}^{${pb}}${dmu}\,T_rp^{-1/3}\,dp=${dmu}\,T_rI_p`} /></StageText>
+          <StageText k="q5"><div className="note-small" style={NOTE}>I<sub>p</sub> está resolvida. Com I<sub>μ</sub> da cena anterior, podemos somar as contribuições de retas e curvas.</div></StageText>
           </div>
           <div className="stack-tight">
-            <Title>6.5 · Curvas: constante em relação a <Var>p</Var></Title>
-          <StageText k="q6"><Q fs={EQ_FS2} tex={R`\begin{aligned}\int_{${pa}}^{${pb}}T_cI_\mu\,dp&=T_cI_\mu\big[p\big]_{${pa}}^{${pb}}\\&=T_cI_\mu(${pb}-${pa})=${dp}\,T_cI_\mu\end{aligned}`} /></StageText>
-          <Result k="q7"><div className="note-small" style={{ ...NOTE, color: 'var(--c-gold)' }}>Resultado após a terceira integração</div>
-            <Q fs={EQ_FS2} tex={R`\bar T=${K}\big[${dmu}\,T_rI_p+${dp}\,T_cI_\mu\big]`} /></Result>
-            <Title>6.6 · Resultado final</Title>
-          <StageText k="a1"><Q fs={EQ_FS2} tex={R`\begin{aligned}${dmu}\,T_rI_p&\approx${dmu}\cdot${t(S.Tr, 9)}\cdot${t(T.Ip, 12)}\&\approx${t(T.Ar, 12)}\end{aligned}`} /></StageText>
-          <StageText k="a2"><Q fs={EQ_FS2} tex={R`\begin{aligned}${dp}\,T_cI_\mu&\approx${dp}\cdot${t(S.Tc, 9)}\cdot${t(T.Imu, 12)}\&\approx${t(T.Ac, 12)}\end{aligned}`} /></StageText>
-          <StageText k="r1"><Q fs={EQ_FS2} tex={R`\begin{aligned}\bar T&=${K}\big(${dmu}\,T_rI_p+${dp}\,T_cI_\mu\big)\approx${K}(${t(T.Ar, 12)}+${t(T.Ac, 12)})\\&\approx${K}\cdot${t(T.Ar + T.Ac, 12)}\approx${t(T.Tbar, 11)}\ \text{s}\end{aligned}`} /></StageText>
+            <Title>6.5 · Resultado — fórmula e substituição</Title>
+          <StageText k="q6"><Q fs={EQ_FS2} tex={R`${K}\cdot${dmu}=${t(T.weight_r, 0)},\qquad ${K}\cdot${dp}=${t(T.weight_c, 0)}`} /></StageText>
+          <Result k="q7"><Q fs={EQ_FS2} tex={R`\bar T=${t(T.weight_r, 0)}\,T_rI_p+${t(T.weight_c, 0)}\,T_cI_\mu`} /></Result>
+          <StageText k="a1"><Q fs={EQ_FS2} tex={R`\begin{aligned}${t(T.weight_r, 0)}\,T_rI_p&\approx${t(T.weight_r, 0)}\cdot${t(S.Tr, 9)}\cdot${t(T.Ip, 12)}\\&\approx${t(T.term_r, 11)}\ \text{s}\end{aligned}`} /></StageText>
+          <StageText k="a2"><Q fs={EQ_FS2} tex={R`\begin{aligned}${t(T.weight_c, 0)}\,T_cI_\mu&\approx${t(T.weight_c, 0)}\cdot${t(S.Tc, 9)}\cdot${t(T.Imu, 12)}\\&\approx${t(T.term_c, 11)}\ \text{s}\end{aligned}`} /></StageText>
+          <StageText k="r1"><Q fs={EQ_FS2} tex={R`\begin{aligned}\bar T&\approx${t(T.term_r, 11)}+${t(T.term_c, 11)}\\&\approx${t(T.Tbar, 11)}\ \text{s}\end{aligned}`} /></StageText>
           <StageText k="r2"><div className="row" style={{ alignItems: 'center', gap: 14, flexWrap: 'nowrap' }}>
             <div><div className="t-kicker gold" style={{ fontSize: 10 }}>Tempo de volta estimado</div><div className="big-num" style={{ fontSize: 'clamp(30px, min(3.2vw, 6vh), 60px)' }}>{lapBR(T.Tbar)}</div></div>
             <div className="t-mono" style={{ ...NOTE, color: 'var(--c-white-dim)' }}>{f(T.Tbar, 11)} − 60 = {f(T.Tbar_s, 11)} s<br />≈ {f(T.Tbar_s, 3)} s · valores arredondados só para exibição</div>
           </div></StageText>
-          <StageText k="r3"><div className="note-small" style={NOTE}><span style={{ color: 'var(--c-gold)' }}>Conferência independente (fora do PDF):</span> quadratura numérica {f(T.Tbar_num, 9)} s ({quadOk ? 'diferença < 10⁻⁹ s' : 'diferença ≥ 10⁻⁹ s'}). 250A<sub>r</sub> ≈ {f(T.term_r, 10)} s (retas) · 250A<sub>c</sub> ≈ {f(T.term_c, 10)} s (curvas). Alvo de calibração {lapBR(T.target)}: |{f(T.target, 3)} − T̄| ≈ {f(T.diff, 11)} s.</div>
-            <div className="row" style={{ marginTop: 4, gap: 8 }}><Badge kind="model" /><span className="note-small" style={NOTE}>Estimativa didática calibrada ao alvo — não é medição.</span></div></StageText>
+          <StageText k="r3"><div className="note-small" style={NOTE}><span style={{ color: 'var(--c-gold)' }}>Conferência adicional:</span> quadratura {f(T.Tbar_num, 9)} s ({quadOk ? 'diferença < 10⁻⁹ s' : 'diferença ≥ 10⁻⁹ s'}).</div>
+            <div className="row" style={{ marginTop: 4, gap: 8 }}><Badge kind="model" /><span className="note-small" style={NOTE}>Estimativa calibrada, não medição.</span></div>
+            <div className="note-small" style={NOTE}>Documento, p. 7, §§6.4–6.5 · guia, pp. 43–46.</div>
+          </StageText>
           </div>
         </Col>
       </>

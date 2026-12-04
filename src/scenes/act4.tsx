@@ -6,7 +6,7 @@ import { labWorld, TABLE_TOP, trackToTable, holoTrackUniforms } from '@/worlds/L
 import { STUDIO_ORIGIN } from '@/worlds/StudioWorld';
 import { getAssets } from '@/core/assets';
 import { stage } from '@/core/stage';
-import { useJson, URLS, type Optimization, type LapProfile, type Experiments } from '@/core/data';
+import { useJson, URLS, type LapProfile, type Experiments } from '@/core/data';
 import { setActiveProfile } from '@/engines/vehicle/motion';
 import { Badge, Eq, LinePlot, fmt, fmtLap, useStageFrame } from '@/components/scientific/primitives';
 import { GameplayInsert, LapComparison, LAP_VIDEOS } from '@/engines/video-sync/VideoSync';
@@ -305,14 +305,9 @@ export const s15: SceneImpl = {
   },
   Overlay() {
     const exp = useJson<Experiments>(URLS.experiments);
-    const opt = useJson<Optimization>(URLS.optimization);
     const pdf = getAssets().pdf; const T = pdf.triple;
-    const measured = exp?.status === 'measured';
-    const stats = (k: string) => exp?.setups?.[k]?.stats;
-    const ms = (x?: number) => (x ? fmtLap(x / 1000) : '—');
+    const checked = Math.abs(T.Tbar_num - T.Tbar) < 1e-9 && Math.abs(T.Tbar_J - T.Tbar) < 1e-9;
     const P = <Badge kind="pending" />;
-    const M = measured && stats('default')?.meanMs && stats('optimized')?.meanMs ? ((stats('default')!.meanMs! - stats('optimized')!.meanMs!) / stats('default')!.meanMs!) * 100 : null;
-    const E = measured && stats('optimized')?.meanMs ? (Math.abs(stats('optimized')!.meanMs! / 1000 - T.Tbar) / (stats('optimized')!.meanMs! / 1000)) * 100 : null;
     // single lap recorded by the author (no telemetry, not attributed to a setup)
     const author = exp?.authorLap?.status === 'measured' ? exp.authorLap : null;
     const tExp = author ? author.lapTimeMs / 1000 : null;
@@ -322,18 +317,19 @@ export const s15: SceneImpl = {
       <>
         <SceneHeader />
         {/* left column: the three boxes of the mathematical estimate stacked in one flex column (they can never overlap) */}
-        <div className="ov-left" style={{ top: '8%', bottom: 'calc(var(--safe) * 1.2)', transform: 'none', width: 'min(600px, 40vw)', maxWidth: 'min(600px, 40vw)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="ov-left proof-column" style={{ top: '8%', bottom: 'calc(var(--safe) * 1.4)', overflowY: 'auto', pointerEvents: 'auto', transform: 'none', width: 'min(600px, 40vw)', maxWidth: 'min(600px, 40vw)', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <StageText k="m1">
             <div className="panel glass eq-steps" style={{ padding: '16px 22px' }}>
-              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}><div className="t-kicker gold">Estimativa matemática · integral tripla (PDF)</div><Badge kind="model" /></div>
-              <Eq className="small" tex={R`A_r=0{,}10\,T_rI_p\approx0{,}10\cdot${texBR(pdf.single.Tr, 9)}\cdot${texBR(T.Ip, 12)}\approx${texBR(T.Ar, 12)}`} />
-              <Eq className="small" tex={R`A_c=0{,}04\,T_cI_\mu\approx0{,}04\cdot${texBR(pdf.single.Tc, 9)}\cdot${texBR(T.Imu, 12)}\approx${texBR(T.Ac, 12)}`} />
+              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}><div className="t-kicker gold">Estimativa · integral tripla (PDF)</div><Badge kind="model" /></div>
+              <Eq className="small" tex={R`\bar T=${texBR(T.weight_r, 0)}\,T_rI_p+${texBR(T.weight_c, 0)}\,T_cI_\mu`} />
+              <Eq className="small" tex={R`${texBR(T.weight_r, 0)}\,T_rI_p\approx${texBR(T.weight_r, 0)}\cdot${texBR(pdf.single.Tr, 9)}\cdot${texBR(T.Ip, 12)}`} />
+              <Eq className="small" tex={R`${texBR(T.weight_c, 0)}\,T_cI_\mu\approx${texBR(T.weight_c, 0)}\cdot${texBR(pdf.single.Tc, 9)}\cdot${texBR(T.Imu, 12)}`} />
               <StageText k="m2">
-                <Eq className="small" tex={R`\bar T=250(A_r+A_c)\approx250(${texBR(T.Ar, 12)}+${texBR(T.Ac, 12)})`} />
-                <Eq className="small" tex={R`\bar T\approx250\cdot${texBR(T.Ar + T.Ac, 12)}\approx${texBR(T.Tbar, 11)}\ \text{s}`} />
-                <div className="note-small">250A<sub>r</sub> ≈ {fmtBR(T.term_r, 10)} s (retas) + 250A<sub>c</sub> ≈ {fmtBR(T.term_c, 10)} s (curvas)</div>
+                <Eq className="small" tex={R`\bar T\approx${texBR(T.term_r, 11)}+${texBR(T.term_c, 11)}`} />
+                <Eq className="small" tex={R`\bar T\approx${texBR(T.Tbar, 11)}\ \text{s}`} />
+                <div className="note-small">Retas + curvas · documento, p. 7, §6.5 · guia, pp. 45–46</div>
               </StageText>
-              <StageText k="m3"><div className="row" style={{ alignItems: 'flex-end', gap: 26, marginTop: 10 }}>
+              <StageText k="m3"><div className="proof-times">
                 <div><div className="lbl">tempo médio estimado T̄</div><div className="big-num" style={{ color: 'var(--c-gold, #c6a76a)', lineHeight: 1.05 }}>{pdf.display.Tbar}</div></div>
                 <div style={{ paddingBottom: 6 }}><div className="lbl">alvo de calibração</div><div className="mid-num">{pdf.display.target}</div><div className="note-small">|{fmtBR(T.target, 3)} − T̄| ≈ {fmtBR(T.diff, 5)} s</div></div>
               </div></StageText>
@@ -343,36 +339,34 @@ export const s15: SceneImpl = {
             <div className="panel glass" style={{ padding: '14px 22px' }}>
               <div className="t-kicker gold">Conferência independente (fora do PDF)</div>
               <div className="kv" style={{ gridTemplateColumns: '1fr auto', marginTop: 8 }}>
-                <span className="k">por partes (PDF, 6.4–6.6)</span><span className="v">{fmtBR(T.Tbar, 9)} s</span>
-                <span className="k">regra da potência (T<sub>r</sub>J<sub>p</sub> + T<sub>c</sub>J<sub>μ</sub>)</span><span className="v">{fmtBR(T.Tbar_J, 9)} s</span>
+                <span className="k">PDF · separação dos termos</span><span className="v">{fmtBR(T.Tbar, 9)} s</span>
+                <span className="k">forma equivalente (T<sub>r</sub>J<sub>p</sub> + T<sub>c</sub>J<sub>μ</sub>)</span><span className="v">{fmtBR(T.Tbar_J, 9)} s</span>
                 <span className="k">quadratura numérica</span><span className="v">{fmtBR(T.Tbar_num, 9)} s</span>
               </div>
-              <div className="note-small" style={{ marginTop: 8 }}>Os três concordam (diferença &lt; 10⁻⁹ s); só o cálculo por partes consta no PDF. Estimativa didática calibrada ao alvo — <b>não é medição</b>.</div>
+              <div className="note-small" style={{ marginTop: 8 }}>{checked ? 'Os três concordam (diferença < 10⁻⁹ s).' : 'Divergência entre métodos: revisar os dados.'} A forma com J e a quadratura são conferências adicionais. Estimativa didática calibrada ao alvo — <b>não é medição</b>.</div>
             </div>
           </StageText>
         </div>
-        <StageText k="x1" className="ov-right" style={{ width: 'min(540px, 37vw)', maxWidth: 'min(540px, 37vw)', top: '9%', transform: 'none' }}>
+        <StageText k="x1" className="ov-right proof-column" style={{ width: 'min(540px, 37vw)', maxWidth: 'min(540px, 37vw)', top: '9%', transform: 'none' }}>
           <div className="panel glass table-wrap" style={{ padding: '16px 20px', borderColor: 'rgba(255,181,71,0.3)' }}>
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}><div className="t-kicker" style={{ color: 'var(--c-amber)' }}>Validação comparativa · F1 26</div>{measured || author ? <Badge kind="measured" /> : P}</div>
+            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}><div className="t-kicker" style={{ color: 'var(--c-amber)' }}>Modelo × volta registrada · F1 26</div>{author ? <Badge kind="measured" /> : P}</div>
             {author && <div className="row" style={{ alignItems: 'baseline', gap: 14, marginTop: 8, padding: '8px 12px', borderLeft: '2px solid var(--c-green)', background: 'rgba(61,220,132,0.06)' }}>
               <span className="lbl">Tempo experimental</span><span className="mid-num" style={{ color: 'var(--c-green)' }}>{fmtLap(tExp!)}</span><span className="note-small">{author.laps} volta · {author.mode ?? 'F1 26'}</span></div>}
-            <div className="note-small" style={{ marginTop: 6 }}>Comparação entre setups: voltas registradas pelo grupo (telemetria UDP).</div>
-            <table style={{ width: '100%', marginTop: 8 }}>
-              <thead><tr><th /><th>Setup padrão</th><th>Setup calculado</th></tr></thead>
-              <tbody>
-                <tr><td>Melhor volta</td><td>{measured ? ms(stats('default')?.bestMs) : P}</td><td>{measured ? ms(stats('optimized')?.bestMs) : P}</td></tr>
-                <tr><td>Tempo médio ± desvio</td><td>{measured ? `${ms(stats('default')?.meanMs)} ± ${fmt((stats('default')?.stdMs ?? NaN) / 1000, 3)}` : P}</td><td>{measured ? `${ms(stats('optimized')?.meanMs)} ± ${fmt((stats('optimized')?.stdMs ?? NaN) / 1000, 3)}` : P}</td></tr>
-                <tr><td>Voltas válidas</td><td>{measured ? stats('default')?.n ?? '—' : P}</td><td>{measured ? stats('optimized')?.n ?? '—' : P}</td></tr>
-                <tr><td>Melhoria M</td><td colSpan={2}>{M !== null ? <>{fmt(M, 2)} % <Badge kind="measured" /></> : P}</td></tr>
-              </tbody>
-            </table>
-            <div className="note-small" style={{ marginTop: 8 }}>Previsão de M pelo modelo de setup (cena 13): {opt ? `${fmt(opt.improvementVsRefPct, 2)} %` : '—'}. O T̄ do PDF não depende do setup.</div>
+            {!author && <div className="note-small" style={{ marginTop: 10 }}>Tempo experimental pendente de registro.</div>}
+            <div className="note-small" style={{ marginTop: 10 }}>{author ? 'Uma volta informada pelo autor, sem telemetria UDP e sem dispersão estatística.' : 'A comparação será exibida quando houver uma volta registrada.'}</div>
+            <StageText k="x2">
+              <Eq className="small" tex={R`E=\frac{|T_{\mathrm{exp}}-\bar T|}{T_{\mathrm{exp}}}\cdot100`} />
+              {tExp !== null && eExp !== null && dExp !== null ? <>
+                <Eq className="small" tex={R`E=\frac{|${texBR(tExp, 3)}-${texBR(T.Tbar, 9)}|}{${texBR(tExp, 3)}}\cdot100\approx${texBR(eExp, 2)}\%`} />
+                <div className="note-small">Diferença absoluta: {fmt(Math.abs(dExp), 3)} s. Erro relativo calculado a partir da volta registrada.</div>
+              </> : P}
+            </StageText>
           </div>
         </StageText>
-        <StageText k="concl" className="ov-right" style={{ width: 'min(540px, 37vw)', maxWidth: 'min(540px, 37vw)', top: 'auto', bottom: 'calc(var(--safe) * 1.4)', transform: 'none' }}>
+        <StageText k="concl" className="ov-right proof-column" style={{ width: 'min(540px, 37vw)', maxWidth: 'min(540px, 37vw)', top: 'auto', bottom: 'calc(var(--safe) * 1.4)', transform: 'none' }}>
           <div className="panel glass" style={{ padding: '16px 22px' }}>
             <div className="t-kicker gold">Leitura honesta</div>
-            <div className="t-body" style={{ fontSize: 'clamp(14px, 1.05vw, 18px)', lineHeight: 1.5, color: 'rgba(234,244,255,0.9)', marginTop: 6 }}>{author && dExp !== null && eExp !== null ? `A integral tripla estima ${pdf.display.Tbar}; a volta registrada no F1 26 marcou ${fmtLap(tExp!)} — diferença de ${fmt(Math.abs(dExp), 3)} s (${fmt(eExp, 2)} %). Uma única volta não tem dispersão estatística; a comparação entre os dois setups segue pendente.` : measured ? `Compare as voltas registradas com T̄ = ${pdf.display.Tbar} e a melhoria M com a dispersão entre voltas antes de concluir.` : `A integral tripla estima ${pdf.display.Tbar}: resultado matemático, não medição. A comprovação depende das voltas no F1 26, ainda pendentes.`}</div>
+            <div className="t-body" style={{ fontSize: 'clamp(14px, 1.05vw, 18px)', lineHeight: 1.5, color: 'rgba(234,244,255,0.9)', marginTop: 6 }}>{author && dExp !== null && eExp !== null ? `A integral tripla estima ${pdf.display.Tbar}; a volta registrada no F1 26 marcou ${fmtLap(tExp!)} — diferença de ${fmt(Math.abs(dExp), 3)} s (${fmt(eExp, 2)} %). Uma única volta não demonstra a precisão geral do modelo.` : `A integral tripla estima ${pdf.display.Tbar}: resultado matemático, não medição. A comprovação depende das voltas no F1 26, ainda pendentes.`}</div>
           </div>
         </StageText>
       </>

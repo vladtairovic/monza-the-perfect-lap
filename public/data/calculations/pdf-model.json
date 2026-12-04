@@ -1,6 +1,6 @@
 {
   "status": "model",
-  "source": "Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf e Monza_Guia_Visual_16x9_Tema_Claro_Corrigido.pdf — modelo didático de dois trechos (retas agrupadas + curvas agregadas), parâmetros ajustados ao alvo de 1:21,750. Não é telemetria nem validação experimental.",
+  "source": "Monza_Integrais_Triplas_Maxima_Simplificacao.pdf (pp. 1–7; seções 6.4–6.5 na p. 7) e Monza_Guia_Visual_dos_Calculos_16x9.pdf (pp. 1–46; separação e resultado nas pp. 39–46) — modelo didático de dois trechos (retas agrupadas + curvas agregadas), parâmetros ajustados ao alvo de 1:21,750. Não é telemetria nem validação experimental.",
   "params": {
     "m": 800.0,
     "g": 9.81,
@@ -99,6 +99,8 @@
     "dmu": 0.10000000000000009,
     "dp": 0.040000000000000036,
     "K": 249.99999999999957,
+    "weight_r": 24.99999999999998,
+    "weight_c": 9.999999999999991,
     "mu_f": [
       1.2825,
       1.4175000000000002
@@ -111,11 +113,11 @@
     "Ip": 0.04000118536958808,
     "step_mu_r": 4.968747881673137,
     "step_mu_c": 64.09997217149684,
-    "coef_p": 7.453121822509699,
+    "coef_p": 7.453121822509705,
     "coef_c": 2.563998886859876,
-    "term_r": 49.68895126738868,
+    "term_r": 49.688951267388724,
     "term_c": 32.06001267715119,
-    "Tbar": 81.74896394453987,
+    "Tbar": 81.74896394453992,
     "Jp": 1.000029634239701,
     "Jmu": 1.000312842301271,
     "Tbar_J": 81.74896394453991,
@@ -124,9 +126,9 @@
     "Ac": 0.128240050708605,
     "Tbar_A": 81.74896394453992,
     "target": 81.75,
-    "diff": 0.0010360554601334115,
-    "Tbar_s": 21.748963944539867,
-    "Tbar_ms": 748.9639445398666
+    "diff": 0.0010360554600765681,
+    "Tbar_s": 21.748963944539923,
+    "Tbar_ms": 748.9639445399234
   },
   "display": {
     "Tbar": "1:21,749",

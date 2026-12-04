@@ -1,5 +1,5 @@
 /**
- * Two-section model of "Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf" and its visual guide (topics 1–6), as written by
+ * Two-section model of "Monza_Integrais_Triplas_Maxima_Simplificacao.pdf" and Monza_Guia_Visual_dos_Calculos_16x9.pdf (topics 1–6.5), as written by
  * science/monza/pdf_model.py to public/data/calculations/pdf-model.json. Pure (no Three.js).
  * The scenes read every number from this object; the formatting helpers reproduce the PDF's
  * pt-BR notation (decimal comma, thin-space thousands: 585 000, 24 883,20).
@@ -16,9 +16,11 @@ export interface PdfModel {
   single: { Tr: number; Tc: number };
   triple: {
     mu: [number, number]; p: [number, number]; dmu: number; dp: number; K: number;
+    /** PDF 6.4: K·Δμ and K·Δp (25 and 10); T̄ = weight_r·Tr·Ip + weight_c·Tc·Iμ. */
+    weight_r: number; weight_c: number;
     mu_f: [number, number]; Pw_p: [number, number]; Imu: number; Ip: number; step_mu_r: number; step_mu_c: number;
     coef_p: number; coef_c: number; term_r: number; term_c: number; Tbar: number; Jp: number; Jmu: number; Tbar_J: number; Tbar_num: number;
-    /** PDF 6.6: parcels before normalisation (0,10·Tr·Ip and 0,04·Tc·Iμ), T̄ = K(Ar + Ac), calibration target and |target − T̄| */
+    /** Legacy equivalent parcels before normalisation; retained for compatibility, not extra steps of PDF 6.5. */
     Ar: number; Ac: number; Tbar_A: number; target: number; diff: number; Tbar_s: number; Tbar_ms: number;
   };
   display: { Tbar: string; target: string };

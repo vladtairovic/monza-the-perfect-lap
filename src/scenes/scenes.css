@@ -105,3 +105,13 @@
 .p06-panel .katex-display { margin: 0.3em 0; }
 .p06-panel.stack > * + * { margin-top: 8px; }
 .stack-tight { display: flex; flex-direction: column; gap: clamp(3px, 0.7vh, 8px); min-width: 0; }
+
+/* Scene 16: fit the estimate and independent checks above the presentation HUD. */
+.proof-column .eq.small { font-size: clamp(13px, 1vw, 18px); }
+.proof-column .katex-display { margin: 0.4em 0; }
+.proof-column .note-small, .proof-column .kv { font-size: clamp(11px, 0.8vw, 14px); }
+.proof-column .t-kicker { font-size: clamp(10px, 0.7vw, 12px); }
+.proof-column .big-num { font-size: clamp(36px, 3.3vw, 62px); }
+.proof-column .mid-num { font-size: clamp(24px, 2vw, 36px); }
+.proof-times { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px; margin-top: 10px; }
+.proof-times > div { min-width: 0; }

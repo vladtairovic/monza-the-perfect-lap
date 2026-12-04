@@ -55,6 +55,40 @@ npm run preview
 
 Abra **http://localhost:4173**. O `build` faz a verificação de tipos e gera a pasta `dist/`, e o `preview` serve essa pasta localmente. Também funciona sem internet.
 
+### Atualizar uma cópia local pelo GitHub
+
+É necessário estar conectado à internet e autenticado no GitHub durante a atualização.
+Abra o terminal **na pasta em que você clonou o projeto** e pare o servidor com `Ctrl+C`.
+
+```powershell
+git status --short
+git branch --show-current
+```
+
+Se o primeiro comando listar arquivos, salve suas alterações em um commit ou faça uma
+cópia de segurança antes de continuar. Não descarte alterações para conseguir atualizar.
+O segundo comando deve mostrar `main`; se estiver em outra branch, salve o trabalho antes
+de executar `git switch main`.
+
+Com a pasta de trabalho limpa e a branch `main` selecionada:
+
+```powershell
+git pull --ff-only origin main
+git lfs pull
+npm ci
+npm run build
+npm run preview
+```
+
+Abra **http://localhost:4173** e recarregue a página. Para desenvolver, use `npm run dev`
+no lugar de `npm run preview`. O `npm ci` instala exatamente as versões do lockfile;
+o `build` recria a apresentação com os cálculos e recursos atualizados. Os JSON já
+vêm no Git: não é necessário instalar Python ou recalcular para assistir.
+
+Se `git pull --ff-only` avisar que as branches divergiram, pare e compare os commits
+locais com os remotos antes de reconciliá-los. Não use `reset --hard` nem force o push.
+Se houver erro de autenticação ou no Git LFS, resolva-o antes de iniciar a apresentação.
+
 ## 4. Controles
 
 | Tecla | Ação |
@@ -75,7 +109,7 @@ Abra **http://localhost:4173**. O `build` faz a verificação de tipos e gera a 
 O **menu** (Esc) tem a lista das 17 cenas (clique para ir direto a uma delas) e mais estas opções:
 - modo manual ou cinematográfico;
 - velocidade das animações (0,25× a 2×);
-- **qualidade gráfica**: Cinematic, High (padrão), Balanced ou Performance; a escolha fica salva no navegador;
+- **qualidade gráfica**: Cinematic, High, Balanced ou Performance (padrão para novas instalações); a escolha fica salva no navegador;
 - pausar, reiniciar, silenciar, volume da música, notas e tela cheia.
 
 No canto superior direito há um controle de volume da música, que vale para todas as cenas.
@@ -96,12 +130,12 @@ No canto superior direito há um controle de volume da música, que vale para to
 | 08 | THE LIMIT OF GRIP | velocidade nas curvas (tópico 4) |
 | 09 | FULL THROTTLE, HARD BRAKE | velocidade máxima e dinâmica longitudinal (tópico 5) |
 | 10 | THE THIRD DIMENSION | integral tripla: montagem e primeira integração (6.1–6.3) |
-| 11 | SOLVING BY PARTS | segunda integração por partes (6.4) |
-| 12 | THE LAST INTEGRAL | terceira integração por partes e resultado (6.5–6.6) |
+| 11 | SOLVING BY PARTS | separação por Fubini e aderência por partes (6.4) |
+| 12 | THE LAST INTEGRAL | potência pela regra da potência e resultado (6.4–6.5) |
 | 13 | THE CONFIGURATION | aplicação da solução |
 | 14 | FROM THEORY TO REALITY | comparação das voltas: simulador F1 26 × volta real (vídeos com áudio alternado) |
 | 15 | THE PERFECT LAP | clímax e validação prática |
-| 16 | THE PROOF | validação dos resultados |
+| 16 | THE PROOF | estimativa × volta registrada e erro relativo, sem comparação entre setups |
 | 17 | BEYOND THE LIMIT | conclusão e créditos |
 
 O roteiro detalhado, com tempos e câmeras, está em `docs/STORYBOARD.md`.
@@ -119,6 +153,24 @@ Testes da camada científica (Python 3.12):
 python -m pip install -r science/requirements.txt
 python -m pytest science/tests science/telemetry/tests -q
 ```
+
+### Documentos e organização dos cálculos
+
+As fontes atuais estão incluídas no repositório:
+
+- [Desenvolvimento simplificado (7 páginas)](docs/fontes/Monza_Integrais_Triplas_Maxima_Simplificacao.pdf).
+- [Guia visual dos cálculos (46 páginas)](docs/fontes/Monza_Guia_Visual_dos_Calculos_16x9.pdf).
+
+Cenas 05–09: geometria, potência, forças e velocidades (§§1–5). Cena 10: domínio,
+normalização e integração da distância (§§6.1–6.3). Cena 11: separação por Fubini e
+aderência por partes (§6.4). Cena 12: potência pela regra da potência e soma final
+(§§6.4–6.5). A organização segue fórmula, substituição, resolução e resultado.
+
+**T̄ = 25·Tᵣ·Iₚ + 10·T꜀·Iμ ≈ 81,74896394454 s = 1:21,749.**
+Os parâmetros e o resultado permanecem os mesmos; os novos PDFs simplificam a
+resolução. Trata-se de estimativa didática calibrada, não de telemetria. A cena 16
+compara essa estimativa com a volta informada pelo autor, sem afirmar validação
+estatística a partir de uma única volta.
 
 ## 7. Recalcular os dados (opcional)
 

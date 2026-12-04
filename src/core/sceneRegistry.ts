@@ -74,14 +74,14 @@ export const SCENES: SceneMeta[] = [
     notes: '6.1: s ∈ [0; 5793] m, μ ∈ [0,95; 1,05], p ∈ [0,98; 1,02], uniformes e independentes; Δμ = 0,10, Δp = 0,04, K = 1/(ΔμΔp) = 250. 6.2: dt = ds/v; v_r(p) = V_r·p^{1/3} (P ∝ v³), v_c(μ) = V_c·√μ (aproximação local); T̄ = 250∫∫∫ ds dμ dp / v(s, μ, p). O domínio tem três variáveis, não é volume físico; não se divide pelo comprimento. 6.3: ∫ ds/(V_r p^{1/3}) = T_r p^{−1/3}, T_r = 4140/V_r ≈ 49,687478817 s; ∫ ds/(V_c√μ) = T_c μ^{−1/2}, T_c = 1653/V_c ≈ 32,049986086 s ⇒ T̄ = 250∫∫(T_r p^{−1/3} + T_c μ^{−1/2}) dμ dp.',
   }),
   s({
-    id: 'p12', number: 11, act: 2, title: 'SOLVING BY PARTS', subtitle: 'Segunda integração por partes · tópico 6.4', world: 'integral', music: 3,
-    beats: ['Retas em μ', 'Identidade por partes', 'Integral auxiliar Iμ', 'Resultado após a segunda integração'],
-    notes: '6.4: ∫ T_r p^{−1/3} dμ = 0,10·T_r p^{−1/3}; I_μ = ∫ μ^{−1/2} dμ por partes (u = μ^{−1/2}, dw = dμ, du = −½μ^{−3/2}dμ, w = μ): I_μ = [√μ] + ½I_μ ⇒ I_μ = 2(√1,05 − √0,95) ≈ 0,100031284230. Multiplicando por T_c: T̄ = 250∫(0,10T_r p^{−1/3} + T_c I_μ) dp. No espaço 3D, ∫dμ dobra a folha (μ, p) na faixa em p. A terceira integração e o resultado ficam na cena seguinte.',
+    id: 'p12', number: 11, act: 2, title: 'SOLVING BY PARTS', subtitle: 'Separação dos termos e aderência por partes · tópico 6.4', world: 'integral', music: 3,
+    beats: ['Separação por Fubini', 'Identidade por partes', 'Integral auxiliar Iμ', 'Resultado da aderência'],
+    notes: '6.4 (documento p. 7; guia pp. 39–42): linearidade e Fubini separam os termos: T̄ = K(T_r Δμ I_p + T_c Δp I_μ) = 250(0,10 T_r I_p + 0,04 T_c I_μ) = 25 T_r I_p + 10 T_c I_μ. Aderência por partes: u = μ^{−1/2}, dw = dμ, du = −½μ^{−3/2}dμ, w = μ; I_μ = [√μ] + ½I_μ ⇒ I_μ = 2(√1,05 − √0,95) ≈ 0,100031284230. I_μ e I_p são adimensionais. O colapso 3D sequencial é uma representação equivalente da integração; a próxima cena resolve I_p.',
   }),
   s({
-    id: 'p13', number: 12, act: 2, title: 'THE LAST INTEGRAL', subtitle: 'Terceira integração por partes e resultado · tópicos 6.5–6.6', world: 'integral', music: 3,
-    beats: ['Ip por partes', 'Curvas em p', 'Parcelas numéricas', 'T̄ = 1:21,749'],
-    notes: '6.5: I_p = ∫ p^{−1/3} dp por partes (u = p^{−1/3}, dw = dp): I_p = [p^{2/3}] + ⅓I_p ⇒ I_p = (3/2)(1,02^{2/3} − 0,98^{2/3}) ≈ 0,040001185370; ∫ T_c I_μ dp = 0,04·T_c I_μ. 6.6: T̄ = 250(0,10·T_r I_p + 0,04·T_c I_μ) ≈ 250(0,198755805070 + 0,128240050709) ≈ 250·0,326995855778 ≈ 81,74896394454 s ⇒ 1:21,749 (alvo de calibração 1:21,750). No espaço 3D, ∫dp dobra a faixa no escalar T̄ (coluna dourada 250A_r + 250A_c). A quadratura numérica é conferência independente, fora do PDF.',
+    id: 'p13', number: 12, act: 2, title: 'THE LAST INTEGRAL', subtitle: 'Potência pela regra da potência e resultado · tópicos 6.4–6.5', world: 'integral', music: 3,
+    beats: ['Integral de potência', 'Regra da potência', 'Pesos dos termos', 'Parcelas numéricas', 'T̄ = 1:21,749'],
+    notes: '6.4–6.5 (documento p. 7; guia pp. 43–46): I_p = ∫ p^{−1/3} dp pela regra da potência: −1/3 + 1 = 2/3; I_p = [p^{2/3}/(2/3)] = (3/2)(1,02^{2/3} − 0,98^{2/3}) ≈ 0,040001185370. Resultado: T̄ = 25 T_r I_p + 10 T_c I_μ ≈ 49,68895126739 + 32,06001267715 ≈ 81,74896394454 s = 60 s + 21,74896394454 s ⇒ 1:21,749. Não arredondar resultados intermediários. Quadratura é conferência independente, fora dos PDFs.',
   }),
   s({
     id: 's12', number: 13, act: 3, title: 'THE CONFIGURATION', subtitle: 'Aplicação da solução', world: 'lab', music: 3,
@@ -101,7 +101,7 @@ export const SCENES: SceneMeta[] = [
   s({
     id: 's15', number: 16, act: 4, title: 'THE PROOF', subtitle: 'Validação dos resultados', world: 'lab', music: 4,
     beats: ['Retorno ao laboratório', 'Estimativa matemática', 'Experimental', 'Erro E', 'Conclusão'],
-    notes: 'Estimativas matemáticas (PDF): T̄ = 250(A_r + A_c) ≈ 81,748964 s = 1:21,749, com 250A_r ≈ 49,6889512674 s (retas) e 250A_c ≈ 32,0600126772 s (curvas); alvo de calibração 1:21,750, |81,750 − T̄| ≈ 0,00104 s; conferência por partes, regra da potência e quadratura numérica. Resultados experimentais (F1 26): pendentes até haver voltas registradas; E = |T_exp − T̄|/T_exp × 100. A melhoria M entre setups vem do modelo de setup (cena 13), não do PDF. Nunca apresentar a estimativa como medição.',
+    notes: 'Estimativa matemática do PDF (§6.5): T̄ = 25 T_r I_p + 10 T_c I_μ ≈ 81,748964 s = 1:21,749. Retas ≈ 49,68895126739 s e curvas ≈ 32,06001267715 s. Alvo de calibração 1:21,750. Conferências adicionais pela forma normalizada e quadratura. Comparar exclusivamente com authorLap, quando registrada em experiments.json; E = |T_exp − T̄|/T_exp × 100. Uma volta não fornece dispersão estatística. Sem comparação entre setups nesta cena; nunca apresentar o modelo como medição.',
   }),
   s({
     id: 's16', number: 17, act: 4, title: 'BEYOND THE LIMIT', subtitle: 'Conclusão', world: 'studio', music: 4,

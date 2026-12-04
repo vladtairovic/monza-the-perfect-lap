@@ -1,0 +1,1446 @@
+PAGE 1
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Comprimento total
+DOCUMENTO ORIGINAL  /  PÁGINA 1
+SEÇÃO 1.1
+Somar as extensões agrupadas de retas e curvas.
+01   FÓRMULA COM LETRAS
+Comprimento
+ total
+Comprimento
+ das retas
+Comprimento
+ das curvas
+02   SUBSTITUIÇÃO NUMÉRICA
+Total em
+ metros
+Retas: metros
+Curvas: metros
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Substituir os comprimentos adotados.
+2
+Efetuar a soma.
+RESULTADO
+Comprimentos parciais adotados no modelo, não medições do circuito.
+GUIA VISUAL   •   Seção 1.1  |  Fonte: página 1 de 7
+01 / 46
+
+PAGE 2
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Proporção das retas
+DOCUMENTO ORIGINAL  /  PÁGINA 1
+SEÇÃO 1.2
+Determinar a participação percentual do trecho no comprimento total.
+01   FÓRMULA COM LETRAS
+Percentual de
+ retas
+Trecho dividido pelo
+ comprimento total
+Conversão para
+ porcentagem
+02   SUBSTITUIÇÃO NUMÉRICA
+Percentual
+procurado
+Metros do trecho
+ / 5793 m totais
+Fator
+percentual
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Realizar a divisão.
+2
+Multiplicar por 100 e arredondar.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 1.2  |  Fonte: página 1 de 7
+02 / 46
+
+PAGE 3
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Proporção das curvas
+DOCUMENTO ORIGINAL  /  PÁGINA 1
+SEÇÃO 1.2
+Determinar a participação percentual do trecho no comprimento total.
+01   FÓRMULA COM LETRAS
+Percentual de
+ curvas
+Trecho dividido pelo
+ comprimento total
+Conversão para
+ porcentagem
+02   SUBSTITUIÇÃO NUMÉRICA
+Percentual
+procurado
+Metros do trecho
+ / 5793 m totais
+Fator
+percentual
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Realizar a divisão.
+2
+Multiplicar por 100 e arredondar.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 1.2  |  Fonte: página 1 de 7
+03 / 46
+
+PAGE 4
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência a combustão
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.1
+Converter quilowatts em watts para trabalhar no Sistema Internacional.
+01   FÓRMULA COM LETRAS
+Potência em
+ watts
+Potência em
+ quilowatts
+1 kW = 1000
+ W
+02   SUBSTITUIÇÃO NUMÉRICA
+Potência
+convertida
+Potência
+combustão em
+ kW
+Watts por
+quilowatt
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar pelo fator de conversão.
+2
+Expressar em watts.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 2.1  |  Fonte: página 2 de 7
+04 / 46
+
+PAGE 5
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência elétrica
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.1
+Converter quilowatts em watts para trabalhar no Sistema Internacional.
+01   FÓRMULA COM LETRAS
+Potência em
+ watts
+Potência em
+ quilowatts
+1 kW = 1000
+ W
+02   SUBSTITUIÇÃO NUMÉRICA
+Potência
+convertida
+Potência
+elétrica em kW
+Watts por
+quilowatt
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar pelo fator de conversão.
+2
+Expressar em watts.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 2.1  |  Fonte: página 2 de 7
+05 / 46
+
+PAGE 6
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência total
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.1
+Combinar as duas fontes de potência.
+01   FÓRMULA COM LETRAS
+Potência total
+Potência a
+combustão
+Potência
+ elétrica
+02   SUBSTITUIÇÃO NUMÉRICA
+Potência total
+Combustão (W)
+Elétrica (W)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Somar as potências convertidas.
+2
+Potência total disponível.
+RESULTADO
+Hipótese: potências constantes e simultaneamente disponíveis.
+GUIA VISUAL   •   Seção 2.1  |  Fonte: página 2 de 7
+06 / 46
+
+PAGE 7
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência nas rodas
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.2
+Considerar a eficiência da transmissão.
+01   FÓRMULA COM LETRAS
+Potência nas
+ rodas
+Eficiência da
+ transmissão
+Potência total
+02   SUBSTITUIÇÃO NUMÉRICA
+Potência útil
+90% de
+eficiência
+Potência total
+ (W)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Aplicar a eficiência.
+2
+Potência útil em watts.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 2.2  |  Fonte: página 2 de 7
+07 / 46
+
+PAGE 8
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência perdida
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.2
+Subtrair a potência útil da potência total.
+01   FÓRMULA COM LETRAS
+Potência
+ perdida
+Potência total
+Potência nas
+ rodas
+02   SUBSTITUIÇÃO NUMÉRICA
+Perda em watts
+Potência total
+ (W)
+Potência nas
+ rodas (W)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Subtrair os valores.
+2
+Perda da transmissão.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 2.2  |  Fonte: página 2 de 7
+08 / 46
+
+PAGE 9
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade de referência
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.3
+Converter a velocidade adotada de 252 km/h em m/s.
+01   FÓRMULA COM LETRAS
+Velocidade em
+ m/s
+Velocidade em
+km/h dividida por
+ 3,6
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade de
+ referência
+252 km/h; 3,6 é o
+fator de conversão
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Executar a divisão.
+2
+Velocidade comum às forças das etapas 2 e 3.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 2.3  |  Fonte: página 2 de 7
+09 / 46
+
+PAGE 10
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Força de tração
+DOCUMENTO ORIGINAL  /  PÁGINA 2
+SEÇÃO 2.3
+Isolar a força na relação entre potência e velocidade.
+01   FÓRMULA COM LETRAS
+Força de tração
+Potência nas
+ rodas /
+velocidade
+02   SUBSTITUIÇÃO NUMÉRICA
+Força
+procurada
+585000 W nas
+rodas / 70 m/s
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Relação entre potência, força e velocidade.
+2
+Dividir os dois lados por v.
+3
+Substituir e dividir.
+4
+Resultado antes do arredondamento final.
+RESULTADO
+Força limitada pela potência; torque e aderência também podem limitar a tração real.
+GUIA VISUAL   •   Seção 2.3  |  Fonte: página 2 de 7
+10 / 46
+
+PAGE 11
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Arrasto aerodinâmico
+DOCUMENTO ORIGINAL  /  PÁGINA 3
+SEÇÃO 3.1
+Calcular a força aerodinâmica à velocidade de 70 m/s.
+01   FÓRMULA COM LETRAS
+Força de
+ arrasto
+Constante da
+ fórmula
+Densidade do
+ ar
+Produto
+aerodinâmico
+ C·A
+Velocidade ao
+ quadrado
+02   SUBSTITUIÇÃO NUMÉRICA
+Força em
+ newtons
+Metade
+Densidade
+ (kg/m³)
+Produto
+aerodinâmico
+ (m²)
+Velocidade
+ (m/s) ao
+quadrado
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Calcular 0,5 × 1,20 e 70².
+2
+Multiplicar os coeficientes aerodinâmicos.
+3
+Multiplicar pelo quadrado da velocidade.
+RESULTADO
+KD = CD·A; A = 1,50 m². 
+GUIA VISUAL   •   Seção 3.1  |  Fonte: página 3 de 7
+11 / 46
+
+PAGE 12
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Downforce
+DOCUMENTO ORIGINAL  /  PÁGINA 3
+SEÇÃO 3.2
+Calcular a força aerodinâmica à velocidade de 70 m/s.
+01   FÓRMULA COM LETRAS
+Força de
+downforce
+Constante da
+ fórmula
+Densidade do
+ ar
+Produto
+aerodinâmico
+ C·A
+Velocidade ao
+ quadrado
+02   SUBSTITUIÇÃO NUMÉRICA
+Força em
+ newtons
+Metade
+Densidade
+ (kg/m³)
+Produto
+aerodinâmico
+ (m²)
+Velocidade
+ (m/s) ao
+quadrado
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Calcular 0,5 × 1,20 e 70².
+2
+Multiplicar os coeficientes aerodinâmicos.
+3
+Multiplicar pelo quadrado da velocidade.
+RESULTADO
+KL = CL·A; A = 1,50 m². Downforce expresso como magnitude positiva.
+GUIA VISUAL   •   Seção 3.2  |  Fonte: página 3 de 7
+12 / 46
+
+PAGE 13
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Peso do carro
+DOCUMENTO ORIGINAL  /  PÁGINA 3
+SEÇÃO 3.3
+Calcular a força gravitacional que atua sobre o carro.
+01   FÓRMULA COM LETRAS
+Peso
+Massa
+Aceleração da
+ gravidade
+02   SUBSTITUIÇÃO NUMÉRICA
+Peso em
+newtons
+Massa (kg)
+Gravidade
+ (m/s²)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar massa e gravidade.
+2
+Peso do carro.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 3.3  |  Fonte: página 3 de 7
+13 / 46
+
+PAGE 14
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Força normal
+DOCUMENTO ORIGINAL  /  PÁGINA 3
+SEÇÃO 3.3
+Somar o peso ao downforce, em pista plana.
+01   FÓRMULA COM LETRAS
+Força normal
+Peso
+Downforce
+02   SUBSTITUIÇÃO NUMÉRICA
+Normal em
+ newtons
+Peso (N)
+Downforce (N)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Somar as forças verticais.
+2
+Carga normal total.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 3.3  |  Fonte: página 3 de 7
+14 / 46
+
+PAGE 15
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Limite de aderência
+DOCUMENTO ORIGINAL  /  PÁGINA 3
+SEÇÃO 3.4
+Multiplicar a força normal pelo coeficiente de aderência.
+01   FÓRMULA COM LETRAS
+Limite de
+aderência
+Coeficiente de
+aderência base
+Força normal
+02   SUBSTITUIÇÃO NUMÉRICA
+Aderência em
+ newtons
+Coeficiente
+ adotado
+Normal (N)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Aplicar o coeficiente à carga normal.
+2
+Limite de força de aderência.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 3.4  |  Fonte: página 3 de 7
+15 / 46
+
+PAGE 16
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Resistência ao rolamento
+DOCUMENTO ORIGINAL  /  PÁGINA 3
+SEÇÃO 3.4
+Calcular o rolamento proporcional ao peso.
+01   FÓRMULA COM LETRAS
+Força de
+rolamento
+Coeficiente de
+ rolamento
+Massa
+Gravidade
+02   SUBSTITUIÇÃO NUMÉRICA
+Rolamento (N)
+Coeficiente de
+ rolamento
+Massa (kg)
+Gravidade
+ (m/s²)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar a massa pela gravidade.
+2
+Multiplicar o peso pelo coeficiente.
+RESULTADO
+Neste modelo, o downforce não entra na resistência ao rolamento.
+GUIA VISUAL   •   Seção 3.4  |  Fonte: página 3 de 7
+16 / 46
+
+PAGE 17
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Aderência em função da velocidade
+DOCUMENTO ORIGINAL  /  PÁGINA 4
+SEÇÃO 4.1
+Reutilizar o peso e o coeficiente de downforce da etapa 3.
+01   FÓRMULA COM LETRAS
+Limite de
+aderência
+Coeficiente
+ base
+Peso +
+downforce
+02   SUBSTITUIÇÃO NUMÉRICA
+Aderência
+ variável
+Aderência base
+7848 N: peso; 2,16: coef. de
+ downforce; v: velocidade
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Expressão do downforce para qualquer v.
+2
+Aplicar a propriedade distributiva.
+3
+Multiplicar os dois pares de fatores.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 4.1  |  Fonte: página 4 de 7
+17 / 46
+
+PAGE 18
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Força centrípeta
+DOCUMENTO ORIGINAL  /  PÁGINA 4
+SEÇÃO 4.1
+Determinar a força necessária para percorrer a curva equivalente.
+01   FÓRMULA COM LETRAS
+Força
+centrípeta
+m: massa; v:
+velocidade; R: raio
+ equivalente
+02   SUBSTITUIÇÃO NUMÉRICA
+Força em
+ newtons
+800 kg de massa /
+ raio de 115,96 m
+Velocidade ao
+ quadrado
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Substituir massa e raio.
+2
+Dividir 800 por 115,96.
+RESULTADO
+O raio equivalente é um parâmetro adotado, não a medida de uma curva real.
+GUIA VISUAL   •   Seção 4.1  |  Fonte: página 4 de 7
+18 / 46
+
+PAGE 19
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade limite nas curvas
+DOCUMENTO ORIGINAL  /  PÁGINA 4
+SEÇÃO 4.2
+Igualar força centrípeta e aderência e isolar a velocidade.
+01   FÓRMULA COM LETRAS
+Velocidade
+ limite
+µ₀: aderência; Fg: peso; m: massa; R: raio; ρ:
+ densidade; KL: produto de downforce; 2:
+ constante
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade em
+ m/s
+10594,80: aderência estática; 6,89893:
+ centrípeta; 2,916: aderência
+ aerodinâmica
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Igualar as forças.
+2
+Reunir os termos em v².
+3
+Subtrair os coeficientes.
+4
+Dividir pelo coeficiente positivo.
+5
+Extrair a raiz quadrada positiva.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 4.2  |  Fonte: página 4 de 7
+19 / 46
+
+PAGE 20
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade nas curvas em km/h
+DOCUMENTO ORIGINAL  /  PÁGINA 4
+SEÇÃO 4.2
+Converter o resultado da curva para a unidade de leitura usual.
+01   FÓRMULA COM LETRAS
+Velocidade em
+ km/h
+Velocidade nas
+curvas em m/s
+Fator de
+conversão
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade em
+ km/h
+Velocidade da etapa
+ 4.2 (m/s)
+Conversão para
+ km/h
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar pela conversão.
+2
+Arredondar para três casas.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 4.2  |  Fonte: página 4 de 7
+20 / 46
+
+PAGE 21
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade máxima
+DOCUMENTO ORIGINAL  /  PÁGINA 5
+SEÇÃO 5.1
+Equilibrar a potência nas rodas com a potência exigida pelo arrasto.
+01   FÓRMULA COM LETRAS
+Velocidade
+ máxima
+Pw: potência nas rodas; ρ: densidade do ar; KD:
+ produto de arrasto; 2: constante; 3: índice da
+ raiz
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade em
+ m/s
+585000 W: potência;
+ 0,84: coeficiente de
+ arrasto
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Equilíbrio de potência.
+2
+Substituir o arrasto e a potência.
+3
+Somar os expoentes 2 e 1.
+4
+Dividir por 0,84.
+5
+Extrair a raiz cúbica.
+RESULTADO
+Somente neste limite, a resistência ao rolamento é desprezada.
+GUIA VISUAL   •   Seção 5.1  |  Fonte: página 5 de 7
+21 / 46
+
+PAGE 22
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade máxima em km/h
+DOCUMENTO ORIGINAL  /  PÁGINA 5
+SEÇÃO 5.1
+Converter a velocidade máxima calculada.
+01   FÓRMULA COM LETRAS
+Velocidade em
+ km/h
+Velocidade em
+ m/s
+Fator de
+conversão
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade em
+ km/h
+Velocidade máxima
+ (m/s)
+Conversão
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar por 3,6.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 5.1  |  Fonte: página 5 de 7
+22 / 46
+
+PAGE 23
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade efetiva nas retas
+DOCUMENTO ORIGINAL  /  PÁGINA 5
+SEÇÃO 5.2
+Aplicar o fator de reta à velocidade máxima.
+01   FÓRMULA COM LETRAS
+Velocidade
+efetiva nas
+ retas
+Fator de reta
+ adotado
+Velocidade
+ máxima
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade nas
+ retas
+94% da
+velocidade
+ máxima
+Velocidade máxima
+ (m/s)
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar pelo fator adotado.
+2
+Velocidade efetiva usada na integral.
+3
+Converter para km/h.
+RESULTADO
+O fator 0,94 é uma hipótese calibrada do modelo.
+GUIA VISUAL   •   Seção 5.2  |  Fonte: página 5 de 7
+23 / 46
+
+PAGE 24
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Aceleração em linha reta
+DOCUMENTO ORIGINAL  /  PÁGINA 5
+SEÇÃO 5.3
+Dividir a força longitudinal resultante pela massa, a 70 m/s.
+01   FÓRMULA COM LETRAS
+Aceleração
+Tração menos arrasto e
+ rolamento; dividir pela
+ massa
+02   SUBSTITUIÇÃO NUMÉRICA
+Aceleração em
+ m/s²
+8357,142857 N: tração; 4116 N: arrasto;
+ 117,72 N: rolamento; 800 kg: massa
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Subtrair o arrasto da tração.
+2
+Subtrair a resistência ao rolamento.
+3
+Dividir a força resultante pela massa.
+RESULTADO
+Exemplo complementar: não entra diretamente na integral tripla.
+GUIA VISUAL   •   Seção 5.3  |  Fonte: página 5 de 7
+24 / 46
+
+PAGE 25
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Frenagem em linha reta
+DOCUMENTO ORIGINAL  /  PÁGINA 5
+SEÇÃO 5.4
+Somar as forças resistentes e dividir pela massa, a 70 m/s.
+01   FÓRMULA COM LETRAS
+Módulo da
+desaceleração
+Aderência + arrasto +
+rolamento; dividir pela
+ massa
+02   SUBSTITUIÇÃO NUMÉRICA
+Desaceleração
+ em m/s²
+24883,20 N: aderência; 4116 N:
+arrasto; 117,72 N: rolamento; 800
+ kg: massa
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Somar aderência e arrasto.
+2
+Somar o rolamento.
+3
+Dividir pela massa.
+RESULTADO
+Módulo positivo da desaceleração idealizada; não entra diretamente na integral.
+GUIA VISUAL   •   Seção 5.4  |  Fonte: página 5 de 7
+25 / 46
+
+PAGE 26
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Intervalo de aderência
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.1
+Determinar a largura do intervalo de variação relativa de aderência.
+01   FÓRMULA COM LETRAS
+Largura do
+ intervalo
+Limite superior
+Limite inferior
+02   SUBSTITUIÇÃO NUMÉRICA
+Variação total
+Aderência
+relativa: +5%
+Aderência
+relativa: -5%
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Subtrair os limites.
+2
+Largura adimensional do intervalo.
+RESULTADO
+µ é um fator relativo; não confundir com o coeficiente base µ₀ = 1,35.
+GUIA VISUAL   •   Seção 6.1  |  Fonte: página 6 de 7
+26 / 46
+
+PAGE 27
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Intervalo de potência
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.1
+Determinar a largura do intervalo de variação relativa de potência.
+01   FÓRMULA COM LETRAS
+Largura do
+ intervalo
+Limite superior
+Limite inferior
+02   SUBSTITUIÇÃO NUMÉRICA
+Variação total
+Potência
+relativa: +2%
+Potência
+relativa: -2%
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Subtrair os limites.
+2
+Largura adimensional do intervalo.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.1  |  Fonte: página 6 de 7
+27 / 46
+
+PAGE 28
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Fator de normalização
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.1
+Transformar a soma integrada em média sobre os fatores de potência e aderência.
+01   FÓRMULA COM LETRAS
+Fator de
+normalização
+1 dividido pelo produto das
+ larguras de aderência e
+ potência
+02   SUBSTITUIÇÃO NUMÉRICA
+Fator
+procurado
+1: numerador unitário; 0,10:
+intervalo de µ; 0,04: intervalo de
+ p
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar os dois intervalos.
+2
+Dividir 1 por 0,004.
+RESULTADO
+Os fatores são uniformes e independentes por hipótese. A distância não é normalizada.
+GUIA VISUAL   •   Seção 6.1  |  Fonte: página 6 de 7
+28 / 46
+
+PAGE 29
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Tempo infinitesimal
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.2
+Relacionar a velocidade instantânea com a distância e o tempo.
+01   FÓRMULA COM LETRAS
+Velocidade
+instantânea
+ds: distância infinitesimal;
+ dt: tempo infinitesimal
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo
+infinitesimal
+Distância
+infinitesimal /
+ velocidade
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar ambos os lados por dt.
+2
+Dividir ambos os lados por v.
+RESULTADO
+Não há substituição por um número único: v varia com o trecho e com os fatores do modelo.
+GUIA VISUAL   •   Seção 6.2  |  Fonte: página 6 de 7
+29 / 46
+
+PAGE 30
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade relativa nas retas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.2
+Modelar o efeito da potência relativa sobre a velocidade nas retas.
+01   FÓRMULA COM LETRAS
+Velocidade
+dependente de
+ p
+Velocidade
+base nas retas
+p: fator de potência;
+ 1/3: raiz cúbica
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade
+ variável
+Velocidade base em m/s
+Potência
+relativa: 0,98 a
+ 1,02
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+A relação de potência com arrasto tem dependência cúbica.
+2
+Extrair a raiz cúbica do fator relativo.
+3
+No fator nominal p = 1, a velocidade retorna à base.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.2  |  Fonte: página 6 de 7
+30 / 46
+
+PAGE 31
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Velocidade relativa nas curvas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.2
+Modelar a variação de aderência por uma aproximação local.
+01   FÓRMULA COM LETRAS
+Velocidade
+dependente de
+ µ
+Velocidade
+base nas curvas
+Raiz quadrada do
+fator de aderência
+02   SUBSTITUIÇÃO NUMÉRICA
+Velocidade
+ variável
+Velocidade base em m/s
+Aderência
+relativa: 0,95 a
+ 1,05
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Escrever a raiz como potência de expoente 1/2.
+2
+No fator nominal µ = 1, recupera-se a velocidade base.
+RESULTADO
+A dependência pela raiz é a aproximação local adotada no documento.
+GUIA VISUAL   •   Seção 6.2  |  Fonte: página 6 de 7
+31 / 46
+
+PAGE 32
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Montagem da integral tripla
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.2
+Somar o tempo de todos os trechos e calcular a média sobre aderência e potência.
+01   FÓRMULA COM LETRAS
+Tempo médio
+ da volta
+Normalização
+Limites de
+ potência
+Limites de
+aderência
+0 até
+comprimento
+ total L
+Inverso da
+velocidade
+ variável
+Integração: distância,
+ aderência, potência
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo médio
+Normalização
+Potência: -2% a
+ +2%
+Aderência: -5%
+ a +5%
+Distância: 0 a
+ 5793 m
+Velocidade
+depende de s, µ
+ e p
+Ordem de
+integração
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Cada parcela ds/v representa tempo.
+2
+Fixar os três intervalos do modelo.
+3
+Normalizar apenas os dois fatores relativos.
+RESULTADO
+Domínio de três variáveis, não um volume físico da pista.
+GUIA VISUAL   •   Seção 6.2  |  Fonte: página 6 de 7
+32 / 46
+
+PAGE 33
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Separação entre retas e curvas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.2
+Substituir a velocidade por duas funções, conforme o trecho agrupado.
+01   FÓRMULA COM LETRAS
+Tempo médio
+Normalização
+Intervalos dos
+ fatores
+Retas: 0 a Lr;
+velocidade Vr·p¹/³
+Curvas: Lr a L;
+velocidade Vc·√µ
+Diferenciais
+ externos
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo médio
+Fator K
+Limites de p e µ
+0 a 4140 m: retas;
+ Vr da etapa 5.2
+4140 a 5793 m:
+curvas; Vc da etapa
+ 4.2
+Integrar µ e p
+ depois
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Separar os comprimentos.
+2
+Usar as velocidades anteriores em m/s.
+RESULTADO
+Os trechos são agrupados para o cálculo, não representam a ordem real das curvas e retas.
+GUIA VISUAL   •   Seção 6.2  |  Fonte: página 6 de 7
+33 / 46
+
+PAGE 34
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Primeira integração: retas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.3
+Integrar em relação à distância s mantendo p constante.
+01   FÓRMULA COM LETRAS
+Intervalo das
+ retas
+ds: distância; Vr:
+velocidade; p: fator
+Antiderivada de 1 em
+ s; avaliar os limites
+02   SUBSTITUIÇÃO NUMÉRICA
+0 a 4140 m
+Velocidade base em m/s
+ e fator p
+Limite superior menos
+inferior; denominador
+ constante
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Primeira antiderivação: integrar 1 em relação a s.
+2
+Aplicar os limites de distância.
+3
+Definir Tr = 4140/Vr e inverter a potência.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.3  |  Fonte: página 6 de 7
+34 / 46
+
+PAGE 35
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Coeficiente de tempo nas retas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.3
+Calcular o tempo nominal das retas após a primeira integração.
+01   FÓRMULA COM LETRAS
+Tempo nominal
+ das retas
+Comprimento das
+retas / velocidade
+ base
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo em
+ segundos
+4140 m de retas /
+velocidade efetiva em
+ m/s
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Dividir distância pela velocidade.
+2
+Coeficiente para a integral de potência.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.3  |  Fonte: página 6 de 7
+35 / 46
+
+PAGE 36
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Primeira integração: curvas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.3
+Integrar a distância do trecho de curvas mantendo µ constante.
+01   FÓRMULA COM LETRAS
+Intervalo das
+ curvas
+ds: distância; Vc:
+velocidade; µ: fator
+Antiderivada de 1 em
+s avaliada nos limites
+02   SUBSTITUIÇÃO NUMÉRICA
+4140 a 5793 m
+Velocidade base e fator
+ de aderência
+Limites de distância;
+denominador constante
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Integrar 1 em relação a s.
+2
+Avaliar o limite superior menos o inferior.
+3
+Definir Tc = 1653/Vc e inverter a raiz.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.3  |  Fonte: página 6 de 7
+36 / 46
+
+PAGE 37
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Coeficiente de tempo nas curvas
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.3
+Calcular o tempo nominal das curvas após a primeira integração.
+01   FÓRMULA COM LETRAS
+Tempo nominal
+ das curvas
+Comprimento das
+curvas / velocidade
+ base
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo em
+ segundos
+1653 m de curvas /
+velocidade de curva em
+ m/s
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Dividir distância pela velocidade.
+2
+Coeficiente para a integral de aderência.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.3  |  Fonte: página 6 de 7
+37 / 46
+
+PAGE 38
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Integral após integrar a distância
+DOCUMENTO ORIGINAL  /  PÁGINA 6
+SEÇÃO 6.3
+Reunir os dois termos e manter as duas integrações restantes.
+01   FÓRMULA COM LETRAS
+Tempo médio
+Normalização
+Limites externos
+Tr: tempo nas
+retas; p: potência
+Tc: tempo nas
+ curvas; µ:
+aderência
+Integração
+ restante
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo médio
+Normalização
+Intervalos de
+ potência e
+ aderência
+Tr em segundos, ponderado por p
+Tc em segundos, ponderado por µ
+Diferenciais
+ restantes
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Somar os dois resultados da primeira integração.
+2
+A variável s já foi eliminada.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.3  |  Fonte: página 6 de 7
+38 / 46
+
+PAGE 39
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Separação das integrações
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.4
+Aplicar linearidade e Fubini para integrar o fator que não depende de cada termo.
+01   FÓRMULA COM LETRAS
+Tempo médio
+Normalização
+Tr: retas; Δµ: largura; Ip:
+ integral de potência
+Tc: curvas; Δp: largura;
+Iµ: integral de aderência
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo médio
+Normalização
+0,10: intervalo de
+aderência; Tr: retas; Ip:
+ potência
+0,04: intervalo de potência;
+ Tc: curvas; Iµ: aderência
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Integrar a constante sobre o intervalo do outro fator.
+2
+Subtrair os limites.
+3
+Distribuir a normalização.
+RESULTADO
+25 e 10 são os produtos de 250 pelas larguras 0,10 e 0,04, respectivamente.
+GUIA VISUAL   •   Seção 6.4  |  Fonte: página 7 de 7
+39 / 46
+
+PAGE 40
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Aderência: integração por partes
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.4
+Escolher u e dw, derivar u e integrar dw.
+01   FÓRMULA COM LETRAS
+u: função a derivar; dw:
+ diferencial a integrar
+Produto de u
+pela primitiva w
+w: primitiva; du:
+ diferencial de u
+02   SUBSTITUIÇÃO NUMÉRICA
+Função
+escolhida;
+expoente -1/2
+Diferencial de
+ aderência
+Derivada: -1/2; expoente -3/2
+Primitiva de 1
+ em µ
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Integral auxiliar de aderência com os limites adotados.
+2
+Derivar pela regra da potência: -1/2 - 1 = -3/2.
+3
+Antiderivar a função constante 1.
+RESULTADO
+As escolhas são simbólicas; os limites numéricos são aplicados na próxima etapa.
+GUIA VISUAL   •   Seção 6.4  |  Fonte: página 7 de 7
+40 / 46
+
+PAGE 41
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Aderência: isolar a integral
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.4
+Aplicar integração por partes e resolver a expressão que contém a própria integral.
+01   FÓRMULA COM LETRAS
+Integral de
+ aderência
+Raiz de µ
+avaliada nos
+ limites
+Metade da
+integral original
+02   SUBSTITUIÇÃO NUMÉRICA
+Integral
+procurada
+0,95: inferior;
+1,05: superior
+1/2: coeficiente
+ da derivada
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Substituir u, w e du na regra por partes.
+2
+Somar expoentes e trocar o sinal duplo negativo.
+3
+Passar a metade da integral para o lado esquerdo.
+4
+Subtrair os coeficientes 1 e 1/2.
+5
+Multiplicar ambos os lados por 2.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.4  |  Fonte: página 7 de 7
+41 / 46
+
+PAGE 42
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Aderência: valor da integral
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.4
+Avaliar as raízes e obter o coeficiente adimensional de aderência.
+01   FÓRMULA COM LETRAS
+Integral de
+ aderência
+Inverso de 1/2
+Raiz superior menos raiz inferior
+02   SUBSTITUIÇÃO NUMÉRICA
+Valor
+procurado
+Fator obtido
+ por partes
+1,05: limite superior; 0,95: limite
+ inferior
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Calcular as duas raízes.
+2
+Subtrair as raízes.
+3
+Multiplicar por 2.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.4  |  Fonte: página 7 de 7
+42 / 46
+
+PAGE 43
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência: regra da antiderivação
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.4
+Resolver a integral auxiliar de potência pela regra da potência.
+01   FÓRMULA COM LETRAS
+Integral de
+ potência
+p: fator relativo; -1/3:
+expoente; dp: diferencial
+Somar 1 ao expoente e
+ dividir pelo novo
+ expoente
+02   SUBSTITUIÇÃO NUMÉRICA
+Integral
+procurada
+0,98 e 1,02: limites de
+ potência
+2/3: novo
+expoente e
+ divisor
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Regra da potência para antiderivar.
+2
+Calcular o novo expoente.
+3
+Escrever a antiderivada com limites.
+4
+Avaliar limite superior menos inferior; dividir por 2/3.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.4  |  Fonte: página 7 de 7
+43 / 46
+
+PAGE 44
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Potência: valor da integral
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.4
+Avaliar as potências fracionárias e obter o coeficiente adimensional.
+01   FÓRMULA COM LETRAS
+Integral de
+ potência
+Recíproco de
+ 2/3
+Potência do limite
+superior menos a do
+ inferior
+02   SUBSTITUIÇÃO NUMÉRICA
+Valor
+procurado
+3/2 em decimal
+1,02: superior; 0,98: inferior; 2/3:
+ expoente
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Calcular as potências fracionárias.
+2
+Subtrair os valores.
+3
+Multiplicar por 1,5; arredondar.
+RESULTADO
+Valores e notação do documento de cálculos; pequenas diferenças podem ocorrer por arredondamento.
+GUIA VISUAL   •   Seção 6.4  |  Fonte: página 7 de 7
+44 / 46
+
+PAGE 45
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Tempo médio final da volta
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.5
+Substituir os tempos nominais e as integrais auxiliares na expressão final.
+01   FÓRMULA COM LETRAS
+Tempo médio
+250 × 0,10
+Tempo nominal
+ das retas
+Integral de
+ potência
+250 × 0,04
+Tempo nominal
+ das curvas
+Integral de
+ aderência
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo médio
+Fator das retas
+Tr (s)
+Ip: adimensional
+Fator das
+ curvas
+Tc (s)
+Iµ: adimensional
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Multiplicar os três fatores do termo de retas.
+2
+Multiplicar os três fatores do termo de curvas.
+3
+Somar as contribuições médias.
+4
+Obter o tempo total em segundos.
+RESULTADO
+Resultados calculados com precisão interna, não com os arredondamentos apresentados.
+GUIA VISUAL   •   Seção 6.5  |  Fonte: página 7 de 7
+45 / 46
+
+PAGE 46
+MONZA  /  THE PERFECT LAP     •     CÁLCULO II
+Conversão para tempo de volta
+DOCUMENTO ORIGINAL  /  PÁGINA 7
+SEÇÃO 6.5
+Expressar o resultado em minutos, segundos e milésimos.
+01   FÓRMULA COM LETRAS
+Tempo médio
+60 segundos por
+minuto × número de
+ minutos
+Segundos
+restantes
+02   SUBSTITUIÇÃO NUMÉRICA
+Tempo total em segundos
+Um minuto em
+ segundos
+Segundos restantes
+03   RESOLUÇÃO — OPERAÇÃO POR OPERAÇÃO
+1
+Subtrair um minuto (60 s).
+2
+Arredondar os segundos para três casas decimais.
+3
+Montar o tempo no formato de volta.
+RESULTADO
+Estimativa didática calibrada ao alvo 1:21,750; não corresponde a telemetria nem validação experimental.
+GUIA VISUAL   •   Seção 6.5  |  Fonte: página 7 de 7
+46 / 46

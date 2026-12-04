@@ -1,7 +1,8 @@
 """
-Modelo de dois trechos de "Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf" e do guia visual
-"Monza_Guia_Visual_16x9_Tema_Claro_Corrigido.pdf" (Cálculo II / Monza), tópicos 1 a 6. Mesmos dados e resultados
-dos PDFs anteriores ("Desenvolvimento_Completo", "Calculos_Etapas_1_a_7"); conferidos com mpmath (40 dígitos).
+Modelo de dois trechos de "Monza_Integrais_Triplas_Maxima_Simplificacao.pdf" e do guia visual
+"Monza_Guia_Visual_dos_Calculos_16x9.pdf" (Cálculo II / Monza), tópicos 1 a 6.5.
+Documento principal: páginas 1–7; guia: páginas 1–46. Na página 7, separação por Fubini,
+I_mu por partes, I_p pela regra da potência e soma das duas contribuições normalizadas.
 
 Fonte única dos números exibidos nas cenas reestruturadas. Todas as fórmulas seguem o PDF operação por
 operação (lidas das equações do documento); nenhum valor é medido: parâmetros didáticos ajustados ao alvo de
@@ -68,19 +69,24 @@ def compute(p: dict = P) -> dict:
     dmu = p['mu_hi'] - p['mu_lo']
     dp = p['p_hi'] - p['p_lo']
     K = 1.0 / (dmu * dp)
+    # 6.4 (PDF p.7; guia pp.39–44): Fubini integra o fator constante de cada termo.
+    weight_r = K * dmu                       # 25 no domínio de referência
+    weight_c = K * dp                        # 10 no domínio de referência
     Imu = 2.0 * (math.sqrt(p['mu_hi']) - math.sqrt(p['mu_lo']))           # por partes (u = μ^-1/2, dw = dμ)
-    Ip = 1.5 * (p['p_hi'] ** (2 / 3) - p['p_lo'] ** (2 / 3))               # por partes (u = p^-1/3, dw = dp)
+    Ip = 1.5 * (p['p_hi'] ** (2 / 3) - p['p_lo'] ** (2 / 3))               # regra da potência: [p^(2/3)/(2/3)]
+    # Campos legados: mantidos para consumidores da visualização iterada.
     step_mu_r = dmu * Tr                       # ∫ Tr p^-1/3 dμ = 0,10 Tr p^-1/3  (coeficiente)
     step_mu_c = 2.0 * Tc                       # Tc Iμ = 2 Tc (√1,05 − √0,95)    (coeficiente)
-    coef_p = 0.10 * Tr * 1.5                   # 0,10 Tr Ip = 7,453122 (1,02^2/3 − 0,98^2/3)
+    coef_p = dmu * Tr * 1.5                   # 0,10 Tr Ip = 7,453122 (1,02^2/3 − 0,98^2/3)
     coef_c = step_mu_c * dp                    # ∫ 64,099972 (…) dp = 2,563999 (…)
-    term_r = K * coef_p * (p['p_hi'] ** (2 / 3) - p['p_lo'] ** (2 / 3))
-    term_c = K * coef_c * (math.sqrt(p['mu_hi']) - math.sqrt(p['mu_lo']))
+    # 6.5 (PDF p.7; guia pp.45–46): resultado sem arredondamento intermediário.
+    term_r = weight_r * Tr * Ip
+    term_c = weight_c * Tc * Imu
     Tbar = term_r + term_c
     Jp = Ip / dp
     Jmu = Imu / dmu
     Tbar_J = Tr * Jp + Tc * Jmu
-    # 6.6: parcelas antes da normalização, sem arredondamento intermediário
+    # Equivalência legada: parcelas antes da normalização (não são etapas extras do novo PDF).
     Ar = dmu * Tr * Ip                         # 0,10 Tr Ip ≈ 0,198755805 s
     Ac = dp * Tc * Imu                         # 0,04 Tc Iμ ≈ 0,128240051 s
     Tbar_A = K * (Ar + Ac)
@@ -101,7 +107,7 @@ def compute(p: dict = P) -> dict:
         longitudinal=dict(Vmax3=Vmax3, Vmax=Vmax, Vmax_kmh=Vmax * 3.6, f=p['f'], Vr=Vr, Vr_kmh=Vr * 3.6,
                           a=a, a_mid=Ft - FD, a_num=Ft - FD - Frr, b=b, b_mid=Fmu + FD, b_num=Fmu + FD + Frr),
         single=dict(Tr=Tr, Tc=Tc),
-        triple=dict(mu=[p['mu_lo'], p['mu_hi']], p=[p['p_lo'], p['p_hi']], dmu=dmu, dp=dp, K=K,
+        triple=dict(mu=[p['mu_lo'], p['mu_hi']], p=[p['p_lo'], p['p_hi']], dmu=dmu, dp=dp, K=K, weight_r=weight_r, weight_c=weight_c,
                     mu_f=[mu0 * p['mu_lo'], mu0 * p['mu_hi']], Pw_p=[Pw * p['p_lo'], Pw * p['p_hi']],
                     Imu=Imu, Ip=Ip, step_mu_r=step_mu_r, step_mu_c=step_mu_c, coef_p=coef_p, coef_c=coef_c,
                     term_r=term_r, term_c=term_c, Tbar=Tbar, Jp=Jp, Jmu=Jmu, Tbar_J=Tbar_J, Tbar_num=Tbar_num,
@@ -119,7 +125,8 @@ def main():
     r = compute()
     doc = dict(
         status='model',
-        source='Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf e Monza_Guia_Visual_16x9_Tema_Claro_Corrigido.pdf — '
+        source='Monza_Integrais_Triplas_Maxima_Simplificacao.pdf (pp. 1–7; seções 6.4–6.5 na p. 7) e '
+               'Monza_Guia_Visual_dos_Calculos_16x9.pdf (pp. 1–46; separação e resultado nas pp. 39–46) — '
                'modelo didático de dois trechos (retas agrupadas + curvas agregadas), parâmetros ajustados ao alvo de '
                '1:21,750. Não é telemetria nem validação experimental.',
         params=P,

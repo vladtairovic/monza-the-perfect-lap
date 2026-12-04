@@ -22,7 +22,7 @@ export interface Assets {
   profileOptimal: MotionProfile | null;
   /** optional: absent when the HD ground textures were not generated (the GLB originals are kept) */
   ground: GroundHD | null;
-  /** two-section model of Monza_Integrais_Triplas_Com_Integracao_Por_Partes.pdf + visual guide (science/monza/pdf_model.py) — source of the calculation scenes */
+  /** two-section model of Monza_Integrais_Triplas_Maxima_Simplificacao.pdf + visual guide (science/monza/pdf_model.py) — source of the calculation scenes */
   pdf: PdfModel;
 }
 
