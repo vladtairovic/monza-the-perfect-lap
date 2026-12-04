@@ -393,7 +393,7 @@ const s16Fwd = new THREE.Vector3(Math.sin(S16_YAW), 0, Math.cos(S16_YAW));
 const s16At = (u: number, out = new THREE.Vector3()) => out.copy(STUDIO_ORIGIN).addScaledVector(s16Fwd, DEPART_D * u * u);
 export const s16: SceneImpl = {
   build({ tl, stage: st, beat, shot }) {
-    st.worlds.studio = 1; st.studio.key = 1; st.studio.rim = 1; st.studio.beams = 0.55; st.studio.fog = 0.4; st.fx.letterbox = 0;
+    st.worlds.studio = 1; st.studio.key = 1; st.studio.beams = 0.55; st.studio.fog = 0.4; st.fx.letterbox = 0;
     const car = st.car; car.visible = true; car.mode = 'free'; car.position.copy(STUDIO_ORIGIN); car.yaw = S16_YAW; car.speed = 0; car.glow = 0.35;
     st.v.depart = 0;
     // ---- 0 → 3.2 s: recap over a slow, low push along the rear of the car (diffuser, rear wing, rear light)
@@ -417,9 +417,8 @@ export const s16: SceneImpl = {
       o.target.copy(aim); o.fov = 32 - 4 * e; o.roll = 0;
     };
     shot(watch, { duration: 20 - DEPART_T0, at: DEPART_T0, blend: 1.4 });
-    // light and depth take the car: key and rims fall off, haze rises, the floor reflection thins with distance
+    // light and depth take the car: the single key light falls off, haze rises, the floor reflection thins with distance
     tl.to(st.studio, { beams: 0, duration: 3.0 }, DEPART_T0 + 1.0);
-    tl.to(st.studio, { rim: 0.15, duration: 6.0, ease: 'sine.inOut' }, DEPART_T0 + 2.0);
     tl.to(st.studio, { key: 0.45, duration: 6.0, ease: 'sine.inOut' }, DEPART_T0 + 3.0);
     tl.to(st.studio, { fog: 1, duration: 6.0, ease: 'sine.inOut' }, DEPART_T0 + 2.0);
     tl.to(st.car, { glow: 0, duration: 4.0 }, DEPART_T0 + 2.0);

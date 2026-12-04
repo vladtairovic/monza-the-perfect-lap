@@ -5,13 +5,14 @@ import { BlendFunction, ToneMappingMode, type BloomEffect, type ChromaticAberrat
 import * as THREE from 'three';
 import { stage } from '@/core/stage';
 import { usePresentation } from '@/core/store';
-import { QUALITY } from '@/core/quality';
+import { QUALITY, usesPostProcessing } from '@/core/quality';
 import { cameraRig } from '@/engines/cameras/CameraRig';
 
 /** Post-processing chain: selective bloom (HDR emissives), DOF (cinematic), CA, AgX, vignette, grain, SMAA. */
 export function PostFX() {
   const quality = usePresentation((s) => s.quality);
   const q = QUALITY[quality];
+  const scene = usePresentation((s) => s.scene);
   const bloom = useRef<BloomEffect>(null!);
   const ca = useRef<ChromaticAberrationEffect>(null!);
   const vig = useRef<VignetteEffect>(null!);
@@ -41,7 +42,7 @@ export function PostFX() {
     }
   });
 
-  if (!q.bloom) return null;
+  if (!usesPostProcessing(quality, scene)) return null;
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom ref={bloom} mipmapBlur intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} radius={0.72} />

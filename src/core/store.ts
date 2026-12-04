@@ -54,7 +54,7 @@ export interface PresentationState {
 function readNum(key: string, d: number) {
   try { const v = Number(localStorage.getItem(key)); return localStorage.getItem(key) !== null && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : d; } catch { return d; }
 }
-const savedQuality = (typeof localStorage !== 'undefined' && (localStorage.getItem('monza.quality') as Quality)) || 'high';
+const savedQuality = (typeof localStorage !== 'undefined' && (localStorage.getItem('monza.quality') as Quality)) || 'performance';
 const initialScene = (() => {
   if (typeof location === 'undefined') return 0;
   const m = /scene=(\d+)/.exec(location.search);

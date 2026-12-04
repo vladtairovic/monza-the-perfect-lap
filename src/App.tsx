@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import '@/core/shadowFix';
 import { usePresentation } from '@/core/store';
-import { QUALITY } from '@/core/quality';
+import { QUALITY, usesPostProcessing } from '@/core/quality';
 import { loadAssets } from '@/core/assets';
 import { prewarmProcedural } from '@/core/prewarm';
 import { studioMarble } from '@/worlds/marble';
@@ -25,20 +25,21 @@ import { CinematicLayer, ControlMenu, HUD, LoaderGate, MusicVolume, Notes, useKe
 /** Renderer settings follow the quality profile; tone mapping moves into the post chain when bloom is on. */
 function RendererSettings() {
   const { gl } = useThree();
+  const scene = usePresentation((s) => s.scene);
   const quality = usePresentation((s) => s.quality);
   useEffect(() => {
     const q = QUALITY[quality];
-    gl.toneMapping = q.bloom ? THREE.NoToneMapping : THREE.AgXToneMapping;
+    gl.toneMapping = usesPostProcessing(quality, scene) ? THREE.NoToneMapping : THREE.AgXToneMapping;
     gl.toneMappingExposure = 1;
     gl.shadowMap.enabled = q.shadows;
     gl.shadowMap.type = THREE.PCFShadowMap;
-  }, [gl, quality]);
+  }, [gl, quality, scene]);
   return null;
 }
 
 /**
  * Adaptive resolution: if the 3D cannot hold the frame rate, its pixel density drops one step (never below
- * 0.75×) and climbs back to the quality profile's maximum once there is headroom again. Only the WebGL
+ * 1×) and climbs back to the quality profile's maximum once there is headroom again. Only the WebGL
  * canvas changes: titles, boxes and formulas are HTML and stay sharp. Long frames (tab in the background,
  * loading, scene builds) are ignored so a hitch never lowers the resolution by itself.
  */
@@ -49,7 +50,7 @@ function AdaptiveResolution() {
   const dpr = useRef(0);
   useEffect(() => {
     const [, hi] = QUALITY[quality].dpr;
-    dpr.current = Math.min(hi, window.devicePixelRatio || 1);
+    dpr.current = Math.max(1, Math.min(hi, window.devicePixelRatio || 1));
     win.t = 0; win.n = 0; win.good = 0;
   }, [quality, win]);
   useFrame((_, dt) => {
@@ -58,7 +59,7 @@ function AdaptiveResolution() {
     if (win.t < 2) return;
     const fps = win.n / win.t; win.t = 0; win.n = 0;
     const [lo, hi] = QUALITY[quality].dpr;
-    const max = Math.min(hi, window.devicePixelRatio || 1), min = Math.min(lo, 0.75);
+    const max = Math.max(1, Math.min(hi, window.devicePixelRatio || 1)), min = Math.max(1, lo);
     if (fps < 45 && dpr.current > min + 1e-3) { dpr.current = Math.max(min, dpr.current - 0.25); win.good = 0; setDpr(dpr.current); }
     else if (fps > 58 && dpr.current < max - 1e-3) { if (++win.good >= 2) { dpr.current = Math.min(max, dpr.current + 0.25); win.good = 0; setDpr(dpr.current); } }
     else win.good = 0;
@@ -108,7 +109,7 @@ export default function App() {
       <Canvas
         dpr={q.dpr}
         shadows
-        gl={{ antialias: false, powerPreference: 'high-performance', logarithmicDepthBuffer: true, stencil: false }}
+        gl={{ antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true, stencil: false }}
         camera={{ fov: 35, near: 0.05, far: 30000, position: [0, 2, 8] }}
         onCreated={(state) => {
           state.gl.outputColorSpace = THREE.SRGBColorSpace;

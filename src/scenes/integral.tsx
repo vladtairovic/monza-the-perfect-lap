@@ -203,9 +203,9 @@ export const p11: SceneImpl = {
 // 11 — SOLVING BY PARTS (6.4): same space, the (μ, p) sheet collapses along μ into the p strip — the second
 // integration, by parts, laid out over both columns. The third integration and the result are scene 12.
 /** two derivation columns per scene since the split: roomier equations than the earlier single-scene layout */
-const EQ_FS2 = 'clamp(11px, min(1.05vw, 1.95vh), 21px)';
+const EQ_FS2 = 'clamp(11px, min(1.15vw, 2.05vh), 22px)';
 /** scenes 11–12: one large box on the right, below the pinned title line */
-const BOXTOP = 'calc(var(--safe) * 0.6 + 24px)', BOXW = 'min(1040px, 62vw)';
+const BOXW = 'min(1160px, 74vw)';
 export const p12: SceneImpl = {
   build({ tl, stage: st, beat, shot }) {
     st.car.visible = false;
@@ -256,7 +256,7 @@ export const p12: SceneImpl = {
     return (
       <>
         <SceneHeader pinned />
-        <Col k="pL" style={{ right: MARGIN, top: BOXTOP, width: BOXW, maxHeight: `calc(100vh - ${BOXTOP} - ${BOTTOM})`, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(16px, 1.6vw, 30px)', alignContent: 'start' }}>
+        <Col k="pL" style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: BOXW, maxHeight: '80vh', overflow: 'auto', pointerEvents: 'auto', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(16px, 1.6vw, 30px)', alignContent: 'start' }}>
           <div className="stack-tight">
             <Title>6.4 · Segunda integração: aderência <Var>μ</Var> — retas</Title>
           <StageText k="m1"><Q fs={EQ_FS2} tex={R`\begin{aligned}\int_{${ma}}^{${mb}}T_rp^{-1/3}\,d\mu&=T_rp^{-1/3}\big[\mu\big]_{${ma}}^{${mb}}=T_rp^{-1/3}(${mb}-${ma})\\&=${dmu}\,T_rp^{-1/3}\end{aligned}`} /></StageText>
@@ -340,7 +340,7 @@ export const p13: SceneImpl = {
     return (
       <>
         <SceneHeader pinned />
-        <Col k="pL" style={{ right: MARGIN, top: BOXTOP, width: BOXW, maxHeight: `calc(100vh - ${BOXTOP} - ${BOTTOM})`, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(16px, 1.6vw, 30px)', alignContent: 'start' }}>
+        <Col k="pL" style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: BOXW, maxHeight: '80vh', overflow: 'auto', pointerEvents: 'auto', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(16px, 1.6vw, 30px)', alignContent: 'start' }}>
           <div className="stack-tight">
             <Title>6.5 · Terceira integração: potência <Var>p</Var> — retas, por partes</Title>
           <StageText k="q1"><Q fs={EQ_FS2} tex={R`u=p^{-1/3},\quad dw=dp,\quad w=p,\quad du=-\tfrac13p^{-4/3}dp`} /></StageText>

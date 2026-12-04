@@ -43,25 +43,17 @@ export const s01: SceneImpl = {
     const car = st.car;
     car.mode = 'free'; car.position.copy(STUDIO_ORIGIN); car.yaw = 0; car.speed = 0;
     st.fx.fade = 1; st.fx.letterbox = 0; st.fx.bloom = 1.15; st.fx.vignette = 0.8; st.fx.grain = 0.05;
-    st.studio.stripPos = 12; st.studio.fog = 0; st.studio.beams = 0; st.studio.key = 0;
+    st.studio.fog = 0; st.studio.beams = 0; st.studio.key = 0;
     st.car.holo = 0; st.car.scan = Infinity;
     st.v.engine = 0; st.v.rpm = 4200; st.v.throttle = 0.15; st.v.enginePresence = 0.3;
-    // digital glitch on the car: for a few frames the bodywork breaks into its holographic twin (noise dissolve)
-    // while the image splits into RGB — deterministic tl.set steps, so seeks and any frame rate show the same
-    const glitch = (t0: number, k = 1) => {
-      const steps: [number, number, number][] = [[0, 0.55 * k, 0.9 * k], [0.05, 0, 0.35 * k], [0.09, 0.4 * k, 0.75 * k], [0.15, 0.12 * k, 0.3 * k], [0.2, 0, 0]];
-      for (const [dt, , ab] of steps) tl.set(st.fx, { aberration: ab * 0.7 }, t0 + dt); // RGB split only: the car itself never blinks
-    };
     const smooth = (u: number) => u * u * (3 - 2 * u);
 
     // ---- 1 · CLOSE: out of the dark, a low macro dolly along the nose and front wing to the front wheel
     beat(0, 0);
     tl.to(st.fx, { fade: 0, duration: 2.0, ease: 'power1.inOut' }, 0.2);
     tl.to(st.v, { engine: 1, duration: 1.6 }, 0.1);
-    tl.to(st.studio, { rim: 1, duration: 2.0, ease: 'power2.inOut' }, 0.2); // no floor mist in the opening
-    tl.to(st.studio, { key: 0.75, beams: 0.9, duration: 2.6, ease: 'power2.inOut' }, 1.6);
-    tl.fromTo(st.studio, { strip: 0.7, stripPos: 12 }, { strip: 0.7, stripPos: -4.5, duration: 4.2, ease: 'sine.inOut', immediateRender: false }, 0.2);
-    tl.to(st.studio, { strip: 0, duration: 0.6 }, P[1] - 0.6);
+    // a single light: the overhead key spot fades in from darkness
+    tl.to(st.studio, { key: 0.75, duration: 3.0, ease: 'power2.inOut' }, 0.2);
     shot(shots.path({ points: [V(3.0, 0.38, 4.6), V(2.5, 0.42, 3.3), V(2.15, 0.5, 1.95)], targets: [V(0, 0.28, 2.9), V(0.05, 0.32, 2.3), V(0.25, 0.42, 1.45)], local: true, fov: [28, 30], ease: smooth }), { duration: P[1], at: 0 });
     tl.to(st.v, { rpm: 6800, throttle: 0.6, duration: 0.25, yoyo: true, repeat: 1 }, 1.9);
     tl.to(st.v, { rpm: 9200, throttle: 0.9, duration: 0.3, yoyo: true, repeat: 1 }, 3.7);
@@ -85,8 +77,6 @@ export const s01: SceneImpl = {
     shot(heroShot(), { duration: P[4] - P[3], at: P[3] });
     tl.to(st.v, { engine: 0.35, rpm: 4200, duration: 2.5 }, P[3] + 0.5);
     tl.to(st.fx, { fade: 1, duration: 0.6, ease: 'power2.in' }, P[4] - 0.6); // the transition is inside the scene length
-    // glitch bursts right after each cut (they mask the change of angle) and once in the hero shot
-    glitch(P[1] + 0.02); glitch(P[2] + 0.02); glitch(P[3] + 0.02); glitch(16.4, 0.7);
     tl.to({}, { duration: 0.01 }, P[4] - 0.01);
   },
   Overlay() {
