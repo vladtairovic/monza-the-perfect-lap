@@ -124,10 +124,12 @@ python -m pytest science/tests science/telemetry/tests -q
 
 Todos os números da apresentação vêm de `public/data/`. Cada arquivo traz um `status`: `hypothesis`, `model`, `calibrated`, `measured` ou `pending`. Nada é inventado, e o que falta aparece como **PENDENTE** na tela.
 
+Os JSON já estão no repositório. Rodar os comandos abaixo reproduz os mesmos valores; só muda o campo `generatedAt`. Para isso, instale antes as dependências Python da seção 6.
+
 | Comando (na raiz do projeto) | Gera |
 |---|---|
 | `python -m science.monza.pdf_model` | `public/data/calculations/pdf-model.json`: os números das cenas de cálculo, reproduzidos do documento-base |
-| `python science/monza/run_all.py` | os demais arquivos de `public/data/calculations/` (simulação de volta, integral tripla, otimização) |
+| `python science/monza/run_all.py` | os demais arquivos de `public/data/calculations/` (simulação de volta, integral tripla, otimização); leva cerca de 2 minutos |
 | `python -m science.telemetry.udp_listener --port 20777 …` | captura de voltas do F1 26 por UDP (passo a passo em `docs/TELEMETRY_SPEC.md`) |
 
 ### Recursos 3D (`npm run assets`)
