@@ -1,0 +1,7 @@
+{
+  "status": "pending",
+  "file": "/media/videos/monza_lap_onboard.mp4",
+  "anchors": [],
+  "lapStartVideoTime": null,
+  "notes": "Preencher após gravar a volta no F1 26: 'anchors' = pares {s: distância na volta (m) medida a partir da linha de largada/chegada PINTADA (s = 0 ao cruzar a linha; ≈ 38 m antes do pórtico de largada do modelo), t: tempo do vídeo (s)} — por exemplo no cruzamento da linha, nos ápices T1…T11 e na chegada. A cena 14 corta do 3D para o vídeo 0,3 s (relógio da volta) antes da linha, com câmera onboard (FOV 62°); a cena 15 usa a mesma origem. Com a telemetria, use lapDistance × tempo para gerar as âncoras. Depois mude 'status' para 'ready'."
+}

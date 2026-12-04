@@ -1,0 +1,25 @@
+# dependências e builds (recriados por npm ci / npm run build)
+node_modules/
+dist/
+.vite/
+
+# originais pesados de terceiros (fora do repositório; ver README → "Recursos")
+assets/originals/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# saídas de depuração das ferramentas de assets
+tools/assets/out/
+
+# ferramentas locais
+.claude/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

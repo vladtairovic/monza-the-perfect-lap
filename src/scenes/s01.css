@@ -1,0 +1,32 @@
+/* Scene 01 — composition after the art-direction reference: title upper-left, car lower-right.
+   Type system (visual-taste/typography): weights 200 (display) / 400 / 600, min 12px,
+   line-height 1.1 on display, 1.5 on secondary text. Hierarchy from size and spacing. */
+.s01 { position: absolute; inset: 0; pointer-events: none; --scarlet: #ff2a1a; }
+
+.s01-head { position: absolute; left: 5.6vw; top: 7.2vh; width: min(66vw, 1180px); }
+.s01-kicker { display: flex; align-items: center; gap: 22px; font-family: var(--f-mono); font-size: 13px; font-weight: 400;
+  letter-spacing: 0.34em; text-transform: uppercase; color: var(--scarlet); }
+.s01-rule { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255, 42, 26, 0.75), rgba(255, 42, 26, 0.25)); }
+.s01-ticks { width: 54px; height: 6px; background: repeating-linear-gradient(115deg, var(--scarlet) 0 12px, transparent 12px 18px); }
+
+.s01-titleblock { margin-top: 5.5vh; padding-left: 3.2vw; border-left: 1px solid rgba(255, 42, 26, 0.7); }
+.s01-title { margin: 0; font-family: var(--f-sans); font-weight: 200; text-transform: uppercase; line-height: 1.1;
+  letter-spacing: 0.06em; font-size: clamp(44px, 6.6vw, 128px); color: #f4f6f8; text-shadow: 0 2px 40px rgba(0, 0, 0, 0.55); }
+.s01-title span { display: block; white-space: nowrap; }
+.s01-dash { display: inline-block; width: 0.9em; height: 0.045em; background: var(--scarlet); vertical-align: middle; margin-left: 0.25em;
+  box-shadow: 0 0 18px rgba(255, 42, 26, 0.6); }
+.s01-sub { margin-top: 2.6vh; font-family: var(--f-serif); font-style: italic; font-weight: 400; line-height: 1.25;
+  font-size: clamp(20px, 2.15vw, 40px); color: rgba(234, 238, 242, 0.82); }
+
+.s01-inset { position: absolute; right: 4.2vw; top: 15vh; display: flex; align-items: center; gap: 22px; color: rgba(244, 246, 248, 0.88);
+  filter: drop-shadow(0 0 10px rgba(255, 42, 26, 0.45)); }
+.s01-inset svg { overflow: visible; }
+.s01-coords { font-family: var(--f-mono); font-size: 12px; line-height: 1.5; letter-spacing: 0.12em; color: rgba(234, 238, 242, 0.7); }
+.s01-coords div:first-child { letter-spacing: 0.34em; color: rgba(244, 246, 248, 0.9); margin-bottom: 6px; }
+
+.s01-credits { position: absolute; left: 5.6vw; bottom: 7.5vh; padding-left: 16px; border-left: 1px solid rgba(255, 42, 26, 0.7);
+  font-size: 15px; line-height: 1.55; color: rgba(234, 238, 242, 0.62); font-style: italic; }
+.s01-disc { font-style: normal; font-weight: 600; font-size: 18px; color: #f4f6f8; margin-bottom: 2px; }
+.s01-credits .todo { color: rgba(255, 181, 71, 0.7); }
+
+@media (max-aspect-ratio: 4/3) { .s01-inset { display: none; } .s01-head { width: 86vw; } }

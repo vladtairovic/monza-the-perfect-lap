@@ -1,0 +1,33 @@
+{
+  "status": "pending",
+  "conditions": {
+    "game": "F1 26",
+    "packetFormat": null,
+    "mode": null,
+    "weather": null,
+    "assists": null,
+    "driver": null,
+    "date": null
+  },
+  "setups": {
+    "default": {
+      "label": "Setup padrão",
+      "params": {},
+      "laps": []
+    },
+    "optimized": {
+      "label": "Setup calculado",
+      "params": {},
+      "laps": []
+    }
+  },
+  "authorLap": {
+    "status": "measured",
+    "lapTimeMs": 81486,
+    "laps": 1,
+    "display": "1:21,486",
+    "game": "F1 26",
+    "mode": "Time Trial",
+    "source": "Volta registrada pelo autor no F1 26 (Time Trial, Monza) e informada por ele em 2026-12-03; vídeo em public/media/videos/monza_lap_sim.mp4. Uma única volta, sem telemetria UDP e sem atribuição a um dos dois setups."
+  }
+}

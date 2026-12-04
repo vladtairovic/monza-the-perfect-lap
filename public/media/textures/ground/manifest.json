@@ -1,0 +1,121 @@
+{
+  "status": "model",
+  "source": "original full-resolution textures of the supplied Monza model, classical upscale (Lanczos x2 stages + halo-free sharpening + class-aware detail synthesis)",
+  "materials": {
+    "top_new.005": {
+      "file": "top_new_hd.jpg",
+      "size": [
+        2774,
+        4096
+      ],
+      "metersPerTexel": 0.673,
+      "repeat": [
+        3.079699248120301,
+        2.085539714867617
+      ],
+      "offset": [
+        -1.043609022556391,
+        1.6089613034623218
+      ],
+      "wrap": "clamp",
+      "from": "top2.png 2048x2048, crop 665x982 (flipV=True, corr=0.998)"
+    },
+    "top_B.005": {
+      "file": "top_B_hd.jpg",
+      "size": [
+        1536,
+        4096
+      ],
+      "metersPerTexel": 0.293,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "wrap": "repeat",
+      "from": "top_B_(1).png 1536x4096 (flipV=True, corr=0.998)"
+    },
+    "grass-shader.005": {
+      "file": "grass_mask_hd.jpg",
+      "size": [
+        2048,
+        2048
+      ],
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "wrap": "repeat",
+      "from": "grass.png (GLB) 512x512",
+      "detail": "grass"
+    },
+    "sand.005": {
+      "file": "sand_hd.jpg",
+      "size": [
+        2048,
+        2048
+      ],
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "wrap": "repeat",
+      "from": "trap_detail.png 512x512 (flipV=True, corr=0.999)"
+    },
+    "brd2.005": {
+      "file": "brd2_hd.png",
+      "size": [
+        256,
+        2048
+      ],
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "wrap": "repeat",
+      "from": "brd2.png_59.png (flipV=True, corr=0.767)"
+    },
+    "grs_brd.005": {
+      "file": "grs_brd_hd.png",
+      "size": [
+        256,
+        2048
+      ],
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "wrap": "repeat",
+      "from": "grass-brd3-F.png_60.png (flipV=True, corr=0.887)"
+    }
+  },
+  "detail": {
+    "grass": {
+      "file": "grass_detail.jpg",
+      "size": [
+        2048,
+        2048
+      ],
+      "from": "grass-detail19.png (original detail texture of the grass shader)"
+    }
+  }
+}

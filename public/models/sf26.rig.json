@@ -1,0 +1,144 @@
+{
+  "units": "m",
+  "frame": "+Z forward, +Y up, +X left; origin on ground midway between axles",
+  "wheelbase": 3.533,
+  "trackFront": 1.6,
+  "trackRear": 1.5271,
+  "wheels": {
+    "FL": {
+      "centre": [
+        0.7999,
+        0.3635,
+        1.7665
+      ],
+      "radius": 0.358,
+      "width": 0.3107,
+      "steers": true,
+      "node": "wheel_FL",
+      "mountNode": "steer_FL"
+    },
+    "FR": {
+      "centre": [
+        -0.8001,
+        0.3661,
+        1.7665
+      ],
+      "radius": 0.358,
+      "width": 0.3107,
+      "steers": true,
+      "node": "wheel_FR",
+      "mountNode": "steer_FR"
+    },
+    "RL": {
+      "centre": [
+        0.7636,
+        0.3576,
+        -1.7665
+      ],
+      "radius": 0.3576,
+      "width": 0.3473,
+      "steers": false,
+      "node": "wheel_RL",
+      "mountNode": "mount_RL"
+    },
+    "RR": {
+      "centre": [
+        -0.7636,
+        0.3584,
+        -1.7665
+      ],
+      "radius": 0.3576,
+      "width": 0.3473,
+      "steers": false,
+      "node": "wheel_RR",
+      "mountNode": "mount_RR"
+    }
+  },
+  "steeringWheel": {
+    "centre": [
+      0,
+      0.6757,
+      0.7244
+    ],
+    "axis": [
+      -0.0015,
+      0.4362,
+      0.8998
+    ],
+    "node": "steering_wheel"
+  },
+  "parts": {
+    "body": {
+      "centre": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 111630
+    },
+    "suspension_front": {
+      "centre": [
+        -0.0016,
+        0.5011,
+        1.6115
+      ],
+      "triangles": 5894
+    },
+    "suspension_rear": {
+      "centre": [
+        -0.0002,
+        0.3599,
+        -1.7264
+      ],
+      "triangles": 5274
+    },
+    "rear_wing": {
+      "centre": [
+        0,
+        0.7381,
+        -2.1671
+      ],
+      "triangles": 13365
+    },
+    "halo": {
+      "centre": [
+        0,
+        0.9828,
+        0.333
+      ],
+      "triangles": 14486
+    },
+    "nose": {
+      "centre": [
+        0,
+        0.5222,
+        2.1734
+      ],
+      "triangles": 4819
+    },
+    "front_wing": {
+      "centre": [
+        0,
+        0.3552,
+        2.5839
+      ],
+      "triangles": 10212
+    },
+    "steering_wheel": {
+      "centre": [
+        0,
+        0.6757,
+        0.7244
+      ],
+      "triangles": 29067
+    },
+    "floor": {
+      "centre": [
+        0,
+        0.1324,
+        0.0459
+      ],
+      "triangles": 138
+    }
+  }
+}

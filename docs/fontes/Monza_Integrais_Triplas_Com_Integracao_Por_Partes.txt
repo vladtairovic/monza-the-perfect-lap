@@ -1,0 +1,322 @@
+
+=== PAGE 1 ===
+CÁLCULO II / MONZA DESENVOLVIMENTO COMPLETO
+Integrais triplas aplicadas
+à Fórmula 1
+Monza | Cálculos etapa por etapa, operação por operação
+Problemática. Estimar o tempo de volta considerando as velocidades nas retas e nas curvas e
+as variações de aderência e potência. O modelo didático utiliza trechos agrupados e parâmetros
+ajustados ao alvo de 1 min 21,750 s; não é telemetria nem validação experimental.
+1. Geometria do circuito
+Comprimentos e proporções
+1.1 Comprimento total
+L = Lr + Lc
+= 4140 + 1653
+= 5793 m
+1.2 Proporções dos trechos
+qr = Lr L · 100 = 4140 5793 · 100
+≈ 0,714655619 · 100 ≈ 71,47%
+qc = Lc L · 100 = 1653 5793 · 100
+≈ 0,285344381 · 100 ≈ 28,53%
+Raio equivalente adotado: R = 115,96 m.
+Dados de partida
+Grandeza Valor adotado
+Massa m; gravidade g 800 kg; 9,81 m/s2
+Densidade do ar ρ; área A 1,20 kg/m3; 1,50 m2
+Potência a combustão Pm; elétrica Pe 400 kW; 250 kW
+Eficiência η; aderência µ0 0,90; 1,35
+Produtos aerodinâmicos KD; KL 1,40 m2; 3,60 m2
+Rolamento Crr; fator de reta f 0,015; 0,94
+Legenda. L,Lr,Lc: comprimentos total, de retas e de curvas; qr,qc: proporções; R: raio equivalente.
+Comprimentos parciais e raio são hipóteses, não medições de Monza.
+Monza — The Perfect Lap 1
+=== PAGE 2 ===
+CÁLCULO II / MONZA DESENVOLVIMENTO COMPLETO
+2. Potência do carro
+Potência disponível e força de tração
+2.1 Conversão de kW para W e potência total
+Pm = 400 · 1000 = 400000 W
+Pe = 250 · 1000 = 250000 W
+P = Pm + Pe
+= 400000 + 250000
+= 650000 W
+2.2 Potência nas rodas e perdas
+Pw = ηP
+= 0,90 · 650000
+= 585000 W
+Pperda = P −Pw
+= 650000 − 585000
+= 65000 W
+2.3 Velocidade de referência e força de tração
+v = 252 3,6 = 70 m/s
+Pw = Ftv
+Ft = Pw v
+= 585000 70
+≈ 8357,142857 N
+≈ 8357,14 N
+Legenda. P: potência total; Pm,Pe: potência a combustão e elétrica; Pw: potência nas rodas; Pperda:
+potência perdida; η: eficiência da transmissão; v: velocidade; Ft: força de tração limitada pela potência.
+Observação. Potência constante e simultaneamente disponível, sem gerenciamento de energia. Torque e
+aderência podem limitar a força real.
+Monza — The Perfect Lap 2
+=== PAGE 3 ===
+CÁLCULO II / MONZA DESENVOLVIMENTO COMPLETO
+3. Aerodinâmica e aderência
+Forças a 70 m/s
+3.1 Arrasto aerodinâmico
+FD = 1 2 ρKDv2
+= 1 2 · 1,20 · 1,40 · 702
+= 0,60 · 1,40 · 4900
+= 0,84 · 4900 = 4116 N
+3.2 Downforce (força aerodinâmica vertical)
+FL = 1 2 ρKLv2
+= 1 2 · 1,20 · 3,60 · 702
+= 0,60 · 3,60 · 4900
+= 2,16 · 4900 = 10584 N
+3.3 Peso e força normal
+Fg = mg = 800 · 9,81 = 7848 N
+N = Fg + FL
+= 7848 + 10584 = 18432 N
+3.4 Aderência e resistência ao rolamento
+Fµ = µ0N
+= 1,35 · 18432 = 24883,20 N
+Frr = Crrmg
+= 0,015 · 800 · 9,81
+= 0,015 · 7848 = 117,72 N
+Legenda. FD: arrasto; FL: downforce (magnitude positiva); Fg: peso; N: normal; Fµ: limite de aderência;
+Frr: rolamento; KD = CDA e KL = CLA: produtos aerodinâmicos; CD,CL: coeficientes adimensionais.
+Observação. O modelo adota rolamento proporcional ao peso, sem acrescentar downforce a essa parcela.
+Monza — The Perfect Lap 3
+=== PAGE 4 ===
+CÁLCULO II / MONZA MODELO REDUZIDO
+4. Velocidade nas curvas
+Equilíbrio de forças com coeficientes numéricos
+4.1 Forças necessárias
+Usamos os valores da etapa 3. Para uma velocidade qualquer v, o downforce é FL = 2,16v2 e o
+peso é 7848 N. Assim, a força de aderência fica:
+Fµ = µ0(Fg + FL)
+= 1,35(7848 + 2,16v2)
+= 10594,80 + 2,916v2
+A força centrípeta, usando o raio da etapa 1, é:
+Fc = mv2 R
+= 800 115,96v2
+≈ 6,898930666v2
+4.2 Velocidade limite
+Na velocidade limite, Fc = Fµ. Basta igualar as duas expressões e resolver:
+6,898930666v2 ≈ 10594,80 + 2,916v2
+(6,898930666 − 2,916)v2 ≈ 10594,80
+3,982930666v2 ≈ 10594,80
+v2 ≈ 10594,80 3,982930666
+≈ 2660,051326
+Vc ≈
+√
+2660,051326
+≈ 51,575685 m/s
+Vc ≈ 51,575685 · 3,6
+≈ 185,672 km/h
+Legenda: Fc = força centrípeta; Fµ = limite de aderência; Fg = peso; FL = downforce; m = massa; R =
+raio equivalente; v = velocidade; Vc = velocidade nas curvas. Modelo de curva equivalente em pista plana.
+O denominador é positivo.
+Monza — The Perfect Lap 4
+=== PAGE 5 ===
+CÁLCULO II / MONZA MODELO REDUZIDO
+5. Velocidade e dinâmica longitudinal
+Somente os quatro resultados essenciais
+5.1 Velocidade máxima
+Na velocidade máxima, a potência nas rodas equilibra o arrasto. Da etapa 3, FD = 0,84v2.
+Pw = FDVmax
+585000 = 0,84V 2 max ·Vmax
+585000 = 0,84V 3 max
+V 3 max = 585000 0,84
+≈ 696428,571429
+Vmax ≈ 3√ 696428,571429
+≈ 88,639139 m/s
+Vmax ≈ 88,639139 · 3,6 ≈ 319,101 km/h
+5.2 Velocidade efetiva nas retas
+Vr = 0,94Vmax
+≈ 0,94 · 88,639139
+≈ 83,320790 m/s
+Vr ≈ 83,320790 · 3,6 ≈ 299,955 km/h
+5.3 Aceleração em linha reta (a 70 m/s)
+a = Ft −FD −Frr
+m
+≈ 8357,142857 − 4116 − 117,72 800
+≈ 4241,142857 − 117,72 800
+≈ 4123,422857 800 ≈ 5,1543 m/s2
+5.4 Frenagem em linha reta (a 70 m/s)
+b = Fµ + FD + Frr
+m
+= 24883,20 + 4116 + 117,72 800
+= 28999,20 + 117,72 800
+= 29116,92 800 = 36,39615 m/s2 ≈ 36,3962 m/s2
+Legenda: Pw = potência nas rodas; FD = arrasto; Ft = tração; Frr = rolamento; Fµ = limite de aderência;
+a = aceleração; b = módulo da desaceleração; Vmax = velocidade máxima; Vr = velocidade efetiva das
+retas. Rolamento desprezado somente no limite de velocidade. O fator 0,94 é adotado; a e b são exemplos
+complementares, não entradas diretas da integral.
+Monza — The Perfect Lap 5
+=== PAGE 6 ===
+CÁLCULO II / MONZA MODELO REDUZIDO
+6. Integral tripla
+Montagem e primeira integração
+6.1 Três variáveis e normalização
+s: distância (m), de 0 a 5793; µ: fator de aderência, de 0,95 a 1,05; p: fator de potência, de 0,98
+a 1,02. Os fatores são uniformes e independentes por hipótese.
+∆µ = 1,05 − 0,95 = 0,10
+∆p = 1,02 − 0,98 = 0,04
+K = 1 ∆µ∆p = 1 0,10 · 0,04
+= 1 0,004 = 250
+6.2 Montagem
+Como v = ds/dt, temos dt = ds/v. O modelo mantém as velocidades da etapa 4 e 5, com
+variações relativas de potência e aderência:
+vr(p) = Vrp1/3, vc(µ) = Vc √µ.
+A raiz da potência vem de P ∝v3; a raiz da aderência é a aproximação local adotada. A integral
+tripla do tempo médio é:
+¯T = 250
+∫ 1,02
+0,98
+∫ 1,05
+0,95
+∫ 5793
+0
+1
+v(s,µ,p) ds dµ dp
+= 250
+∫ 1,02
+0,98
+∫ 1,05
+0,95
+(∫ 4140
+0
+ds
+Vrp1/3 +
+∫ 5793
+4140
+ds
+Vc
+√µ
+)
+dµ dp
+6.3 Primeira integração: distância s
+∫ 4140
+0
+ds
+Vrp1/3 = [s]4140 0 Vrp1/3 = 4140 − 0 Vrp1/3 = Trp−1/3
+Tr = 4140 Vr ≈ 4140 83,320790239 ≈ 49,687478817 s ∫ 5793
+4140
+ds
+Vc
+√µ = [s]5793 4140 Vc √µ = 5793 − 4140 Vc √µ = Tcµ−1/2
+Tc = 1653 Vc ≈ 1653 51,575685418 ≈ 32,049986086 s
+¯T = 250
+∫ 1,02
+0,98
+∫ 1,05
+0,95
+(Trp−1/3 + Tcµ−1/2) dµ dp
+Legenda: K = fator de normalização; ¯T = tempo médio da volta; Tr,Tc = coeficientes em segundos obtidos
+pela primeira integração. O domínio tem três variáveis, não é o volume físico da pista. Não se divide pelo
+comprimento: a integração em s soma o tempo da volta.
+Monza — The Perfect Lap 6
+=== PAGE 7 ===
+CÁLCULO II / MONZA MODELO REDUZIDO
+6. Integral tripla
+Segunda integração por partes
+A primeira integração (página 6) fornece os coeficientes Tr = 4140/Vr e Tc = 1653/Vc. A partir
+dela:
+¯T = 250
+∫ 1,02
+0,98
+∫ 1,05
+0,95
+(Trp−1/3 + Tcµ−1/2) dµdp.
+6.4 Segunda integração: aderência µ
+O termo das retas é constante em relação a µ:
+∫ 1,05
+0,95
+Trp−1/3 dµ = Trp−1/3[µ]1,05 0,95
+= Trp−1/3(1,05 − 0,95)
+= 0,10Trp−1/3.
+Para o termo das curvas, usamos a fórmula de integração por partes:
+∫
+udw = uw−
+∫
+wdu
+Definimos a integral auxiliar e escolhemos u e dw:
+Iµ =
+∫ 1,05
+0,95
+µ−1/2 dµ u = µ−1/2, dw = dµ du = − 1 2 µ−3/2dµ, w = µ.
+Iµ = [µ·µ−1/2]1,05 0,95 −
+∫ 1,05
+0,95
+µ
+(
+− 1 2 µ−3/2
+)
+dµ
+= [√µ]1,05 0,95 + 1 2 Iµ
+Iµ − 1 2 Iµ = [√µ]1,05 0,95
+1
+2 Iµ =
+√
+1,05 −
+√
+0,95
+Iµ = 2(
+√
+1,05 −
+√
+0,95)
+≈ 2(1,024695076596 − 0,974679434481)
+≈ 0,100031284230.
+Multiplicamos por Tc e reunimos as duas contribuições:
+¯T = 250
+∫ 1,02
+0,98
+(0,10Trp−1/3 + TcIµ) dp
+Legenda: Iµ = integral auxiliar de aderência (adimensional); u,w = funções auxiliares; du,dw = diferen-
+ciais. A integração por partes utiliza a antiderivação de dw para obter w.
+Monza — The Perfect Lap 7
+=== PAGE 8 ===
+CÁLCULO II / MONZA MODELO REDUZIDO
+6. Integral tripla
+Terceira integração por partes e resultado
+6.5 Terceira integração: potência p
+Para o termo das retas, definimos a integral auxiliar e aplicamos novamente integração por partes:
+Ip =
+∫ 1,02
+0,98
+p−1/3 dp u = p−1/3, dw = dp du = − 1 3 p−4/3dp, w = p.
+Ip = [p·p−1/3]1,02 0,98 −
+∫ 1,02
+0,98
+p
+(
+− 1 3 p−4/3
+)
+dp
+= [p2/3]1,02 0,98 + 1 3 Ip
+Ip − 1 3 Ip = [p2/3]1,02 0,98
+2
+3 Ip = 1,022/3 − 0,982/3
+Ip = 3 2 (1,022/3 − 0,982/3)
+≈ 1,5(1,013289279402 − 0,986621822489)
+≈ 0,040001185370.
+O termo das curvas é constante em relação a p:
+∫ 1,02
+0,98
+TcIµdp = TcIµ[p]1,02 0,98
+= TcIµ(1,02 − 0,98) = 0,04TcIµ.
+6.6 Resultado final
+¯T = 250(0,10TrIp + 0,04TcIµ)
+≈ 250(0,10 · 49,687478817 · 0,040001185370
++ 0,04 · 32,049986086 · 0,100031284230)
+≈ 250(0,198755805070 + 0,128240050709)
+≈ 250 · 0,326995855778
+≈ 81,74896394454 s.
+81,74896394454 − 60 = 21,74896394454 s ≈ 21,749 s.
+Tempo de volta estimado: 1:21,749
+Legenda: Ip = integral auxiliar de potência (adimensional). Valores arredondados apenas para exibição.
+O resultado é uma estimativa didática calibrada, não telemetria. Referência de extensão: Formula 1, Italy
+— Autodromo Nazionale Monza (5,793 km); demais parâmetros são hipóteses.
+Monza — The Perfect Lap 8

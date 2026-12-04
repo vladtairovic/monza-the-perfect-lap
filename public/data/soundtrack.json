@@ -1,0 +1,91 @@
+{
+ "status": "ready",
+ "source": "tools/audio/analyze_music.py (análise de onsets, autocorrelação e auto-similaridade por compasso)",
+ "file": "/media/audio/music/lose_my_mind_instrumental.mp3",
+ "title": "Lose My Mind (Instrumental) — Don Toliver & Doja Cat",
+ "bpm": 110,
+ "barDuration": 2.181818,
+ "firstDownbeat": 0.42,
+ "duration": 209.29,
+ "patterns": [
+  {
+   "id": "A",
+   "name": "Intro",
+   "bars": [
+    0,
+    16
+   ],
+   "t0": 0,
+   "loopStart": 0.42,
+   "t1": 35.3291,
+   "loop": true
+  },
+  {
+   "id": "B",
+   "name": "Build / pré-drop",
+   "bars": [
+    16,
+    24
+   ],
+   "t0": 35.3291,
+   "loopStart": 35.3291,
+   "t1": 52.7836,
+   "loop": true
+  },
+  {
+   "id": "C",
+   "name": "Drop",
+   "bars": [
+    24,
+    40
+   ],
+   "t0": 52.7836,
+   "loopStart": 52.7836,
+   "t1": 87.6927,
+   "loop": true
+  },
+  {
+   "id": "D",
+   "name": "Segunda parte",
+   "bars": [
+    40,
+    64
+   ],
+   "t0": 87.6927,
+   "loopStart": 87.6927,
+   "t1": 140.0564,
+   "loop": true
+  },
+  {
+   "id": "E",
+   "name": "Hook final",
+   "bars": [
+    64,
+    88
+   ],
+   "t0": 140.0564,
+   "loopStart": 140.0564,
+   "t1": 192.42,
+   "loop": true
+  },
+  {
+   "id": "F",
+   "name": "Outro",
+   "bars": [
+    88,
+    95
+   ],
+   "t0": 192.42,
+   "loopStart": 192.42,
+   "t1": 209.29,
+   "loop": false
+  }
+ ],
+ "scenes": [0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5],
+ "rules": [
+  "A cena 01 dura no máximo a pattern A (16 compassos = 34,9 s).",
+  "O drop (C) só começa na cena 04.",
+  "A pattern de fim (F) só toca na cena 17 (última).",
+  "As patterns avançam sempre para frente, na virada do próximo compasso; enquanto a cena dura, a pattern atual se repete. Voltar de cena não retrocede a música (exceto ao reiniciar pela cena 01)."
+ ]
+}

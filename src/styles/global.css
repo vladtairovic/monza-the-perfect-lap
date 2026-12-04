@@ -1,0 +1,83 @@
+/* MONZA — THE PERFECT LAP · design tokens (docs/DESIGN_SYSTEM.md) */
+:root {
+  --c-void: #030508;
+  --c-graphite: #111820;
+  --c-graphite-2: #1a232d;
+  --c-holo: #ff2a1a;
+  --c-holo-dim: rgba(255, 42, 26, 0.35);
+  --c-white: #eaf4ff;
+  --c-white-dim: rgba(234, 244, 255, 0.62);
+  --c-white-faint: rgba(234, 244, 255, 0.28);
+  --c-red: #ff263d;
+  --c-gold: #c6a76a;
+  --c-green: #3ddc84;
+  --c-amber: #ffb547;
+
+  --f-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --safe: clamp(24px, 4.2vw, 72px);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--c-void); color: var(--c-white); overflow: hidden; }
+body { font-family: var(--f-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; cursor: default; user-select: none; }
+canvas { display: block; outline: none; }
+button { font: inherit; color: inherit; }
+
+.app { position: fixed; inset: 0; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.layer > * { pointer-events: auto; }
+
+/* ---------- typography ---------- */
+.t-kicker { font-family: var(--f-mono); font-size: clamp(11px, 0.78vw, 13px); letter-spacing: 0.32em; text-transform: uppercase; color: var(--c-holo); }
+.t-kicker.gold { color: var(--c-gold); }
+.t-kicker.red { color: var(--c-red); }
+.t-display { font-weight: 200; letter-spacing: 0.34em; text-transform: uppercase; line-height: 1.05; }
+.t-title { font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; }
+.t-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: 0.02em; }
+.t-body { font-size: clamp(15px, 1.12vw, 19px); line-height: 1.55; color: var(--c-white-dim); font-weight: 350; }
+.t-mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.t-num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: 300; letter-spacing: 0.02em; }
+
+/* ---------- cinematic chrome ---------- */
+.letterbox { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height 1.6s var(--ease-io); z-index: 5; pointer-events: none; }
+.letterbox.top { top: 0; } .letterbox.bottom { bottom: 0; }
+.letterbox.on { height: 9.5vh; }
+
+.fade { transition: opacity 1.1s var(--ease-cine), transform 1.4s var(--ease-cine), filter 1.2s var(--ease-cine); }
+.hidden { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+.shown { opacity: 1; transform: none; filter: none; }
+
+.rule { height: 1px; background: linear-gradient(90deg, var(--c-holo-dim), transparent); border: 0; margin: 14px 0; }
+.rule.gold { background: linear-gradient(90deg, rgba(198, 167, 106, 0.6), transparent); }
+
+/* status badges: every number on screen declares its provenance */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: clamp(10px, 0.7vw, 12px); letter-spacing: 0.18em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
+.badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.badge.model { color: var(--c-holo); }
+.badge.hypothesis { color: var(--c-gold); }
+.badge.calibrated { color: #ffb3a8; }
+.badge.measured { color: var(--c-green); }
+.badge.pending { color: var(--c-amber); }
+.badge.pending::before { animation: blink 1.4s infinite; }
+.badge.risk { color: var(--c-red); }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+/* glass panel: used sparingly, only for scientific read-outs */
+.glass { background: linear-gradient(180deg, rgba(14, 20, 27, 0.84), rgba(3, 5, 8, 0.76)); border: 1px solid rgba(255, 42, 26, 0.22); backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25); box-shadow: inset 0 1px 0 rgba(234, 244, 255, 0.05), 0 30px 80px rgba(0, 0, 0, 0.45); }
+
+/* KaTeX tuning — an equation never exceeds its box (Eq also scales itself down to fit) */
+.eq { max-width: 100%; white-space: nowrap; } /* no mid-formula wrapping: Eq scales itself down to fit */
+.katex { font-size: 1.12em; color: var(--c-white); }
+.eq { font-size: clamp(18px, 1.6vw, 30px); }
+.eq.big { font-size: clamp(24px, 2.4vw, 46px); }
+.eq.small { font-size: clamp(15px, 1.1vw, 20px); }
+.eq .hl-holo { color: var(--c-holo); }
+.eq .hl-red { color: var(--c-red); }
+.eq .hl-gold { color: var(--c-gold); }
+
+::selection { background: rgba(255, 42, 26, 0.3); }

@@ -1,0 +1,3 @@
+# science/telemetry only (Python 3.12). Standard library + numpy; pytest for the tests.
+numpy>=1.26
+pytest>=8.0
