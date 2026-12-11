@@ -115,3 +115,5 @@
 .proof-column .mid-num { font-size: clamp(24px, 2vw, 36px); }
 .proof-times { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px; margin-top: 10px; }
 .proof-times > div { min-width: 0; }
+.lapcmp-missing { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: min(640px, 80vw); padding: 22px 26px; z-index: 5; font-size: clamp(13px, 1vw, 17px); line-height: 1.5; }
+.lapcmp-missing code { font-family: var(--f-mono, monospace); background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 3px; }

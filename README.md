@@ -22,17 +22,29 @@ Recomenda-se uma placa de vídeo dedicada. Em máquinas mais fracas, baixe a qua
 
 O repositório é **privado**: é preciso ter sido convidado como colaborador e estar autenticado no Git. Use `gh auth login` ou o Git Credential Manager, que abre o login do GitHub no primeiro `clone`.
 
+> **Importante: os vídeos da cena 14 usam Git LFS.** Os dois arquivos `public/media/videos/*.mp4` (cerca de 256 MB) não ficam no Git comum. Sem o Git LFS eles chegam como arquivos de texto de ~130 bytes, e a cena 14 mostra o aviso **"Vídeos não encontrados"**. O resto da apresentação funciona normalmente.
+
+**Jeito recomendado (com Git):**
+
+1. Instale o Git LFS **antes** de clonar: ele vem junto com o [Git para Windows](https://git-scm.com/) recente; se não vier, baixe em [git-lfs.com](https://git-lfs.com/).
+2. No terminal:
+
 ```powershell
 git lfs install
 git clone https://github.com/vladtairovic/monza-the-perfect-lap.git
 cd monza-the-perfect-lap
 ```
 
-Os dois vídeos da cena 14 (`public/media/videos/*.mp4`, cerca de 256 MB) vêm pelo Git LFS. Se o repositório foi clonado antes do `git lfs install`, os vídeos chegam como arquivos de texto de poucos bytes. Nesse caso, rode:
+Para conferir, rode `git lfs ls-files`: os dois vídeos devem aparecer com `*` (baixados). No Explorer, `monza_lap_sim.mp4` deve ter cerca de 195 MB e `monza_lap_real.mp4` cerca de 62 MB.
+
+**Se o projeto já foi clonado sem os vídeos** (ou os arquivos têm poucos bytes), na pasta do projeto:
 
 ```powershell
+git lfs install
 git lfs pull
 ```
+
+**Se você baixou o ZIP pelo GitHub** ("Code → Download ZIP"): o ZIP pode trazer só os arquivos de texto no lugar dos vídeos. Nesse caso, clone com Git como acima, ou copie os dois `.mp4` de um computador onde o projeto funciona para a pasta `public/media/videos/` (mesmos nomes).
 
 ## 3. Rodar a apresentação
 
@@ -69,7 +81,7 @@ O navegador abre em **http://localhost:4173**. O `build` faz a verificação de 
 | Erro de versão do Node ao instalar ou iniciar | Use Node.js 22.12 ou mais recente (`node -v`). |
 | `Port 5193 is already in use` | Já há uma cópia rodando: feche o outro terminal (ou `Ctrl+C` nele) e rode `npm start` de novo. |
 | Abrir `index.html` (ou `dist/index.html`) com dois cliques mostra tela vazia | É esperado: o navegador bloqueia o carregamento dos modelos por `file://`. Use sempre `npm start` ou `npm run preview`. |
-| A cena 14 fica sem vídeo | Os vídeos vêm do Git LFS: rode `git lfs install` e `git lfs pull`. |
+| A cena 14 mostra "Vídeos não encontrados" | Os vídeos vêm do Git LFS: rode `git lfs install` e `git lfs pull` na pasta do projeto (seção 2). |
 | Erro depois de atualizar o projeto | Apague a pasta `node_modules` e rode `npm install` de novo. |
 
 ### Atualizar uma cópia local pelo GitHub

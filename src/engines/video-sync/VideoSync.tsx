@@ -100,7 +100,25 @@ export function simAudioWeight(t: number) {
   return cur;
 }
 
+/**
+ * A clone without Git LFS (or a GitHub ZIP) holds ~130-byte pointer files instead of the videos. They fail to
+ * decode, so the scene would show two black frames: detect it from the file size and say how to fix it.
+ */
+function useMissingVideos() {
+  const [missing, setMissing] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    Promise.all(Object.values(LAP_VIDEOS).map((v): Promise<string | null> => fetch(v.file, { method: 'HEAD' })
+      .then((r) => (!r.ok || Number(r.headers.get('content-length') ?? 0) < 1_000_000 ? v.file : null))
+      .catch(() => v.file)))
+      .then((list) => { if (alive) setMissing(list.filter((x): x is string => !!x)); });
+    return () => { alive = false; };
+  }, []);
+  return missing;
+}
+
 export function LapComparison() {
+  const missing = useMissingVideos();
   const wrap = useRef<HTMLDivElement>(null!);
   const sim = useRef<HTMLVideoElement>(null);
   const real = useRef<HTMLVideoElement>(null);
@@ -145,6 +163,13 @@ export function LapComparison() {
         <video ref={real} src={LAP_VIDEOS.real.file} muted playsInline preload="auto" />
         <Tag kicker={LAP_VIDEOS.real.kicker} label={LAP_VIDEOS.real.label} />
       </div>
+      {missing.length > 0 && (
+        <div className="lapcmp-missing glass">
+          <div className="t-kicker">Vídeos não encontrados</div>
+          <p>O projeto foi baixado sem os vídeos (Git LFS): {missing.map((f) => f.split('/').pop()).join(' e ')}.</p>
+          <p>Na pasta do projeto, rode <code>git lfs install</code> e depois <code>git lfs pull</code>, ou copie os dois arquivos .mp4 para <code>public/media/videos/</code>. Instruções no README, seção 2.</p>
+        </div>
+      )}
     </div>
   );
 }
