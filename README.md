@@ -44,7 +44,7 @@ git lfs install
 git lfs pull
 ```
 
-**Se você baixou o ZIP pelo GitHub** ("Code → Download ZIP"): o ZIP pode trazer só os arquivos de texto no lugar dos vídeos. Nesse caso, clone com Git como acima, ou copie os dois `.mp4` de um computador onde o projeto funciona para a pasta `public/media/videos/` (mesmos nomes).
+**Se você baixou o ZIP pelo GitHub** ("Code → Download ZIP") **ou não quer usar o Git LFS:** baixe os dois vídeos na release [Vídeos da cena 14](https://github.com/vladtairovic/monza-the-perfect-lap/releases/tag/videos-v1) (`monza_lap_sim.mp4` e `monza_lap_real.mp4`) e coloque-os na pasta `public/media/videos/`, substituindo os arquivos pequenos e mantendo os mesmos nomes. Depois rode `npm start` de novo.
 
 ## 3. Rodar a apresentação
 
@@ -81,7 +81,7 @@ O navegador abre em **http://localhost:4173**. O `build` faz a verificação de 
 | Erro de versão do Node ao instalar ou iniciar | Use Node.js 22.12 ou mais recente (`node -v`). |
 | `Port 5193 is already in use` | Já há uma cópia rodando: feche o outro terminal (ou `Ctrl+C` nele) e rode `npm start` de novo. |
 | Abrir `index.html` (ou `dist/index.html`) com dois cliques mostra tela vazia | É esperado: o navegador bloqueia o carregamento dos modelos por `file://`. Use sempre `npm start` ou `npm run preview`. |
-| A cena 14 mostra "Vídeos não encontrados" | Os vídeos vêm do Git LFS: rode `git lfs install` e `git lfs pull` na pasta do projeto (seção 2). |
+| A cena 14 mostra "Vídeos não encontrados" | Os vídeos vêm do Git LFS: rode `git lfs install` e `git lfs pull` na pasta do projeto (seção 2), ou baixe os vídeos na [release](https://github.com/vladtairovic/monza-the-perfect-lap/releases/tag/videos-v1). |
 | Erro depois de atualizar o projeto | Apague a pasta `node_modules` e rode `npm install` de novo. |
 
 ### Atualizar uma cópia local pelo GitHub

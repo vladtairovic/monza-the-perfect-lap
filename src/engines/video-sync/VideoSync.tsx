@@ -167,7 +167,7 @@ export function LapComparison() {
         <div className="lapcmp-missing glass">
           <div className="t-kicker">Vídeos não encontrados</div>
           <p>O projeto foi baixado sem os vídeos (Git LFS): {missing.map((f) => f.split('/').pop()).join(' e ')}.</p>
-          <p>Na pasta do projeto, rode <code>git lfs install</code> e depois <code>git lfs pull</code>, ou copie os dois arquivos .mp4 para <code>public/media/videos/</code>. Instruções no README, seção 2.</p>
+          <p>Na pasta do projeto, rode <code>git lfs install</code> e depois <code>git lfs pull</code>, ou baixe os dois .mp4 na release “Vídeos da cena 14” do repositório no GitHub e copie para <code>public/media/videos/</code>. Instruções no README, seção 2.</p>
         </div>
       )}
     </div>
