@@ -101,7 +101,7 @@ export function simAudioWeight(t: number) {
 }
 
 /**
- * A clone without Git LFS (or a GitHub ZIP) holds ~130-byte pointer files instead of the videos. They fail to
+ * Copies made while the videos were in Git LFS may hold ~130-byte pointer files instead of the videos. They fail to
  * decode, so the scene would show two black frames: detect it from the file size and say how to fix it.
  */
 function useMissingVideos() {
@@ -166,8 +166,8 @@ export function LapComparison() {
       {missing.length > 0 && (
         <div className="lapcmp-missing glass">
           <div className="t-kicker">Vídeos não encontrados</div>
-          <p>O projeto foi baixado sem os vídeos (Git LFS): {missing.map((f) => f.split('/').pop()).join(' e ')}.</p>
-          <p>Na pasta do projeto, rode <code>git lfs install</code> e depois <code>git lfs pull</code>, ou baixe os dois .mp4 na release “Vídeos da cena 14” do repositório no GitHub e copie para <code>public/media/videos/</code>. Instruções no README, seção 2.</p>
+          <p>Arquivos ausentes ou incompletos: {missing.map((f) => f.split('/').pop()).join(' e ')}.</p>
+          <p>Esta cópia do projeto é antiga (os vídeos estavam em Git LFS). Baixe o projeto de novo pelo GitHub (clone ou ZIP): os vídeos já vêm junto. Instruções no README, seção 2.</p>
         </div>
       )}
     </div>

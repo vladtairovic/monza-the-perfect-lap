@@ -1,2 +1,0 @@
-# vídeos das voltas (cena 14) via Git LFS: o maior tem 195 MB, acima do limite de 100 MB do GitHub
-public/media/videos/*.mp4 filter=lfs diff=lfs merge=lfs -text

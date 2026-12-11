@@ -12,7 +12,7 @@ A aplicação roda **inteiramente no computador local, sem internet**: Vite, Rea
 | Ferramenta | Versão | Para quê |
 |---|---|---|
 | [Node.js](https://nodejs.org/) (inclui o npm) | **22.12 ou mais recente da linha 22**, 24 ou 26 (testado com 26.13) | rodar a apresentação |
-| [Git](https://git-scm.com/) + [Git LFS](https://git-lfs.com/) | qualquer versão recente | baixar o repositório com os vídeos |
+| [Git](https://git-scm.com/) | qualquer versão recente | baixar o repositório (opcional: o ZIP do GitHub também serve) |
 | Navegador | Chrome ou Edge atualizado, com WebGL 2 | assistir |
 | [Python](https://www.python.org/) | 3.12 | **opcional**: só para os testes e para recalcular os dados |
 
@@ -20,31 +20,20 @@ Recomenda-se uma placa de vídeo dedicada. Em máquinas mais fracas, baixe a qua
 
 ## 2. Baixar o projeto
 
-O repositório é **privado**: é preciso ter sido convidado como colaborador e estar autenticado no Git. Use `gh auth login` ou o Git Credential Manager, que abre o login do GitHub no primeiro `clone`.
+O repositório é **privado**: é preciso ter sido convidado como colaborador e estar autenticado no GitHub.
 
-> **Importante: os vídeos da cena 14 usam Git LFS.** Os dois arquivos `public/media/videos/*.mp4` (cerca de 256 MB) não ficam no Git comum. Sem o Git LFS eles chegam como arquivos de texto de ~130 bytes, e a cena 14 mostra o aviso **"Vídeos não encontrados"**. O resto da apresentação funciona normalmente.
-
-**Jeito recomendado (com Git):**
-
-1. Instale o Git LFS **antes** de clonar: ele vem junto com o [Git para Windows](https://git-scm.com/) recente; se não vier, baixe em [git-lfs.com](https://git-lfs.com/).
-2. No terminal:
+**Com Git:**
 
 ```powershell
-git lfs install
 git clone https://github.com/vladtairovic/monza-the-perfect-lap.git
 cd monza-the-perfect-lap
 ```
 
-Para conferir, rode `git lfs ls-files`: os dois vídeos devem aparecer com `*` (baixados). No Explorer, `monza_lap_sim.mp4` deve ter cerca de 195 MB e `monza_lap_real.mp4` cerca de 62 MB.
+**Sem Git:** na página do repositório, clique em **Code → Download ZIP** e extraia o arquivo.
 
-**Se o projeto já foi clonado sem os vídeos** (ou os arquivos têm poucos bytes), na pasta do projeto:
+Os dois vídeos da cena 14 (`public/media/videos/`, 1080p a 60 fps, 91 MB e 62 MB) estão no próprio repositório: vêm junto no clone e no ZIP, sem nenhuma instalação extra (não é preciso Git LFS).
 
-```powershell
-git lfs install
-git lfs pull
-```
-
-**Se você baixou o ZIP pelo GitHub** ("Code → Download ZIP") **ou não quer usar o Git LFS:** baixe os dois vídeos na release [Vídeos da cena 14](https://github.com/vladtairovic/monza-the-perfect-lap/releases/tag/videos-v1) (`monza_lap_sim.mp4` e `monza_lap_real.mp4`) e coloque-os na pasta `public/media/videos/`, substituindo os arquivos pequenos e mantendo os mesmos nomes. Depois rode `npm start` de novo.
+> **Cópias antigas:** até 2026-12-10 os vídeos usavam Git LFS. Se a sua cópia tem os `.mp4` com poucos bytes, baixe o projeto de novo (clone novo ou ZIP novo), ou, numa cópia clonada, rode `git pull`.
 
 ## 3. Rodar a apresentação
 
@@ -81,7 +70,7 @@ O navegador abre em **http://localhost:4173**. O `build` faz a verificação de 
 | Erro de versão do Node ao instalar ou iniciar | Use Node.js 22.12 ou mais recente (`node -v`). |
 | `Port 5193 is already in use` | Já há uma cópia rodando: feche o outro terminal (ou `Ctrl+C` nele) e rode `npm start` de novo. |
 | Abrir `index.html` (ou `dist/index.html`) com dois cliques mostra tela vazia | É esperado: o navegador bloqueia o carregamento dos modelos por `file://`. Use sempre `npm start` ou `npm run preview`. |
-| A cena 14 mostra "Vídeos não encontrados" | Os vídeos vêm do Git LFS: rode `git lfs install` e `git lfs pull` na pasta do projeto (seção 2), ou baixe os vídeos na [release](https://github.com/vladtairovic/monza-the-perfect-lap/releases/tag/videos-v1). |
+| A cena 14 mostra "Vídeos não encontrados" | A cópia é antiga (vídeos em Git LFS): baixe o projeto de novo pelo GitHub. |
 | Erro depois de atualizar o projeto | Apague a pasta `node_modules` e rode `npm install` de novo. |
 
 ### Atualizar uma cópia local pelo GitHub
@@ -103,7 +92,6 @@ Com a pasta de trabalho limpa e a branch `main` selecionada:
 
 ```powershell
 git pull --ff-only origin main
-git lfs pull
 npm install
 npm run build
 npm run preview
@@ -116,7 +104,7 @@ vêm no Git: não é necessário instalar Python ou recalcular para assistir.
 
 Se `git pull --ff-only` avisar que as branches divergiram, pare e compare os commits
 locais com os remotos antes de reconciliá-los. Não use `reset --hard` nem force o push.
-Se houver erro de autenticação ou no Git LFS, resolva-o antes de iniciar a apresentação.
+Se houver erro de autenticação, resolva-o antes de iniciar a apresentação.
 
 ## 4. Controles
 
@@ -229,7 +217,7 @@ src/
 public/
   data/        JSON gerados pela camada científica
   models/      Ferrari SF-26 e Monza (GLB)
-  media/       vídeos (Git LFS), música, texturas
+  media/       vídeos, música
 science/
   monza/       modelo matemático, integral tripla, otimização
   telemetry/   captura e processamento de telemetria do F1 26

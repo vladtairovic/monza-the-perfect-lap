@@ -91,7 +91,7 @@ Telemetry replay file: `{ "lapTimeMs", "sampleRateHz", "samples": { "t", "lapDis
 
 ### 4.4 `video-sync.json` — produced by Lead
 Maps gameplay video time ↔ lap distance for match cuts. Scene 13's lap comparison does not use it: it plays
-`public/media/videos/monza_lap_sim.mp4` (group's F1 26 lap, 1080p60) over `monza_lap_real.mp4` (real on-board lap, 720p60),
+`public/media/videos/monza_lap_sim.mp4` (group's F1 26 lap, 1080p60) over `monza_lap_real.mp4` (real on-board lap, 720p60), both stored as plain Git files (no LFS; sim re-encoded 1080p60 at ~8.3 Mb/s, 91 MB),
 transcoded without audio from the supplied recordings and started together (they were supplied already synchronised). Lap distance is measured from the painted start/finish
 line (`src/engines/track/officialLine.ts`, ≈ 38 m before the gantry s = 0 of `monza-line.json`). `status: "pending"` until a gameplay file exists
 at `public/media/videos/`.
