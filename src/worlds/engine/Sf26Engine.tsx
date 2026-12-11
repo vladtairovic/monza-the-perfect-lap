@@ -13,7 +13,7 @@ import { buildSf26Engine, sf26ExplodeK, sf26PartOffset, type Sf26PartId } from '
  *    parts that fly apart and back together (stage.v.explode), each part tinted when its power term is on screen;
  *  - the SF-26 rear wheel (node wheel_RL of the same model) spinning on the chassis-dyno roller;
  *  - a schematic ERS block (MGU-K + battery: not separated in the car model, so drawn as a hologram);
- *  - power flows as particle streams: combustion (P_m), electric (P_e), wheels (P_w).
+ *  - power flows are carried by the 3-D arrows and highlights of scene 06 (the particle streams were removed).
  * stage.v keys: explode, hlIce, hlEle, hlOut, heat, flowIce, flowEle, flowOut, ers, wheel, wheelSpin, phase.
  */
 const v = (k: string, d = 0) => stage.v[k] ?? d;
@@ -36,7 +36,6 @@ export const sf26Live: Record<Sf26PartId, THREE.Vector3> = { core: new THREE.Vec
 /** engine-local point → world */
 export const sf26World = (p: THREE.Vector3, out = new THREE.Vector3()) =>
   engineWorld(SF26_ENGINE.pos.x + p.x * SF26_ENGINE.scale, SF26_ENGINE.pos.y + p.y * SF26_ENGINE.scale, SF26_ENGINE.pos.z + p.z * SF26_ENGINE.scale, out);
-const toEngine = (bay: THREE.Vector3, out = new THREE.Vector3()) => out.copy(bay).sub(SF26_ENGINE.pos).divideScalar(SF26_ENGINE.scale);
 
 const TINT: Record<string, THREE.Color> = { ice: new THREE.Color('#ff2a1a'), ele: new THREE.Color('#e2c486'), out: new THREE.Color('#ffe4d6'), heat: new THREE.Color('#ff5a1a') };
 const PART_TINT: Record<Sf26PartId, [string, string][]> = {
@@ -50,34 +49,6 @@ function findGenerics(root: THREE.Object3D): THREE.Mesh | null {
   return hit;
 }
 
-function dotTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!;
-  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
-}
-
-/** particle stream along a polyline whose vertices are recomputed every frame (positions = f(phase)) */
-function useFlow(n: number, color: string, size: number) {
-  return useMemo(() => {
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    const mat = new THREE.PointsMaterial({ color, size, map: dotTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false, fog: false });
-    const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 6;
-    const lens: number[] = [];
-    const update = (path: THREE.Vector3[], phase: number, speed: number, opacity: number) => {
-      pts.visible = opacity > 0.01; mat.opacity = opacity; if (!pts.visible) return;
-      lens.length = 0; let tot = 0; for (let i = 1; i < path.length; i++) { const l = path[i].distanceTo(path[i - 1]); lens.push(l); tot += l; }
-      const a = geo.attributes.position as THREE.BufferAttribute;
-      for (let k = 0; k < n; k++) {
-        let d = (((k / n + phase * speed) % 1) + 1) % 1 * tot; let s = 0;
-        while (s < lens.length - 1 && d > lens[s]) { d -= lens[s]; s++; }
-        const f = lens[s] > 0 ? Math.min(1, d / lens[s]) : 0; const p0 = path[s], p1 = path[s + 1];
-        a.setXYZ(k, p0.x + (p1.x - p0.x) * f, p0.y + (p1.y - p0.y) * f + Math.sin(k * 2.3 + phase * 6) * 0.006, p0.z + (p1.z - p0.z) * f);
-      }
-      a.needsUpdate = true;
-    };
-    return { pts, update, dispose: () => { geo.dispose(); mat.map?.dispose(); mat.dispose(); } };
-  }, [n, color, size]);
-}
 
 export function Sf26Engine() {
   const built = useMemo(() => {
@@ -118,9 +89,7 @@ export function Sf26Engine() {
     return { carbon, alu, hv, glow, pack, lid, mot, fins };
   }, []);
   const packRef = useRef<THREE.Group>(null!); const mgukRef = useRef<THREE.Group>(null!); const cableRef = useRef<THREE.Mesh>(null!);
-  const heatLight = useRef<THREE.PointLight>(null!);
-  const flowIce = useFlow(70, '#ff3a22', 0.05), flowEle = useFlow(50, '#f0d29a', 0.045), flowOut = useFlow(70, '#fff0e6', 0.05);
-  useEffect(() => () => { flowIce.dispose(); flowEle.dispose(); flowOut.dispose(); ersMat.dispose(); ersEdge.dispose(); ersGeo.box.dispose(); ersGeo.edges.dispose(); ersGeo.cells.dispose(); }, [flowIce, flowEle, flowOut, ersMat, ersEdge, ersGeo]);
+  useEffect(() => () => { ersMat.dispose(); ersEdge.dispose(); ersGeo.box.dispose(); ersGeo.edges.dispose(); ersGeo.cells.dispose(); }, [ersMat, ersEdge, ersGeo]);
 
   const tmp = useMemo(() => ({ o: new THREE.Vector3(), hub: new THREE.Vector3(), patch: new THREE.Vector3(), path: [] as THREE.Vector3[], c: new THREE.Color() }), []);
   useFrame(() => {
@@ -152,13 +121,6 @@ export function Sf26Engine() {
       cableRef.current.geometry.dispose();
       cableRef.current.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 24, 0.011, 8, false);
     }
-    heatLight.current.intensity = 1.6 * v('heat') * (0.7 + 0.3 * Math.sin(v('phase') * 9));
-    // flows (engine-local coordinates, the Points live inside the engine group)
-    toEngine(SF26_WHEEL.center, tmp.hub); toEngine(tmp.patch.copy(SF26_WHEEL.center).setY(SF26_WHEEL.center.y - SF26_WHEEL.r + 0.02), tmp.patch);
-    const ph = v('phase');
-    flowIce.update([sf26Live.top.clone().setY(sf26Live.core.y + 0.1), sf26Live.core, sf26Live.rear], ph, 0.45, v('flowIce'));
-    flowEle.update([ersLive.battery, ersLive.mguk, sf26Live.core.clone().setZ(sf26Live.core.z + 0.2), sf26Live.core], ph, 0.5, v('flowEle'));
-    flowOut.update([sf26Live.rear, sf26Live.rear.clone().setZ(sf26Live.rear.z - 0.35), tmp.hub.clone().setZ(tmp.hub.z + 0.25), tmp.hub, tmp.patch], ph, 0.5, v('flowOut'));
     engine.current.visible = true;
   });
 
@@ -183,10 +145,6 @@ export function Sf26Engine() {
           <mesh geometry={ersGeo.box} material={ersMat} renderOrder={5} />
           <lineSegments geometry={ersGeo.cells} material={ersEdge} renderOrder={5} />
         </group>
-        <pointLight ref={heatLight} position={[0, 0.05, -0.2]} color="#ff5a1a" distance={1.6} decay={2} intensity={0} />
-        <primitive object={flowIce.pts} />
-        <primitive object={flowEle.pts} />
-        <primitive object={flowOut.pts} />
       </group>
       <group position={SF26_WHEEL.center}>
         <group ref={spin}>

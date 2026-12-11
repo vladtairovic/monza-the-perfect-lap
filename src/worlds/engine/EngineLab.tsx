@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { GatedContactShadows, GatedReflectorMaterial } from '@/engines/shaders/gated';
 import * as THREE from 'three';
 import { stage } from '@/core/stage';
 import { usePresentation } from '@/core/store';
@@ -159,19 +158,15 @@ export function EngineLab() {
   useEffect(() => () => { Object.values(res.geos).forEach((g) => g.dispose()); res.bolts.geometry.dispose(); res.cradleBolts.geometry.dispose(); }, [res]);
 
   const key = useRef<THREE.SpotLight>(null!);
-  const soft = useRef<THREE.RectAreaLight>(null!);
-  const redA = useRef<THREE.RectAreaLight>(null!);
-  const redB = useRef<THREE.RectAreaLight>(null!);
-  const rim = useRef<THREE.RectAreaLight>(null!);
+  const fill = useRef<THREE.HemisphereLight>(null!);
   const roller = useRef<THREE.Mesh>(null!);
   const target = useMemo(() => engineWorld(SF26_ENGINE.pos.x, SF26_ENGINE.pos.y - 0.2, SF26_ENGINE.pos.z - 0.6), []);
   useFrame(() => {
     if (stage.worlds.engine <= 0.001) return;
     const bay = v('bay', 1);
     const on = (t0: number) => THREE.MathUtils.clamp((bay - t0) / 0.3, 0, 1);
-    soft.current.intensity = 3.2 * on(0.0);
+    fill.current.intensity = 1.1 * on(0.0); // soft fill (replaces the overhead area light)
     key.current.intensity = 55 * on(0.15); key.current.target.position.copy(target); key.current.target.updateMatrixWorld();
-    redA.current.intensity = 9 * on(0.3); redB.current.intensity = 7 * on(0.4); rim.current.intensity = 5 * on(0.25);
     res.m.glowRed.color.setRGB(1, 0.16, 0.1).multiplyScalar(2.6 * on(0.45));
     res.m.glowWhite.color.setScalar(1.6 * on(0.55));
     roller.current.rotation.x = -v('wheelSpin') * 2.39; // wheel radius / roller radius: rolling without slip
@@ -179,18 +174,13 @@ export function EngineLab() {
   const g = res.geos; const m = res.m;
   return (
     <group name="EngineLab">
-      <rectAreaLight ref={soft} position={[0, 3.6, 0]} rotation={[-Math.PI / 2, 0, 0]} width={2.8} height={3.6} color="#f3f5ff" intensity={0} />
+      {/* lighting: one key spot + a hemisphere fill; the area lights (softbox, red accents, rim), the reflective floor
+          and the contact-shadow passes were removed to keep the room light on any computer */}
+      <hemisphereLight ref={fill} args={['#f3f5ff', '#0b0b0d', 0]} />
       <spotLight ref={key} position={[3.2, 4.2, 2.6]} angle={0.5} penumbra={0.9} decay={2} color="#fff1e6" intensity={0} castShadow={q.shadows} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={6} shadow-camera-near={2} shadow-camera-far={12} />
-      <rectAreaLight ref={redA} position={[-2.2, 0.25, -0.6]} width={0.25} height={3.6} color="#ff2412" intensity={0} onUpdate={(l) => l.lookAt(engineWorld(0, 1.6, -0.4))} />
-      <rectAreaLight ref={redB} position={[0.6, 0.2, -3.2]} width={2.6} height={0.25} color="#ff3a1a" intensity={0} onUpdate={(l) => l.lookAt(engineWorld(0, 1.4, 0))} />
-      <rectAreaLight ref={rim} position={[-2.6, 2.2, 2.4]} width={0.4} height={2.4} color="#d8e6ff" intensity={0} onUpdate={(l) => l.lookAt(engineWorld(0, 0.9, 0))} />
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, -0.3]} receiveShadow>
         <circleGeometry args={[16, 96]} />
-        {q.reflectiveFloor ? (
-          <GatedReflectorMaterial resolution={512} blur={[420, 140]} mixBlur={0.8} mixStrength={0.55} mirror={0.28} depthScale={0} color="#07080a" metalness={0.6} roughness={0.6} transparent alphaMap={floorAlpha()} />
-        ) : (
-          <meshPhysicalMaterial color="#07080a" metalness={0.5} roughness={0.55} clearcoat={0.4} clearcoatRoughness={0.25} transparent alphaMap={floorAlpha()} />
-        )}
+        <meshStandardMaterial color="#07080a" metalness={0.5} roughness={0.55} transparent alphaMap={floorAlpha()} />
       </mesh>
       <mesh geometry={g.slab} material={m.dark} castShadow receiveShadow />
       <mesh geometry={g.top} material={m.steelTop} receiveShadow />
@@ -206,8 +196,6 @@ export function EngineLab() {
       <mesh geometry={g.dyno} material={m.steel} castShadow receiveShadow />
       <mesh geometry={g.covers} material={m.carbon} castShadow />
       <mesh ref={roller} position={ROLLER.center} geometry={g.roller} material={m.steel} receiveShadow />
-      <GatedContactShadows position={[0, PLAT.h + 0.004, (PLAT.z0 + PLAT.z1) / 2]} scale={[PLAT.x, PLAT.z1 - PLAT.z0]} resolution={1024} blur={2.6} far={1.6} opacity={0.85} color="#000000" />
-      <GatedContactShadows position={[0, 0.004, ROLLER.center.z]} scale={[1.6, 1.4]} resolution={512} blur={2} far={0.8} opacity={0.8} color="#000000" />
     </group>
   );
 }

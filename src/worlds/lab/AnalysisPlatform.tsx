@@ -41,8 +41,6 @@ export function AnalysisPlatform() {
   const substrateMesh = useRef<THREE.Mesh>(null!);
   const fxMesh = useRef<THREE.Mesh>(null!);
   const key = useRef<THREE.SpotLight>(null!);
-  const rimA = useRef<THREE.SpotLight>(null!);
-  const rimB = useRef<THREE.SpotLight>(null!);
   const keyTarget = useMemo(() => new THREE.Object3D(), []);
   const wasVisible = useRef(false);
 
@@ -64,7 +62,6 @@ export function AnalysisPlatform() {
     k.target = keyTarget;
     k.shadow.camera.layers.set(PLATFORM_SHADOW_LAYER);
     k.shadow.autoUpdate = false; k.shadow.needsUpdate = true;
-    for (const r of [rimA.current, rimB.current]) r.target = keyTarget;
   }, [keyTarget]);
 
   useEffect(() => () => {
@@ -81,8 +78,6 @@ export function AnalysisPlatform() {
     parts.bezel.material.emissiveIntensity = 1.5 * L.table;
     fxMesh.current.visible = (L.scan > 0.0005 && L.scan < 0.9995) || (L.boot > 0.001 && L.boot < 0.999);
     key.current.intensity = 170 * L.room;
-    rimA.current.intensity = 24 * L.room;
-    rimB.current.intensity = 15 * L.room;
     // re-render the static shadow whenever the lab becomes visible (cheap, platform only). The casters only
     // cast while that update is pending, so other shadow-casting lights (stage key) never re-draw the platform
     const vis = stage.worlds.lab > 0.001;
@@ -112,8 +107,7 @@ export function AnalysisPlatform() {
         castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={7} shadow-blurSamples={16}
         shadow-camera-near={3.5} shadow-camera-far={9.5} />
       {/* red contour lights, below the glass plane (they can never mirror in the top) and behind the usual camera arcs */}
-      <spotLight ref={rimA} position={[-2.6, 0.55, -3.4]} angle={0.3} penumbra={1} decay={2} color="#ff2a1a" intensity={0} />
-      <spotLight ref={rimB} position={[-3.9, 0.6, 1.2]} angle={0.3} penumbra={1} decay={2} color="#ff3a22" intensity={0} />
+      {/* the red rim spots were removed: one key light on the table */}
     </group>
   );
 }

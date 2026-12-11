@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { stage } from '@/core/stage';
 import { SUN_DIR } from './MonzaWorld';
-import { createSpaceSky, createHoloGrid, spaceUniforms } from './spaceBackdrop';
+import { createSpaceSky, spaceUniforms } from './spaceBackdrop';
 import { MONZA_STYLE } from './monza/monzaStyle';
 import { MAQUETTE_LIGHT, createMaquetteEnvironment } from './monza/maquetteMaterials';
 
@@ -58,10 +58,9 @@ export function Atmosphere() {
   // maquette: studio environment for the scale model (falls back to the daylight sky PMREM)
   const maqEnv = useMemo(() => (MAQ ? createMaquetteEnvironment(gl) : null), [gl]);
   useEffect(() => () => { maqEnv?.dispose(); }, [maqEnv]);
-  // visible backdrop of Monza: infinite space + holographic grid (the Preetham sky above still
+  // visible backdrop of Monza: infinite space (the animated holographic grid was removed) (the Preetham sky above still
   // builds the environment map, so the circuit keeps its realistic daylight reflections)
   const space = useMemo(() => { spaceUniforms.uSunDir.value.copy(SUN_DIR); return createSpaceSky(gl, 20000); }, [gl]);
-  const grid = useMemo(() => createHoloGrid(80000, 170), []);
   // lighter, more neutral haze than before (less washed-out terrain, far trees stay visible)
   const fogMonza = useMemo(() => new THREE.FogExp2(MAQ ? MAQUETTE_LIGHT.fogColor : '#a9b1b8', MAQ ? MAQUETTE_LIGHT.fogDensity : 0.00026), []);
   const dark = useMemo(() => new THREE.Color('#030508'), []);
@@ -77,9 +76,8 @@ export function Atmosphere() {
     const labLike = Math.max(w.lab, w.engine, w.integral);
     const dom = w.monza >= Math.max(w.studio, labLike) && w.monza > 0 ? 'monza' : labLike > w.studio ? 'lab' : 'studio';
     const monza = w.monza > 0.001;
-    space.visible = monza; grid.visible = monza;
+    space.visible = monza;
     space.position.copy(camera.position);
-    grid.position.set(camera.position.x, 170, camera.position.z);
     spaceUniforms.uTime.value = clock.elapsedTime;
     spaceUniforms.uCamH.value = Math.max(0, camera.position.y - 200);
     // aerial shots: haze thins with altitude above the circuit (~195 m a.s.l.) so the layout stays legible
@@ -100,5 +98,5 @@ export function Atmosphere() {
     else { scene.environment = envs.studioEnv; scene.environmentIntensity = 1; scene.background = dark; scene.fog = null; }
   }, -4);
 
-  return (<><primitive object={space} /><primitive object={grid} /></>);
+  return <primitive object={space} />;
 }

@@ -3,12 +3,10 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getAssets } from '@/core/assets';
 import { stage } from '@/core/stage';
-import { usePresentation } from '@/core/store';
-import { QUALITY } from '@/core/quality';
 import { TABLE_TOP, HOLO_SCALE } from './labLayout';
 import { getHoloFrame } from './holoFrame';
-import { buildVolumeGeometry, buildAnalysisLines, buildGateGeometry, buildMarkerGeometry, buildParticleGeometry } from './holoTrackGeometry';
-import { createVolumeMaterials, createLinesMaterial, createGateMaterial, createMarkerMaterial, createParticleMaterial } from './holoShaders';
+import { buildVolumeGeometry, buildAnalysisLines, buildGateGeometry, buildMarkerGeometry } from './holoTrackGeometry';
+import { createVolumeMaterials, createLinesMaterial, createGateMaterial, createMarkerMaterial } from './holoShaders';
 
 /**
  * Holographic Monza circuit on the analysis table.
@@ -27,7 +25,7 @@ import { createVolumeMaterials, createLinesMaterial, createGateMaterial, createM
  *  4 analysis (stage.lab.analysis): racing line dashed in model lap time, chevrons, sector lines + gates,
  *    corner pins / rings / floating markers, curvature fence (|κ| of the data), start/finish frame, measurement lines
  * stage.lab.build: 0 = contour + ribs only → triangles → surfaces → walls/volume (sweeps along the lap).
- * stage.lab.particles: reconstruction particles that condense onto the circuit ahead of the construction front.
+ * The reconstruction particles (stage.lab.particles) were removed: the construction sweep alone builds the circuit.
  * Self-occlusion: depth-only pre-pass of the materialised volume, colour passes depth-tested against it.
  */
 export const holoTrackUniforms = {
@@ -56,13 +54,11 @@ const circuitUniforms = {
   uDpr: { value: 1 },
 };
 
-const PARTICLES = 3000;
 // drawn after every other transparent object of the lab (car hologram, scene overlays), so the depth pre-pass
 // can only occlude the hologram itself and the projection beams
-const RO = { prepass: 30, volume: 31, gates: 32, lines: 33, markers: 34, particles: 35 };
+const RO = { prepass: 30, volume: 31, gates: 32, lines: 33, markers: 34 };
 
 export function HoloCircuit() {
-  const quality = usePresentation((s) => s.quality);
   const parts = useMemo(() => {
     const { line } = getAssets();
     const fr = getHoloFrame();
@@ -76,23 +72,17 @@ export function HoloCircuit() {
       lines: buildAnalysisLines(fr, { tableY, corners: line.data.corners, scale: HOLO_SCALE }),
       gates: buildGateGeometry(fr, line.data.sectors),
       markers: buildMarkerGeometry(fr, line.data.corners),
-      particles: buildParticleGeometry(fr, PARTICLES, tableY),
-      mats: { ...createVolumeMaterials(u), lines: createLinesMaterial(u), gates: createGateMaterial(u), markers: createMarkerMaterial(u), particles: createParticleMaterial(u) },
+      mats: { ...createVolumeMaterials(u), lines: createLinesMaterial(u), gates: createGateMaterial(u), markers: createMarkerMaterial(u) },
     };
   }, []);
 
   useEffect(() => () => {
-    for (const g of [parts.volume, parts.lines, parts.gates, parts.markers, parts.particles]) g.dispose();
+    for (const g of [parts.volume, parts.lines, parts.gates, parts.markers]) g.dispose();
     for (const m of Object.values(parts.mats)) m.dispose();
   }, [parts]);
 
-  useEffect(() => {
-    parts.particles.setDrawRange(0, Math.round(PARTICLES * Math.max(0.3, QUALITY[quality].particles)));
-  }, [parts, quality]);
-
   const root = useRef<THREE.Group>(null!);
   const analysisGroup = useRef<THREE.Group>(null!);
-  const particles = useRef<THREE.Points>(null!);
   useFrame((state) => {
     const L = stage.lab;
     const t = state.clock.elapsedTime;
@@ -103,7 +93,6 @@ export function HoloCircuit() {
     u.uOpacity.value = L.trackHolo * (1 - 0.4 * statement);
     u.uBuild.value = L.build;
     u.uAnalysis.value = L.analysis;
-    u.uParticles.value = L.particles;
     const lap = getAssets().profile?.lapTime ?? 90;
     u.uFlow.value = (t / lap) % 1;
     const cam = state.camera as THREE.PerspectiveCamera;
@@ -112,7 +101,6 @@ export function HoloCircuit() {
     u.uPxScale.value = (state.size.height * dpr) / (2 * Math.tan(THREE.MathUtils.degToRad((cam.fov ?? 35) / 2)));
     root.current.visible = L.trackHolo > 0.002;
     analysisGroup.current.visible = L.analysis > 0.002;
-    particles.current.visible = L.particles > 0.002;
   });
 
   return (
@@ -124,7 +112,6 @@ export function HoloCircuit() {
         <lineSegments geometry={parts.lines} material={parts.mats.lines} renderOrder={RO.lines} frustumCulled={false} />
         <mesh geometry={parts.markers} material={parts.mats.markers} renderOrder={RO.markers} frustumCulled={false} />
       </group>
-      <points ref={particles} geometry={parts.particles} material={parts.mats.particles} renderOrder={RO.particles} frustumCulled={false} />
     </group>
   );
 }

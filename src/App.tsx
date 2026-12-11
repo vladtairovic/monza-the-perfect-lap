@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import '@/core/shadowFix';
 import { usePresentation } from '@/core/store';
-import { QUALITY, usesPostProcessing } from '@/core/quality';
+import { QUALITY } from '@/core/quality';
 import { loadAssets } from '@/core/assets';
 import { prewarmProcedural } from '@/core/prewarm';
 import { studioMarble } from '@/worlds/marble';
@@ -19,21 +19,23 @@ import { EngineWorld } from '@/worlds/EngineWorld';
 import { IntegralWorld } from '@/worlds/IntegralWorld';
 import { Car } from '@/worlds/Car';
 import { CameraController } from '@/worlds/CameraController';
-import { PostFX } from '@/worlds/PostFX';
 import { CinematicLayer, ControlMenu, HUD, LoaderGate, MusicVolume, Notes, useKeyboard } from '@/components/interface/Presenter';
 
-/** Renderer settings follow the quality profile; tone mapping moves into the post chain when bloom is on. */
+/**
+ * Renderer settings follow the quality profile. There is no post-processing chain (no bloom, aberration,
+ * vignette, grain or depth of field): every scene renders straight to the canvas with AgX tone mapping and
+ * the canvas's native multisample antialiasing, at one or more render pixels per CSS pixel (never blurry).
+ */
 function RendererSettings() {
   const { gl } = useThree();
-  const scene = usePresentation((s) => s.scene);
   const quality = usePresentation((s) => s.quality);
   useEffect(() => {
     const q = QUALITY[quality];
-    gl.toneMapping = usesPostProcessing(quality, scene) ? THREE.NoToneMapping : THREE.AgXToneMapping;
+    gl.toneMapping = THREE.AgXToneMapping;
     gl.toneMappingExposure = 1;
     gl.shadowMap.enabled = q.shadows;
     gl.shadowMap.type = THREE.PCFShadowMap;
-  }, [gl, quality, scene]);
+  }, [gl, quality]);
   return null;
 }
 
@@ -129,7 +131,6 @@ export default function App() {
             <Car />
             <SceneHost />
             <CameraController />
-            <PostFX />
             <ShaderWarmup />
           </>
         )}

@@ -6,7 +6,7 @@ import { buildHoloFrame, type HoloFrame } from './holoTrackGeometry';
 let cache: { key: unknown; frame: HoloFrame } | null = null;
 
 /**
- * Cross-sections of the holographic circuit in the lab-local frame (shared by HoloCircuit and HoloProjection).
+ * Cross-sections of the holographic circuit in the lab-local frame (used by HoloCircuit).
  * Positions come from `trackToTable` (HOLO_SCALE, ELEV_EXAG, TABLE_TOP + 0.05) minus LAB_ORIGIN, exactly like
  * the previous ribbon; half-widths are the measured paved-surface distances × WIDTH_EXAG.
  */

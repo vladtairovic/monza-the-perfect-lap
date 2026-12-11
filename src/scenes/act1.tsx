@@ -321,34 +321,25 @@ const CORNER_GROUPS = [
   { ids: ['T8', 'T9', 'T10'], name: 'Variante Ascari' }, { ids: ['T11'], name: 'Parabolica (Curva Alboreto)' },
 ];
 const DRAW_T0 = 2.2, DRAW_DUR = 12; // the luminous lap: original (pre-compression) speed, from the painted line
-/** the painted start/finish line, marked so it reads from the air: a luminous bar across the track and a
- *  light beam standing on it (opacity = stage.v.sfline) */
+/** the painted start/finish line, marked so it reads from the air: a luminous bar across the track
+ *  (opacity = stage.v.sfline); the vertical light beam was removed with the other light effects */
 function StartLineMarker({ s0 }: { s0: number }) {
   const { line } = getAssets();
-  const bar = useRef<THREE.Mesh>(null!); const beam = useRef<THREE.Mesh>(null!);
+  const bar = useRef<THREE.Mesh>(null!);
   const pose = useMemo(() => {
     const p = line.position(s0), a = line.position(s0 - 3), b = line.position(s0 + 3);
     return { p, yaw: Math.atan2(b.x - a.x, b.z - a.z) };
   }, [line, s0]);
-  const beamMat = useMemo(() => {
-    const c = document.createElement('canvas'); c.width = 4; c.height = 128; const g = c.getContext('2d')!;
-    const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 128);
-    const t = new THREE.CanvasTexture(c);
-    return new THREE.MeshBasicMaterial({ map: t, color: '#ff4a3a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, fog: false });
-  }, []);
   useFrame(() => {
     const o = sv('sfline');
-    bar.current.visible = beam.current.visible = o > 0.01;
-    (bar.current.material as THREE.MeshBasicMaterial).opacity = 0.95 * o; beamMat.opacity = 0.75 * o;
+    bar.current.visible = o > 0.01;
+    (bar.current.material as THREE.MeshBasicMaterial).opacity = 0.95 * o;
   });
   return (
     <group position={pose.p} rotation={[0, pose.yaw, 0]}>
       <mesh ref={bar} position={[0, 0.5, 0]} renderOrder={5}>
         <boxGeometry args={[34, 0.6, 9]} />
         <meshBasicMaterial color="#ffffff" transparent depthWrite={false} toneMapped={false} fog={false} />
-      </mesh>
-      <mesh ref={beam} position={[0, 60, 0]} material={beamMat} renderOrder={5}>
-        <cylinderGeometry args={[5, 5, 120, 20, 1, true]} />
       </mesh>
     </group>
   );

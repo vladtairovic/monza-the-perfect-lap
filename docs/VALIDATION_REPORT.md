@@ -251,3 +251,11 @@ Tempo de GPU por quadro em 1280×720, qualidade High, antes → depois.
   - 06: 4,3 → 3,1 ms
   - 13: 6,5 → 5,9 ms. Ali o custo é do carro em close (verniz do carbono) e do piso do laboratório, sombreamento legítimo mantido para não mudar o visual.
 - tsc limpo, vitest 86/86, pytest 94/94, build OK.
+
+### Rodada de 2026-12-10: sem efeitos de shader, partículas ou luz
+Detalhes e medições em `docs/PERFORMANCE_BUDGET.md` (seção de 2026-12-10). Resumo:
+- Sem pós-processamento em nenhum perfil. Os pacotes `postprocessing` / `@react-three/postprocessing` foram removidos.
+- Sem partículas nem feixes: integral, laboratório (reconstrução e projetores), motor (fluxos de potência). A grade holográfica animada de Monza e o feixe vertical da linha de largada (cena 03) também saíram.
+- Cada mundo fica com uma luz principal, mais o preenchimento hemisférico onde necessário. As luzes de área e os spots de acento saíram, assim como o piso refletivo e as sombras de contato da sala do motor.
+- Todas as cenas ficam abaixo de 3 ms de GPU por quadro em 1280×720 (perfil Performance), com DPR ≥ 1 e MSAA nativo.
+- tsc limpo, vitest 86/86, pytest 96/96, build OK, console sem erros. Perfis Cinematic e Performance alternados sem erros.

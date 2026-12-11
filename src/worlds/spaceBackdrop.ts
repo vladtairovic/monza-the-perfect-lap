@@ -2,14 +2,11 @@ import * as THREE from 'three';
 import { withLogDepth } from '@/engines/shaders/logDepth';
 
 /**
- * Backdrop of the Monza world beyond the geographic cut-out (Atmosphere.tsx places both every frame):
+ * Backdrop of the Monza world beyond the geographic cut-out (Atmosphere.tsx places it every frame):
  *  - an infinite space sky: deep black with discreet red nebulae and a warm sun glow aligned with the
  *    scene's real sun direction (no stars). The nebulae are fractal noise (20 noise evaluations per pixel),
  *    so they are rendered ONCE into a cube map when the world mounts; on screen the sky is one cube-map
  *    read per pixel plus the analytic sun glow;
- *  - an infinite red holographic grid under the circuit: a plane that follows the camera while its
- *    lines are computed in world space (no repetition seams, no giant geometry), anti-aliased with
- *    screen-space derivatives and faded with distance so no edge is ever visible.
  * Only the background changes: the circuit keeps the sun, sky-light and environment lighting.
  */
 export const spaceUniforms = {
@@ -81,44 +78,4 @@ export function createSpaceSky(renderer: THREE.WebGLRenderer, radius = 20000) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 32), mat);
   sky.frustumCulled = false; sky.renderOrder = -10; sky.name = 'SpaceSky';
   return sky;
-}
-
-export function createHoloGrid(size = 80000, y = 170) {
-  const mat = withLogDepth(new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
-    uniforms: spaceUniforms,
-    vertexShader: /* glsl */ `
-      varying vec3 vW;
-      void main() {
-        vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz;
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform float uTime; uniform float uCamH; uniform vec2 uCenter;
-      varying vec3 vW;
-      float gLine(vec2 p, float cell, float wpx) {
-        vec2 g = p / cell; vec2 fw = max(fwidth(g), vec2(1e-5));
-        vec2 l = abs(fract(g - 0.5) - 0.5) / fw;
-        float line = 1.0 - min(min(l.x, l.y) / wpx, 1.0);
-        float fade = 1.0 - smoothstep(0.08, 0.45, max(fw.x, fw.y)); // sub-pixel cells fade out (no moiré)
-        return line * fade;
-      }
-      void main() {
-        vec2 p = vW.xz;
-        float dCam = distance(p, cameraPosition.xz);
-        float reach = 2500.0 + uCamH * 1.6;
-        float fade = exp(-dCam / reach) * (1.0 - smoothstep(0.55, 0.95, dCam / 40000.0));
-        float minor = gLine(p, 40.0, 1.0) * 0.16;
-        float major = gLine(p, 200.0, 1.3) * 0.55;
-        float dC = distance(p, uCenter);
-        float pulse = pow(0.5 + 0.5 * sin(dC * 0.004 - uTime * 0.9), 10.0);
-        float glow = exp(-dC / 2200.0);
-        vec3 red = vec3(1.0, 0.165, 0.10);
-        vec3 col = red * ((minor + major) * (0.55 + 0.9 * pulse) * (0.35 + 0.9 * glow) + glow * 0.025);
-        gl_FragColor = vec4(col * fade, 1.0);
-      }`,
-  }));
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(size, size, 1, 1).rotateX(-Math.PI / 2), mat);
-  plane.position.y = y; plane.frustumCulled = false; plane.renderOrder = -5; plane.name = 'HoloGrid';
-  return plane;
 }

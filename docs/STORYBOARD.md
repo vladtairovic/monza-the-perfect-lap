@@ -6,7 +6,7 @@ Fonte de verdade dos beats e notas: `src/core/sceneRegistry.ts`. Implementação
 
 **Regras de duração:** no máximo 20 s por cena, incluindo transições (exceções: cena 14 ≈ 111 s, que exibe a volta completa do simulador, e cena 15); todas as fórmulas, hologramas e rótulos completamente visíveis nos primeiros 10 s; o restante é demonstração e leitura. **Cena 04:** exatamente 10 s. **Cena 06 (motor):** exatamente 15 s. **Exceção — cena 15:** a animação da volta dura exatamente 30 s (da linha pintada até ela de novo); introdução (2 s) e encerramento (corrida até parar + cartão final) são etapas separadas (cena ≈ 38,6 s). A cena 17 dura 20 s.
 
-**Linha de largada/chegada:** a faixa branca pintada sobre a reta principal (≈ 38 m antes do pórtico usado como s = 0 da linha de corrida); `src/engines/track/officialLine.ts`. As cenas 03, 14 e 15 começam ou terminam nela; na cena 03 ela é marcada por uma faixa luminosa e um feixe de luz desde o primeiro segundo.
+**Linha de largada/chegada:** a faixa branca pintada sobre a reta principal (≈ 38 m antes do pórtico usado como s = 0 da linha de corrida); `src/engines/track/officialLine.ts`. As cenas 03, 14 e 15 começam ou terminam nela; na cena 03 ela é marcada por uma faixa luminosa desde o primeiro segundo (o feixe de luz vertical foi removido em 2026-12-10).
 
 **Títulos e som (regras globais):** títulos maiores e mais opacos (cabeçalho da cena e faixa inferior do HUD); nas cenas 04, 05, 08, 09, 10, 11, 12 e 13 o título fica fixo, em tamanho compacto, durante toda a cena. Controle global do volume da música no canto superior direito (0–100 %, silenciar e restaurar; teclas ↑ ↓ e V), mantido entre cenas, pausas e transições, sem reiniciar a música.
 
@@ -14,12 +14,12 @@ Fonte de verdade dos beats e notas: `src/core/sceneRegistry.ts`. Implementação
 
 | # | Título | Mundo | Cálculo / dados | Animação e câmera |
 |---|---|---|---|---|
-| 01 | THE PERFECT LAP | Studio | créditos | quatro planos e três trocas de ângulo (cortes no compasso): detalhe do bico, plano aberto com escaneamento, detalhe traseiro com o título, plano heroico; partículas em campo 3D (sprites suaves, profundidade) |
+| 01 | THE PERFECT LAP | Studio | créditos | quatro planos e três trocas de ângulo (cortes no compasso): detalhe do bico, plano aberto, detalhe traseiro com o título, plano heroico; uma única luz (spot superior), sem partículas nem feixes |
 | 02 | THE MISSION | Monza | fórmulas dos tópicos 2–6 em caixas fixas com linhas-guia fortes até o carro: P_w e F_t (unidade de potência), F_D (asa traseira), F_L (assoalho), V_c (pneu), V_max (bico), T̄ (pista à frente) | aceleração, Monza se materializa, tempo congelado no Rettifilo (sem setas), órbita contínua; no conflito de asa, a caixa de F_D ou de F_L acende; pergunta central em caixa |
 | 03 | THE TEMPLE OF SPEED | Monza | ficha oficial ampliada (F1/FIA): extensão, curvas, sentido, voltas, distância do GP, setores, inauguração, 1º GP, recorde; curvas principais | a câmera desce sobre a linha oficial de largada/chegada e a volta luminosa (12 s) parte dela; rótulos das curvas agrupados por chicane; visão geral do circuito à direita da caixa; frase da curvatura em caixa própria |
 | 04 | THE ANALYSIS ROOM | Monza→Lab | briefing (antiga cena 05): problemática, dados de partida, hipóteses e objetivo, sem cálculos | 10 s exatos: dissolve holográfico, laboratório, carro holográfico, circuito segmentado em ds |
 | 05 | THE GEOMETRY OF SPEED | Lab | tópico 1: L, q_r, q_c, R | a esfera branca dá uma volta; os contadores de retas e curvas terminam em 4140 m e 1653 m |
-| 06 | THE HEART OF POWER | Engine bay | tópico 2: P_m, P_e, P, P_w, P_perda, v, F_t | 15 s exatos: o V6 turbo híbrido do próprio modelo do SF-26 é desmontado em 6 partes e remontado; a roda traseira do SF-26 gira no rolo; fluxos de potência (combustão, elétrica, rodas) e realces sincronizados às fórmulas; ERS em bloco esquemático |
+| 06 | THE HEART OF POWER | Engine bay | tópico 2: P_m, P_e, P, P_w, P_perda, v, F_t | 15 s exatos: o V6 turbo híbrido do próprio modelo do SF-26 é desmontado em 6 partes e remontado; a roda traseira do SF-26 gira no rolo; setas 3D e realces sincronizados às fórmulas (os fluxos de partículas foram removidos em 2026-12-10); ERS em bloco esquemático |
 | 07 | AERODYNAMIC WARFARE | Lab | tópico 3: F_D, F_L, F_g, N, F_μ, F_rr | túnel de vento, 6 vetores em escala |
 | 08 | THE LIMIT OF GRIP | Monza | tópico 4 (4.1–4.2, coeficientes numéricos): F_μ = 10 594,80 + 2,916v², F_c ≈ 6,898930666v², V_c | Parabolica em câmera lenta, círculo do raio equivalente, vista oblíqua |
 | 09 | FULL THROTTLE, HARD BRAKE | Monza | tópico 5 (5.1–5.4): V_max, V_r, a, b | reta principal até o Rettifilo, faixa de frenagem ilustrativa (rótulo com b) |
