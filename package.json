@@ -5,9 +5,10 @@
   "description": "MONZA — THE PERFECT LAP. Apresentação cinematográfica interativa: integrais triplas aplicadas à otimização do tempo de volta em Monza.",
   "type": "module",
   "scripts": {
+    "start": "vite --open",
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
-    "preview": "vite preview --port 4173",
+    "preview": "vite preview --port 4173 --open",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "assets:car": "node tools/assets/process-car.mjs",

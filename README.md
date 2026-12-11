@@ -36,15 +36,21 @@ git lfs pull
 
 ## 3. Rodar a apresentação
 
+Na pasta do projeto (onde está o `package.json`):
+
 ```powershell
-npm ci
-npm run dev
+npm install
+npm start
 ```
 
-1. Abra **http://localhost:5193** no Chrome ou no Edge. Se a porta 5193 estiver ocupada, o servidor não sobe: feche o outro processo.
-2. Aguarde a tela inicial mostrar **SISTEMAS PRONTOS**. Leva alguns segundos: os modelos são carregados e os shaders compilados.
-3. Clique em **INICIAR OPERAÇÃO** ou pressione **Enter** / **Espaço**. Esse primeiro clique libera o áudio no navegador.
-4. Use **F** para tela cheia.
+O navegador abre sozinho em **http://localhost:5193**. Se não abrir, abra esse endereço no Chrome ou no Edge.
+
+1. Aguarde a tela inicial mostrar **SISTEMAS PRONTOS**. Leva alguns segundos: os modelos são carregados e os shaders compilados.
+2. Clique em **INICIAR OPERAÇÃO** ou pressione **Enter** / **Espaço**. Esse primeiro clique libera o áudio no navegador.
+3. Use **F** para tela cheia.
+4. Para encerrar, volte ao terminal e pressione `Ctrl+C`.
+
+`npm install` só é necessário na primeira vez (e depois de atualizar o projeto). `npm run dev` faz o mesmo que `npm start`, sem abrir o navegador.
 
 ### Versão de produção (recomendada para apresentar)
 
@@ -53,7 +59,18 @@ npm run build
 npm run preview
 ```
 
-Abra **http://localhost:4173**. O `build` faz a verificação de tipos e gera a pasta `dist/`, e o `preview` serve essa pasta localmente. Também funciona sem internet.
+O navegador abre em **http://localhost:4173**. O `build` faz a verificação de tipos e gera a pasta `dist/`, e o `preview` serve essa pasta localmente. Também funciona sem internet.
+
+### Se não funcionar
+
+| Sintoma | Solução |
+|---|---|
+| `npm` não é reconhecido | Instale o Node.js (seção 1) e abra um terminal novo. |
+| Erro de versão do Node ao instalar ou iniciar | Use Node.js 22.12 ou mais recente (`node -v`). |
+| `Port 5193 is already in use` | Já há uma cópia rodando: feche o outro terminal (ou `Ctrl+C` nele) e rode `npm start` de novo. |
+| Abrir `index.html` (ou `dist/index.html`) com dois cliques mostra tela vazia | É esperado: o navegador bloqueia o carregamento dos modelos por `file://`. Use sempre `npm start` ou `npm run preview`. |
+| A cena 14 fica sem vídeo | Os vídeos vêm do Git LFS: rode `git lfs install` e `git lfs pull`. |
+| Erro depois de atualizar o projeto | Apague a pasta `node_modules` e rode `npm install` de novo. |
 
 ### Atualizar uma cópia local pelo GitHub
 
@@ -75,13 +92,13 @@ Com a pasta de trabalho limpa e a branch `main` selecionada:
 ```powershell
 git pull --ff-only origin main
 git lfs pull
-npm ci
+npm install
 npm run build
 npm run preview
 ```
 
-Abra **http://localhost:4173** e recarregue a página. Para desenvolver, use `npm run dev`
-no lugar de `npm run preview`. O `npm ci` instala exatamente as versões do lockfile;
+Abra **http://localhost:4173** e recarregue a página. Para desenvolver, use `npm start`
+no lugar de `npm run preview`. O `npm install` instala as dependências do lockfile;
 o `build` recria a apresentação com os cálculos e recursos atualizados. Os JSON já
 vêm no Git: não é necessário instalar Python ou recalcular para assistir.
 
