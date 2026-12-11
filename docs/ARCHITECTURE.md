@@ -11,7 +11,7 @@
 ┌──────────────────────────── aplicação web (Vite + React 19 + R3F + Three r187) ─────────────────────────────┐
 │ core/        store (zustand) · sceneRegistry (16 cenas) · director (GSAP) · stage (estado animável) ·         │
 │              assets (GLB + JSON) · quality (4 perfis) · SceneHost/OverlayHost · data (loaders)                 │
-│ engines/     cameras · vehicle (rig, perfil de movimento) · track (linha, reveal) · vegetation · holograms ·   │
+│ engines/     cameras · vehicle (rig, perfil de movimento) · track (linha, reveal) · holograms ·                │
 │              shaders · video-sync · audio (Web Audio) · mathematics (espelho TS) · telemetry (loaders TS)      │
 │ worlds/      StudioWorld · MonzaWorld · LabWorld · Atmosphere · Car · CameraController · PostFX               │
 │ scenes/      act1 (01–04) · act2 (05–10) · act3 (11–12) · act4 (13–16) · shared (vetores, voxels, fluxo…)     │
@@ -26,7 +26,7 @@
 | −5 | SceneMount | `update()` ocioso da cena ativa |
 | −4 | Atmosphere | ambiente/fundo/neblina conforme o mundo dominante; neblina varia com a altitude |
 | −3 | Car | perfil de movimento (τ → s, v, aₓ, a_y) → `VehicleRig.update()` → publica `carFrame`; motor procedural |
-| −2 | Worlds | visibilidade por `stage.worlds`, reveal, sol que acompanha a ação, LOD da vegetação |
+| −2 | Worlds | visibilidade por `stage.worlds`, reveal, sol que acompanha a ação |
 | −1 | CameraController | aplica o plano de câmera (com blend) e ajusta near/far |
 | 1 | EffectComposer | bloom → DOF (cinematic) → aberração → AgX → vinheta → grão → SMAA |
 
@@ -47,7 +47,7 @@
 ## Mundos
 
 * **Studio** (`STUDIO_ORIGIN = (0,−1000,0)`): piso reflexivo com fade radial, spot principal, rim lights retangulares, faixa de luz móvel, feixes volumétricos aditivos, poeira, folha de laser do escaneamento.
-* **Monza** (escala 1:1, frame do modelo original): camadas `surface/terrain/structures/hedges/fences/flags`, materiais reparados (recorte alfa, decalques, especular limitado), céu Preetham com exposição controlada, sol com sombra que segue o carro, neblina dependente da altitude, vegetação procedural, **reveal** radial (materialização a partir do escuro e metamorfose real ↔ holograma) injetado em todos os materiais.
+* **Monza** (escala 1:1, frame do modelo original): camadas `surface/terrain/structures/hedges/fences/flags`, estilo maquete (materiais convertidos em `monza/maquetteMaterials.ts`, sem vegetação nem terreno natural, sobre um plinto), sol com sombra que segue o carro, neblina dependente da altitude, **reveal** radial (materialização a partir do escuro e metamorfose real ↔ holograma) injetado em todos os materiais.
 * **Lab** (`LAB_ORIGIN = (0,−500,0)`): mesa holográfica com o circuito real em 1:1400 (relevo ×6, largura ×3,2) sombreado por 1/v, projetor volumétrico, grade, palco iluminado em z = −4,8 (túnel de vento / vista explodida).
 
 ## Profundidade logarítmica

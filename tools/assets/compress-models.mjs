@@ -2,8 +2,7 @@
 //
 //   node tools/assets/compress-models.mjs [in.glb out.glb]   (default: both files in public/models, in place)
 //
-// Run it after `npm run assets` (process-car / process-track) and after tools/textures/upscale_ground.py
-// (that script reads raw accessors from monza.glb). Vertex data is packed with the meshopt codec WITHOUT
+// Run it after `npm run assets` (process-car / process-track). Vertex data is packed with the meshopt codec WITHOUT
 // quantizing or filtering it, so every decoded float is bit-identical to the input. Index data keeps the
 // same triangles, in the same order and with the same winding; the codec may only rotate where each
 // triangle starts (ABC → BCA), which renders identically. The script checks both before writing.

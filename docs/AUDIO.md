@@ -2,7 +2,7 @@
 
 Motor de áudio procedural da apresentação. Dono: **Audio agent** (`src/engines/audio/`, este arquivo).
 
-> **Carro silencioso (decisão do usuário).** A apresentação não toca nenhum som do carro: motor sintetizado (`synthMuted = true` em `index.ts`), gravações do motor (`sampledEngine` não é mais carregado nem iniciado), vento de velocidade, pneus e zebras (bloco removido de `src/worlds/Car.tsx`). Continuam a trilha sonora, os SFX de interface/hologramas e o vento do túnel aerodinâmico da cena 06. O código do motor ficou no repositório, desativado.
+> **Carro silencioso (decisão do usuário).** A apresentação não toca nenhum som do carro: motor sintetizado (`synthMuted = true` em `index.ts`), gravações do motor (o módulo `sampledEngine` e os arquivos `public/media/audio/engine/` foram removidos), vento de velocidade, pneus e zebras (bloco removido de `src/worlds/Car.tsx`). Continuam a trilha sonora, os SFX de interface/hologramas e o vento do túnel aerodinâmico da cena 06. O código do motor ficou no repositório, desativado.
 
 > **Licenciamento.** Todo o som deste projeto é **original e gerado proceduralmente** em tempo real com a
 > Web Audio API: osciladores, ruído, filtros, envelopes e convoluções com respostas ao impulso também

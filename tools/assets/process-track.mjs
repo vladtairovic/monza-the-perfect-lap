@@ -3,10 +3,8 @@
 // 1. Bakes the original node matrix into the vertices (world frame of AGENTS.md §3).
 // 2. Splits the single 61-primitive mesh into layers that the runtime can control independently:
 //    surface (asphalt, kerbs, lines, rubber), terrain, structures, hedges, fences, flags.
-// 3. Extracts every original vegetation element (crossed billboards, 3D trunks + branch cards,
-//    tree-line cards) as instance data → public/data/track/vegetation.json, then REMOVES the
-//    original low-quality vegetation from the runtime model (the untouched original stays in
-//    assets/originals/). The new vegetation engine plants procedural 3D trees at these positions.
+// 3. REMOVES the original vegetation from the runtime model (the untouched original stays in
+//    assets/originals/); the maquette style shows no vegetation, so the instances are not exported.
 // 4. Re-encodes textures as WebP. Geometry is not quantised (centimetre precision is kept).
 //
 // Usage: node --max-old-space-size=12000 tools/assets/process-track.mjs
@@ -140,7 +138,8 @@ for (const [k, arr] of Object.entries(veg.classes)) {
   const hs = arr.map((t) => t.h).sort((a, b) => a - b);
   console.log('  ', k, 'n', arr.length, 'h median', hs[Math.floor(hs.length / 2)], 'p10', hs[Math.floor(hs.length * 0.1)], 'p90', hs[Math.floor(hs.length * 0.9)]);
 }
-fs.writeFileSync(OUT_VEG, JSON.stringify(veg));
+// the maquette style has no vegetation: the extracted instances are no longer written (public/data/track/vegetation.json was removed)
+void veg; void OUT_VEG;
 
 // ---- split into layer nodes (vegetation and hidden layers are dropped)
 const layerNodes = {};
@@ -159,4 +158,4 @@ srcNode.detach(); srcNode.dispose(); srcMesh.dispose();
 await doc.transform(prune(), dedup(), textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 90 }));
 await io.write(OUT, doc);
 console.log('layers', Object.keys(layerNodes).map((k) => `${k}:${layerNodes[k].mesh.listPrimitives().length}`).join(' '));
-console.log('wrote', OUT, (fs.statSync(OUT).size / 1048576).toFixed(1), 'MB;', OUT_VEG, (fs.statSync(OUT_VEG).size / 1024).toFixed(0), 'KB');
+console.log('wrote', OUT, (fs.statSync(OUT).size / 1048576).toFixed(1), 'MB');

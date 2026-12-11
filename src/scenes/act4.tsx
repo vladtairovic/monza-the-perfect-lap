@@ -396,7 +396,6 @@ export const s16: SceneImpl = {
     shot(shots.path({ points: [V(2.6, 0.55, -4.4), V(1.7, 0.62, -4.9), V(0.9, 0.72, -5.4)], targets: [V(0, 0.55, -1.6), V(0, 0.6, -1.2), V(0, 0.62, -0.6)], local: true, fov: [30, 32], ease: (u) => u * u * (3 - 2 * u) }), { duration: DEPART_T0 + 0.4, at: 0 });
     // ---- 3.2 s: the engine fires and the car pulls away, straight into the dark
     beat(1, DEPART_T0);
-    tl.set(st.v, { engine: 1, rpm: 0, enginePresence: 0.7 }, DEPART_T0 - 0.3);
     tl.call(() => audio.engine.start(), undefined, DEPART_T0 - 0.3);
     tl.fromTo(st.v, { depart: 0 }, { depart: 1, duration: DEPART_T, ease: 'none', immediateRender: false }, DEPART_T0);
     RECAP.forEach((_, i) => tl.to(st.v, { [`recap${i}`]: 0, duration: 0.5 }, DEPART_T0 + 0.4));

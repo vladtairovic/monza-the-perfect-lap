@@ -7,7 +7,6 @@ import { cameraRig } from '@/engines/cameras/CameraRig';
 import { audio } from '@/engines/audio';
 import { setActiveProfile } from '@/engines/vehicle/motion';
 import { soundtrack } from '@/engines/audio/soundtrack';
-import { sampledEngine } from '@/engines/audio/sampledEngine';
 import type { SceneContext, SceneImpl } from '@/scenes/types';
 
 /**
@@ -47,7 +46,7 @@ class Director {
     cameraRig.reset();
     assets.car.resetDynamics();
     // no sound may leak from the previous scene: scenes restart what they need
-    audio.engine.stop(0.5); sampledEngine.stop(0.5); audio.wind(0); audio.tyres(0); audio.kerb(false); audio.setPlaybackRate(1);
+    audio.engine.stop(0.5); audio.wind(0); audio.tyres(0); audio.kerb(false); audio.setPlaybackRate(1);
     stage.worlds[meta.world] = 1;
     this.impl = impl;
 
@@ -134,8 +133,8 @@ class Director {
 
   private applyPause(p: boolean) {
     if (!this.tl) return;
-    if (p) { gsap.globalTimeline.pause(); if (this.autoTimer) clearTimeout(this.autoTimer); audio.setPlaybackRate(1); sampledEngine.setPaused(true); }
-    else { gsap.globalTimeline.resume(); sampledEngine.setPaused(false); }
+    if (p) { gsap.globalTimeline.pause(); if (this.autoTimer) clearTimeout(this.autoTimer); audio.setPlaybackRate(1); }
+    else { gsap.globalTimeline.resume(); }
     soundtrack.setPaused(p);
   }
 

@@ -259,3 +259,17 @@ Detalhes e medições em `docs/PERFORMANCE_BUDGET.md` (seção de 2026-12-10). R
 - Cada mundo fica com uma luz principal, mais o preenchimento hemisférico onde necessário. As luzes de área e os spots de acento saíram, assim como o piso refletivo e as sombras de contato da sala do motor.
 - Todas as cenas ficam abaixo de 3 ms de GPU por quadro em 1280×720 (perfil Performance), com DPR ≥ 1 e MSAA nativo.
 - tsc limpo, vitest 86/86, pytest 96/96, build OK, console sem erros. Perfis Cinematic e Performance alternados sem erros.
+
+### Rodada de 2026-12-10 (2ª): limpeza de arquivos inúteis
+- **Código morto:**
+  - sala do motor antiga (`EngineBay`, `PowerUnit`, `EnergyFlow`, `engine/geo.ts`, `engine/materials.ts`);
+  - página de demonstração de áudio;
+  - `sampledEngine` (gravações nunca carregadas);
+  - blocos de partículas e feixes de `holoShaders.ts` / `holoTrackGeometry.ts`, com o teste de mira dos feixes (vitest 86 → 85).
+- **Estilo realista de Monza (não usado; o estilo é "maquete"):** `MonzaFrontier`, motor de vegetação, `groundMaterial.ts`, `vegetation.json` e as texturas de vegetação e de solo HD. Eles eram baixados na abertura sem uso: cerca de 12 MB a menos no carregamento. `assets.ts` não os carrega mais, e `MonzaWorld.tsx` ficou só com o caminho da maquete (mesmo visual).
+- **Arquivos:**
+  - gravações de motor (`public/media/audio/engine/`, 4,4 MB);
+  - ferramentas que só geravam recursos removidos (`upscale_ground.py`, `extract_fmod_bank.py`, `build_engine_sounds.py`, `analyze-track.mjs`);
+  - fontes antigas em `docs/fontes/` (3 textos superados e 48 imagens de páginas, 6,5 MB).
+- **Local, fora do git:** `dist/` (327 MB), `tools/assets/out/` (340 MB de depuração e caches), caches do pytest/Python e do Vite, pastas vazias.
+- **Resultado:** bundle 2,03 → 1,99 MB. Os 3 avisos GSAP restantes da cena 17 sumiram (`tl.set` de chaves de áudio de motor sem leitores). tsc limpo, vitest 85/85, pytest 96/96, build OK. As 17 cenas foram percorridas no navegador, sem 404 e sem avisos.

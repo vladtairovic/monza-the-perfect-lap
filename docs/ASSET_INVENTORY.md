@@ -13,14 +13,10 @@ Originais preservados, sem alterações: `assets/originals/ferrari-sf26/` e `ass
 ## Monza (`untitled.glb`, 92 MB)
 * Original: 1 nó, 61 primitivas, 1 194 460 triângulos, todos os materiais exportados como OPACOS (árvores/cercas apareciam como retângulos), `specularColorFactor` > 1.
 * `tools/assets/process-track.mjs` → `public/models/monza.glb` (70,7 MB): matriz do nó aplicada aos vértices, camadas `surface, terrain, structures, hedges, fences, flags`, texturas WebP, **vegetação original removida** do modelo de execução (preservada no original).
-* `public/data/track/vegetation.json`: posições/dimensões extraídas da vegetação original — 4 694 (floresta), 365 (choupos), 114 (árvores 3D junto à pista), 1 129 (linhas de árvores, amostradas a cada 7 m).
 * `tools/assets/extract-racing-line.mjs` → `public/data/track/monza-line.json`: linha de corrida = centro da faixa de borracha (`groove*`) rastreada por caminho de custo mínimo entre pontos de passagem; 5 780,8 m (oficial 5 793 m, −0,21 %), giro total −360°, 11 curvas nomeadas automaticamente (T1–T11) + Serraglio; curvatura, elevação (13 m de desnível) e distâncias às bordas.
 
-## Texturas reaproveitadas
-`branch5.png` (cartões de folhas das árvores procedurais), `tree8C.png` (impostores distantes), `bark.png`, `hedge2.png` → `public/media/textures/vegetation/*.webp`.
-
-## Recursos gerados
-* `public/media/textures/ground/` (11 MB): texturas de solo em alta resolução geradas por `tools/textures/upscale_ground.py` a partir dos originais do modelo de Monza (`top2.png`, `top_B_(1).png`, `grass-detail19.png`, `trap_detail.png`, `brd2.png`, `grass-brd3-F.png`) e da máscara `grass.png` do GLB. Para regenerar: `python tools/textures/upscale_ground.py [pasta dos originais]`.
+## Recursos removidos (2026-12-10)
+O estilo "maquete" de Monza não usa vegetação nem terreno natural. Por isso saíram do projeto `public/data/track/vegetation.json`, `public/media/textures/vegetation/`, as texturas de solo em alta resolução (`public/media/textures/ground/`, 11 MB) e o gerador `tools/textures/upscale_ground.py`. Também saíram as gravações de motor (`public/media/audio/engine/`, nunca carregadas: o carro é silencioso) e as ferramentas que as produziam (`tools/audio/extract_fmod_bank.py`, `build_engine_sounds.py`).
 Áudio 100 % procedural (Web Audio); ambientes de iluminação (PMREM) gerados em código; nenhum arquivo externo, CDN ou HDR.
 
 ## Pendentes (fornecidos pelo grupo)

@@ -306,7 +306,7 @@ class AudioEngine implements AudioEngineAPI {
     return this.ctx && this.g ? { ctx: this.ctx, g: this.g } : null;
   }
 
-  /** Silences the procedural engine synth once real recordings take over (sampledEngine.ts). */
+  /** Silences the procedural engine synth. */
   muteSynthEngine(m: boolean): void {
     this.synthMuted = m;
     if (m) safe(() => this.eng?.stop(0.2));

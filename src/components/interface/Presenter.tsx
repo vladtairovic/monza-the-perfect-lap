@@ -5,7 +5,6 @@ import { stage } from '@/core/stage';
 import { director } from '@/core/director';
 import { QUALITY } from '@/core/quality';
 import { audio } from '@/engines/audio';
-import { sampledEngine } from '@/engines/audio/sampledEngine';
 import { soundtrack } from '@/engines/audio/soundtrack';
 import { useStageFrame } from '@/components/scientific/primitives';
 import './presenter.css';

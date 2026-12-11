@@ -1,9 +1,8 @@
 // Pure geometry of the holographic Monza: built from the real racing-line data, no folds, nothing under the glass.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import * as THREE from 'three';
 import type { TrackLineData } from '@/engines/track/TrackLine';
-import { buildHoloFrame, buildVolumeGeometry, buildBeamLayout, holoHalfWidths, INNER_RADIUS_FRACTION, SURFACE_ROWS } from './holoTrackGeometry';
+import { buildHoloFrame, buildVolumeGeometry, holoHalfWidths, INNER_RADIUS_FRACTION, SURFACE_ROWS } from './holoTrackGeometry';
 
 const data = JSON.parse(readFileSync('public/data/track/monza-line.json', 'utf8')) as TrackLineData;
 const TABLE_TOP = 0.95; const SCALE = 1 / 1400; const EXAG = 3.2;
@@ -40,10 +39,4 @@ describe('holographic circuit geometry', () => {
     expect(p.count).toBe((frame.n + 1) * (SURFACE_ROWS.length + 4));
   });
 
-  it('aims every projection beam at a clear target on the circuit', () => {
-    const apertures = Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * Math.PI * 2 + Math.PI / 6; return new THREE.Vector3(Math.cos(a) * 1.64, TABLE_TOP + 0.034, Math.sin(a) * 1.64); });
-    const layout = buildBeamLayout(frame, apertures, TABLE_TOP + 0.006, 2, 0.009);
-    expect(layout.params.length).toBeGreaterThanOrEqual(10);
-    for (const e of [0, 1, 2, 3, 4, 5]) expect(layout.emitter.filter((x) => x === e).length).toBeGreaterThan(0);
-  });
 });

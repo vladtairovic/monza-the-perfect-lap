@@ -5,12 +5,12 @@ Hardware de referência medido: NVIDIA GeForce GTX 1660 Ti (6 GB), Chrome/ANGLE 
 ## Perfis (`src/core/quality.ts`, menu Esc)
 Nenhum perfil tem pós-processamento: todos renderizam direto no canvas com AgX e antialias nativo (MSAA), e nunca abaixo de 1 pixel de render por pixel CSS.
 
-| Perfil | DPR | Sombras | Vegetação (densidade / raio 3D / máx. 3D por espécie) |
+| Perfil | DPR | Sombras | Anisotropia |
 |---|---|---|---|
-| Cinematic | 1–2 | 4096 | 100 % / 420 m / 900 |
-| High | 1–1,5 | 2048 | 100 % / 280 m / 600 |
-| Balanced | 1 | 1024 | 65 % / 170 m / 320 |
-| Performance (padrão em instalações novas) | 1 | — | 35 % / 90 m / 140 |
+| Cinematic | 1–2 | 4096 | 16 |
+| High | 1–1,5 | 2048 | 8 |
+| Balanced | 1 | 1024 | 4 |
+| Performance (padrão em instalações novas) | 1 | — | 4 |
 
 ## Medições
 * Render isolado do estúdio com o carro: 2,1 ms de GPU por quadro (78 draw calls, 273 k triângulos) — medido com `gl.render` + `readPixels`.
@@ -18,7 +18,7 @@ Nenhum perfil tem pós-processamento: todos renderizam direto no canvas com AgX 
 * **Não medido em tela visível**: o painel do navegador usado nos testes estava em segundo plano (Chrome limita a 1 quadro/s). FPS real em tela cheia precisa ser conferido no computador da apresentação (Esc → qualidade).
 
 ## Técnicas aplicadas
-Instancing (árvores, voxels), LOD por distância para a vegetação (3D perto, cartões cruzados longe), visibilidade por mundo (só um mundo pesado ativo), frustum de sombra de 150 m que segue o carro, near/far adaptativos com profundidade logarítmica, texturas WebP, pré-compilação de shaders, sem recriação de materiais entre cenas.
+Instancing (voxels, parafusos), visibilidade por mundo (só um mundo pesado ativo), frustum de sombra de 150 m que segue o carro, near/far adaptativos com profundidade logarítmica, texturas WebP, pré-compilação de shaders, sem recriação de materiais entre cenas.
 
 ## Otimização do estúdio — 2026-12-03
 
