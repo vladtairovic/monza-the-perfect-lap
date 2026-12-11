@@ -331,7 +331,6 @@ export const s15: SceneImpl = {
               </StageText>
               <StageText k="m3"><div className="proof-times">
                 <div><div className="lbl">tempo médio estimado T̄</div><div className="big-num" style={{ color: 'var(--c-gold, #c6a76a)', lineHeight: 1.05 }}>{pdf.display.Tbar}</div></div>
-                <div style={{ paddingBottom: 6 }}><div className="lbl">alvo de calibração</div><div className="mid-num">{pdf.display.target}</div><div className="note-small">|{fmtBR(T.target, 3)} − T̄| ≈ {fmtBR(T.diff, 5)} s</div></div>
               </div></StageText>
             </div>
           </StageText>
