@@ -48,7 +48,7 @@ Uma apresentação cinematográfica, interativa e em 3D que conta, em 17 cenas, 
 
 O tempo médio de volta é a média do tempo sobre as variações de **aderência** (μ) e **potência** (p), integrando ao longo da **pista** (s):
 
-$$ar T = rac{1}{\Delta\mu\,\Delta p}\iiint_D rac{1}{v(s,\mu,p)}\,ds\,d\mu\,dp,\qquad D=[0,\,5793]	imes[0{,}95;\,1{,}05]	imes[0{,}98;\,1{,}02]$$
+$$\bar T = \frac{1}{\Delta\mu\,\Delta p}\iiint_D \frac{1}{v(s,\mu,p)}\,ds\,d\mu\,dp,\qquad D=[0,\,5793]\times[0{,}95;\,1{,}05]\times[0{,}98;\,1{,}02]$$
 
 com $v = V_r\,p^{1/3}$ nas retas e $v = V_c\sqrt{\mu}$ nas curvas. O script [`entregas/integral_tripla_3d.py`](entregas/integral_tripla_3d.py) calcula o resultado de três formas (analítica, passo a passo por Fubini e numérica) e desenha as três dimensões:
 
