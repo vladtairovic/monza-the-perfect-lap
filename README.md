@@ -1,9 +1,65 @@
+<div align="center">
+
+<img src="docs/imagens/capa.jpg" alt="Capa da apresentação MONZA — THE PERFECT LAP" width="100%">
+
 # MONZA — THE PERFECT LAP
-*A matemática por trás da velocidade.*
 
-Apresentação cinematográfica, interativa e em 3D, feita para a disciplina **Cálculo para Computação 2**. O tema é **integrais triplas aplicadas ao tempo de volta de um carro de Fórmula 1 no Autódromo de Monza**. São 17 cenas contínuas, que vão do problema ao resultado T̄ = 1:21,749 e à comparação com uma volta no simulador F1 26.
+***A matemática por trás da velocidade.***
 
-A aplicação roda **inteiramente no computador local, sem internet**: Vite, React, TypeScript, Three.js e React Three Fiber. Os cálculos ficam numa camada Python separada (`science/`), que grava os JSON usados pela apresentação (`public/data/`).
+**Integrais triplas aplicadas ao tempo de volta de um Fórmula 1 no Autódromo de Monza**
+
+Cálculo para Computação 2 · UNIT PE · CCO
+
+<br>
+
+| ⏱️ Tempo médio estimado | 🎬 Cenas | 🧮 Integral | 💻 Execução |
+|:---:|:---:|:---:|:---:|
+| **T̄ = 1:21,749** | **17** cenas contínuas | s × μ × p | local, **sem internet** |
+
+<br>
+
+[▶️ Como rodar](#3-rodar-a-apresentação) ·
+[📑 Slides em PDF](entregas/Monza_The_Perfect_Lap_slides.pdf) ·
+[🐍 Integral em Python](entregas/integral_tripla_3d.py) ·
+[🎞️ Roteiro das cenas](#5-roteiro-das-cenas)
+
+</div>
+
+---
+
+## Sobre o projeto
+
+Uma apresentação cinematográfica, interativa e em 3D que conta, em 17 cenas, como estimar o tempo de volta em Monza com uma **integral tripla**: do problema até o resultado **T̄ = 1:21,749**, e a comparação com uma volta real no simulador F1 26.
+
+- 🏎️ **Ferrari SF-26 e Monza em escala 1:1**, renderizados em tempo real com Three.js.
+- 🧮 **Cada número na tela vem dos cálculos** (`public/data/`), nunca de valores digitados à mão.
+- 🎥 **Comparação lado a lado** da volta no simulador com uma volta real.
+- ⚡ **Leve:** abaixo de 3 ms de GPU por quadro, imagem nítida (antisserrilhado nativo).
+
+<table>
+<tr>
+<td width="33%"><img src="docs/imagens/cena-03-monza.jpg" alt="Cena 03 — Monza"><br><sub><b>03 · THE TEMPLE OF SPEED</b> — reconhecimento de Monza</sub></td>
+<td width="33%"><img src="docs/imagens/cena-11-integral.jpg" alt="Cena 11 — integração por partes"><br><sub><b>11 · SOLVING BY PARTS</b> — segunda integração</sub></td>
+<td width="33%"><img src="docs/imagens/cena-14-videos.jpg" alt="Cena 14 — comparação das voltas"><br><sub><b>14 · FROM THEORY TO REALITY</b> — simulador × volta real</sub></td>
+</tr>
+</table>
+
+## A integral tripla
+
+O tempo médio de volta é a média do tempo sobre as variações de **aderência** (μ) e **potência** (p), integrando ao longo da **pista** (s):
+
+$$ar T = rac{1}{\Delta\mu\,\Delta p}\iiint_D rac{1}{v(s,\mu,p)}\,ds\,d\mu\,dp,\qquad D=[0,\,5793]	imes[0{,}95;\,1{,}05]	imes[0{,}98;\,1{,}02]$$
+
+com $v = V_r\,p^{1/3}$ nas retas e $v = V_c\sqrt{\mu}$ nas curvas. O script [`entregas/integral_tripla_3d.py`](entregas/integral_tripla_3d.py) calcula o resultado de três formas (analítica, passo a passo por Fubini e numérica) e desenha as três dimensões:
+
+<p align="center"><img src="entregas/integral_tripla_3d.png" alt="Integral tripla em 3D: domínio s × μ × p e etapas da integração" width="100%"></p>
+
+```powershell
+python -m pip install numpy matplotlib
+python entregas/integral_tripla_3d.py
+```
+
+📑 **Slides:** os 17 quadros da apresentação estão em [`entregas/Monza_The_Perfect_Lap_slides.pdf`](entregas/Monza_The_Perfect_Lap_slides.pdf).
 
 ---
 
